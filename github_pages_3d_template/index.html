@@ -7,7 +7,7 @@
   <title>TEPLO·GO 3D Exploded Viewer — ซุปกระบอกตรงอุ่นร้อนในตัว 400 ml</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700;800;900&family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script type="importmap">
     {
@@ -34,7 +34,7 @@
       --cold-blue: #1E78FF;
       --warm-amber: #E59B00;
       --hot-red: #E52222;
-      --font-body: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      --font-body: 'Sarabun', system-ui, -apple-system, sans-serif;
       --font-serif: 'Playfair Display', Georgia, serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -581,17 +581,27 @@
     }
 
     .thermo-btn {
-      min-block-size: 44px;
-      padding: 6px 6px;
+      min-block-size: 52px;
+      padding: 8px 6px;
       border-radius: 12px;
       border: 2px solid var(--stone-deep);
       background-color: var(--cream);
       color: var(--ink);
-      font-size: 0.74rem;
+      font-size: 0.88rem;
       font-weight: 700;
       line-height: 1.25;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       transition: transform 180ms var(--ease-spring), border-color 160ms ease;
+    }
+    .thermo-btn svg {
+      width: 24px;
+      height: 24px;
+      display: block;
     }
 
     .thermo-btn:hover {
@@ -858,12 +868,8 @@
 
       <!-- 2. Twist-to-Heat Simulation Card -->
       <div class="panel-card burgundy-accent">
-        <div class="card-kicker">
-          <span>TWIST-TO-CUT TAUT FOIL (38 MM BASE)</span>
-          <span id="heat-state-tag">READY</span>
-        </div>
         <button type="button" class="action-btn heat-cta" id="btn-twist-heat">
-          🔥 จำลองบิดฐาน 90° (Twist-to-Heat)
+          ลองบิดสิ
         </button>
         <div class="heat-status-bar" aria-live="polite">
           <span id="heat-desc">บิด 90° ยกฐาน +5 mm ฉีกฟอยล์น้ำ 45 ml สู่ CaO</span>
@@ -876,14 +882,30 @@
 
       <!-- 3. Manual Thermochromic Sticker State -->
       <div class="panel-card">
-        <div class="card-kicker">
-          <span>THERMOCHROMIC LEUCO DYE STICKER</span>
-          <span>ไร้แก้ว · MATTE-SATIN</span>
-        </div>
         <div class="thermo-grid" role="group" aria-label="สลับสถานะสีสติกเกอร์วัดอุณหภูมิ">
-          <button type="button" class="thermo-btn" data-thermo="cold">🔵 เย็น<br>&lt;40°C</button>
-          <button type="button" class="thermo-btn" data-thermo="warm">🟡 อุ่น<br>40–60°C</button>
-          <button type="button" class="thermo-btn is-active" data-thermo="hot">🔴 พร้อมดื่ม<br>65–75°C</button>
+          <button type="button" class="thermo-btn" data-thermo="cold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1E78FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+              <polyline points="9,4 12,7 15,4"/><polyline points="9,20 12,17 15,20"/>
+              <polyline points="4,9 7,12 4,15"/><polyline points="20,9 17,12 20,15"/>
+            </svg>
+            <span>เย็น</span>
+          </button>
+          <button type="button" class="thermo-btn" data-thermo="warm">
+            <svg viewBox="0 0 24 24" fill="#FFB800" stroke="#B86B00" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3c.5 3.2-2.2 4.8-2.2 7.8 0 2 1.2 3.4 2.5 3.4 1.6 0 2.7-1.3 2.7-3.4 0-1.6-.6-2.9-1.5-4.3 2.7 1.4 4.5 4.2 4.5 7.2a6 6 0 1 1-12 0c0-3.8 2.4-7.2 6-10.7z"/>
+            </svg>
+            <span>อุ่น</span>
+          </button>
+          <button type="button" class="thermo-btn is-active" data-thermo="hot">
+            <svg viewBox="0 0 24 24" fill="#E52222" stroke="#9B0D0D" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2c.7 3-2 4.7-2 7.5 0 1.4.8 2.5 2 2.5s2.1-1.1 2.1-2.8c0-1.3-.5-2.5-1.2-3.6 2.9 1.6 4.6 4.7 4.6 7.9a5.5 5.5 0 1 1-11 0c0-3.5 2-6.8 5.5-11.5z"/>
+              <path d="M5.2 10.5c-1.5 1.8-2.4 3.8-2.4 5.8a4.2 4.2 0 0 0 3.3 4.1c-1.1-1.1-1.6-2.6-1.6-4.3 0-1.9.4-3.6.7-5.6z" fill="#FF6B2C"/>
+              <path d="M18.8 10.5c1.5 1.8 2.4 3.8 2.4 5.8a4.2 4.2 0 0 1-3.3 4.1c1.1-1.1 1.6-2.6 1.6-4.3 0-1.9-.4-3.6-.7-5.6z" fill="#FF6B2C"/>
+            </svg>
+            <span>ร้อน</span>
+          </button>
         </div>
       </div>
 
@@ -1116,7 +1138,6 @@
     const btnToggleExplode = document.getElementById('btn-toggle-explode');
     const btnResetView = document.getElementById('btn-reset-view');
     const btnTwistHeat = document.getElementById('btn-twist-heat');
-    const heatStateTag = document.getElementById('heat-state-tag');
     const heatDesc = document.getElementById('heat-desc');
     const heatTempReadout = document.getElementById('heat-temp-readout');
     const heatProgressFill = document.getElementById('heat-progress-fill');
@@ -1155,11 +1176,11 @@
     // Camera transition state
     let camAnim = null;
 
-    // Twist-to-Heat simulation state
+    // Twist-to-Heat simulation state (slow smooth bottom twist)
     let heatSim = {
       active: false,
       elapsed: 0,
-      duration: 4.0,
+      duration: 5.6,
       baseRotY: 0,
       baseLiftY: 0,
       targetRotY: 0,
@@ -1467,13 +1488,10 @@
       thermoBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.thermo === stateKey));
       updateThermoColor(st.color, st.emissiveIntensity, st.hex, st.tempText, st.shortTemp, st.progress);
       if (stateKey === 'cold') {
-        heatStateTag.textContent = 'COLD <40°C';
         heatDesc.textContent = 'ก่อนบิดฐาน: แถบ Leuco Dye สีฟ้าสนิท (<40°C)';
       } else if (stateKey === 'warm') {
-        heatStateTag.textContent = 'WARMING';
         heatDesc.textContent = 'กำลังคายความร้อน CaO + H₂O: แถบเปลี่ยนเป็นสีเหลือง';
       } else {
-        heatStateTag.textContent = 'READY 65–75°C';
         heatDesc.textContent = 'ซุปร้อนพร้อมซด 65–75°C: แถบสีแดงเข้มชัดเจน';
       }
     }
@@ -1485,26 +1503,44 @@
     function stopHeatSim(resetLabel = true) {
       heatSim.active = false;
       if (resetLabel) {
-        btnTwistHeat.textContent = '🔥 จำลองบิดฐาน 90° (Twist-to-Heat)';
+        btnTwistHeat.textContent = 'ลองบิดสิ';
       }
     }
 
     function startTwistToHeat() {
-      // Reset explode to 0% & bring camera to front hero angle so user watches twist + color shift
+      // Reset explode to 0% & smoothly angle camera slightly down so user clearly watches the slow bottom base twist
       setExplodeTarget(0);
-      setCameraPreset('front');
+      if (camera && controls) {
+        camBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.cam === 'front'));
+        const portrait = host.clientWidth < 520;
+        const twistEndPos = new THREE.Vector3(0.0, 0.068, portrait ? 0.43 : 0.37);
+        const twistEndTarget = new THREE.Vector3(0.0, 0.072, 0.0);
+        if (reducedMotion) {
+          camera.position.copy(twistEndPos);
+          controls.target.copy(twistEndTarget);
+          controls.update();
+        } else {
+          camAnim = {
+            startPos: camera.position.clone(),
+            endPos: twistEndPos,
+            startTarget: controls.target.clone(),
+            endTarget: twistEndTarget,
+            t: 0,
+            dur: 0.75
+          };
+        }
+      }
 
       heatSim.active = true;
       heatSim.elapsed = 0;
-      heatSim.duration = 4.0;
+      heatSim.duration = 5.6;
       heatSim.baseRotY = 0;
       heatSim.baseLiftY = 0;
       heatSim.targetRotY = -Math.PI / 2;
       heatSim.targetLiftY = 0.0052;
 
-      btnTwistHeat.textContent = '⏳ กำลังจำลองบิดฐาน 90° และอุ่นซุป…';
-      heatStateTag.textContent = 'TWISTING 90°';
-      heatDesc.textContent = 'บิดฐาน 90° → ยก +5 mm ฉีกฟอยล์น้ำ 45 ml ลงซอง CaO…';
+      btnTwistHeat.textContent = 'กำลังบิดฐานช้าๆ…';
+      heatDesc.textContent = 'กำลังบิดฐาน 90° อย่างช้าๆ → ยก +5 mm ฉีกฟอยล์น้ำ 45 ml…';
       thermoBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.thermo === 'cold'));
       updateThermoColor(colCold, 0.22, '#1E78FF', '15°C · เริ่มบิดฐาน', '15°C', 0.05);
 
@@ -1515,7 +1551,7 @@
         heatSim.baseLiftY = 0.0052;
         applyPartTransforms();
         applyThermoState('hot', false);
-        btnTwistHeat.textContent = '🔥 จำลองบิดฐาน 90° (Twist-to-Heat)';
+        btnTwistHeat.textContent = 'ลองบิดสิ';
       }
     }
 
@@ -1670,19 +1706,19 @@
         currentExplode = targetExplode;
       }
 
-      // Twist-to-Heat 4-second timeline
+      // Twist-to-Heat 5.6-second timeline (slow deliberate 2.7s bottom twist)
       if (heatSim.active) {
         heatSim.elapsed += dt;
         const p = Math.min(1, heatSim.elapsed / heatSim.duration);
 
-        // Phase 1 (0..0.30): Smoothly twist -90 deg (-PI/2) & lift +5.2 mm (+0.0052 m)
-        const twistT = Math.min(1, p / 0.30);
-        const easeTwist = 1 - Math.pow(1 - twistT, 3);
+        // Phase 1 (0..0.48): Slowly twist -90 deg (-PI/2) & lift +5.2 mm (+0.0052 m)
+        const twistT = Math.min(1, p / 0.48);
+        const easeTwist = twistT < 0.5 ? 4 * twistT * twistT * twistT : 1 - Math.pow(-2 * twistT + 2, 3) / 2;
         heatSim.baseRotY = -Math.PI / 2 * easeTwist;
         heatSim.baseLiftY = 0.0052 * easeTwist;
 
-        // Phase 2 (0.15..1.0): Exothermic CaO + H2O heating 15°C -> 72°C (Blue -> Yellow -> Red)
-        const heatT = Math.max(0, Math.min(1, (p - 0.15) / 0.85));
+        // Phase 2 (0.28..1.0): Exothermic CaO + H2O heating 15°C -> 72°C (Blue -> Yellow -> Red)
+        const heatT = Math.max(0, Math.min(1, (p - 0.28) / 0.72));
         const tempC = Math.round(15 + (72 - 15) * heatT);
 
         let hexDot = '#1E78FF';
@@ -1692,18 +1728,16 @@
           workingColor.copy(colCold).lerp(colWarm, heatT * 2);
           if (tempC >= 40) {
             hexDot = '#FFB800';
-            label = `${tempC}°C · กำลังอุ่น`;
+            label = `${tempC}°C · อุ่น`;
             stateKey = 'warm';
-            heatStateTag.textContent = 'EXOTHERMIC CaO';
             heatDesc.textContent = 'ปฏิกิริยา CaO + H₂O (−65.2 kJ/mol) กำลังอุ่นซุป 400 ml…';
           }
         } else {
           workingColor.copy(colWarm).lerp(colHot, (heatT - 0.5) * 2);
           hexDot = tempC >= 65 ? '#E52222' : '#FFB800';
-          label = tempC >= 65 ? `${tempC}°C · พร้อมดื่ม` : `${tempC}°C · กำลังอุ่น`;
+          label = tempC >= 65 ? `${tempC}°C · ร้อนพร้อมดื่ม` : `${tempC}°C · อุ่น`;
           stateKey = tempC >= 65 ? 'hot' : 'warm';
           if (tempC >= 65) {
-            heatStateTag.textContent = 'READY 65–75°C';
             heatDesc.textContent = 'ซุปร้อน 65–75°C พร้อมลอกฟอยล์สแกน QR และยกซด!';
           }
         }
@@ -1713,7 +1747,7 @@
 
         if (p >= 1) {
           heatSim.active = false;
-          btnTwistHeat.textContent = '🔥 จำลองบิดฐาน 90° อีกครั้ง';
+          btnTwistHeat.textContent = 'ลองบิดสิ';
         }
       } else {
         // Ease base rot/lift back to target when not simulating
