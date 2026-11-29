@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEPLO·GO — ผ่าโครงสร้างวิศวกรรมตรงสเกล &amp; Shelf-Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700;800;900&family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FFF8EF;
+      --stone: #F3EAD9;
+      --stone-line: #E2D4BE;
+      --burgundy: #5A1422;
+      --burgundy-dark: #3B0914;
+      --gold: #C8962E;
+      --gold-soft: #FBF3DF;
+      --red: #C81E2B;
+      --blue: #0E6BA8;
+      --blue-soft: #EBF5FC;
+      --green: #166534;
+      --green-soft: #EAF8EF;
+      --ink: #1C1917;
+      --muted: #5A4F48;
+      --font-sans: 'Sarabun', system-ui, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 24px;
+      gap: 14px;
+    }
+    body.is-embed {
+      padding: 12px 16px;
+      gap: 10px;
+    }
+    body.is-embed .back-btn { display: none; }
+
+    /* Header matching uploaded schematic banner */
+    .sheet-head {
+      background: #FFFFFF;
+      border: 2px solid var(--stone-line);
+      border-top: 5px solid var(--burgundy);
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(59, 9, 20, 0.06);
+    }
+    .sheet-title-wrap h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--burgundy);
+      line-height: 1.15;
+    }
+    .sheet-title-wrap p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .head-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .spec-pill {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--burgundy-dark);
+    }
+    .spec-pill.pink {
+      background: #FDECEF;
+      border-color: #E28899;
+      color: #8A152B;
+    }
+    .spec-pill.blue {
+      background: var(--blue-soft);
+      border-color: #8FC4E8;
+      color: #0D4B78;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--burgundy);
+      color: #FFF8EF;
+      border: 1.5px solid var(--gold);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .back-btn:hover { background: var(--burgundy-dark); }
+
+    /* Main 3-Column Blueprint Grid */
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: 270px 330px minmax(0, 1fr);
+      gap: 16px;
+      flex: 1;
+      align-items: stretch;
+    }
+    @media (max-width: 1120px) {
+      .blueprint-grid { grid-template-columns: 1fr; }
+    }
+
+    .col-card {
+      background: #FFFFFF;
+      border: 1.8px solid var(--stone-line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(59, 9, 20, 0.05);
+    }
+    .col-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--burgundy);
+      text-align: center;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    /* Col 1: Exterior Hero View */
+    .ext-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at 50% 48%, #FFFDF8 0%, #F5ECDC 100%);
+      border-radius: 12px;
+      border: 1px solid var(--stone-line);
+      padding: 12px;
+      min-height: 440px;
+    }
+    .ext-dim-top {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy);
+      border-bottom: 2px solid var(--burgundy);
+      width: 170px;
+      text-align: center;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+    }
+    .ext-stage img {
+      max-height: 360px;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(45,10,16,0.18));
+    }
+    .ext-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Col 2: Interactive 1:1 SVG Cutaway */
+    .cut-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFCF6;
+      border-radius: 12px;
+      border: 1px solid var(--stone-line);
+      padding: 8px;
+    }
+    .cut-zone { cursor: pointer; transition: opacity 0.2s, filter 0.2s; }
+    .cut-zone:hover { filter: brightness(1.06); }
+    .cut-zone.is-active { filter: drop-shadow(0 0 8px rgba(200,150,46,0.85)); }
+
+    @keyframes seqPulse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .seq-lifting #svg-lower-water { animation: seqPulse 1.4s ease-in-out infinite; }
+    @keyframes waterFlood {
+      0% { opacity: 0.25; }
+      50% { opacity: 0.92; }
+      100% { opacity: 0.55; }
+    }
+    .seq-flooding #svg-flood-overlay { opacity: 1 !important; animation: waterFlood 1.2s ease-in-out infinite; }
+
+    /* Col 3: Engineering Spec Callouts + Shelf-Life + 3 Steps */
+    .specs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .zone-card {
+      background: #FFFFFF;
+      border: 2px solid var(--stone-line);
+      border-radius: 14px;
+      padding: 12px 15px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .zone-card:hover { transform: translateX(3px); border-color: var(--gold); }
+    .zone-card.is-active {
+      border-color: var(--burgundy);
+      box-shadow: 0 6px 18px rgba(90, 20, 34, 0.14);
+    }
+    .zone-card.lid { background: #F0F9FF; border-left: 6px solid #0E6BA8; }
+    .zone-card.headspace { background: #F9FAFB; border-left: 6px solid #64748B; }
+    .zone-card.cup { background: #FFF5F5; border-left: 6px solid #B91C1C; }
+    .zone-card.heat { background: #1B2432; color: #F8FAFC; border-color: #334155; border-left: 6px solid var(--gold); }
+    .zone-card.heat .z-title { color: #FDE68A; }
+    .zone-card.heat p, .zone-card.heat li { color: #E2E8F0; }
+
+    .z-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .z-title { font-size: 16px; font-weight: 800; color: var(--burgundy); }
+    .z-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .zb {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(90,20,34,0.1);
+      color: var(--burgundy);
+    }
+    .zb.red { background: var(--red); color: #FFF; }
+    .zb.gold { background: var(--gold-soft); border: 1px solid var(--gold); color: #5C3D02; }
+    .zb.dark { background: #334155; color: #F8FAFC; }
+
+    .z-list { list-style: none; display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.42; }
+    .z-list li::before { content: "• "; font-weight: 800; color: var(--gold); }
+
+    /* Shelf-Life Sub-Grid inside Soup Cup card */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (max-width: 720px) { .shelf-grid { grid-template-columns: 1fr; } }
+    .shelf-pill {
+      background: #FFFFFF;
+      border: 1.5px solid #E9B9BD;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .shelf-pill strong { color: var(--burgundy); display: block; font-size: 13.5px; }
+
+    /* 3-Step Heating Chamber Breakdown & Interactive Sequence */
+    .chamber-rows { display: flex; flex-direction: column; gap: 5px; margin: 6px 0 8px; }
+    .ch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13.5px;
+    }
+    .ch-mm {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      min-width: 58px;
+      text-align: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--gold);
+      color: #2D1904;
+      font-size: 12px;
+    }
+    .seq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    @media (max-width: 720px) { .seq-grid { grid-template-columns: 1fr; } }
+    .seq-btn {
+      text-align: left;
+      border: 1.5px solid #64748B;
+      background: rgba(255,255,255,0.09);
+      color: #F8FAFC;
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.35;
+      transition: all 0.16s ease;
+    }
+    .seq-btn:hover, .seq-btn.is-active {
+      border-color: var(--gold);
+      background: rgba(200, 150, 46, 0.24);
+    }
+    .seq-btn strong { color: #FDE68A; display: block; font-size: 13.5px; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <header class="sheet-head">
+    <div class="sheet-title-wrap">
+      <h1>TEPLO·GO — ผ่าโครงสร้างวิศวกรรมตรงสเกล 1:1 &amp; มาตรฐาน Shelf-Life</h1>
+      <p>คลิกแต่ละส่วนบนภาพตัดผ่าหรือการ์ดด้านขวา เพื่อตรวจสอบมิติวิศวกรรม วัสดุ ความปลอดภัยอาหาร และกลไก Twist-to-Cut Taut Foil Membrane</p>
+    </div>
+    <div class="head-badges">
+      <span class="spec-pill">Ø 86 × H 178 mm</span>
+      <span class="spec-pill pink">400 ml · 86% FILL</span>
+      <span class="spec-pill blue">12 / 128 / 38 mm</span>
+      <a class="back-btn" href="./teplo_go_presentation.html">← กลับสไลด์นำเสนอ</a>
+    </div>
+  </header>
+
+  <main class="blueprint-grid">
+    <!-- Column 1: Exterior 1:1 View -->
+    <section class="col-card">
+      <div class="col-kicker">Exterior View (1:1 Scale)</div>
+      <div class="ext-stage">
+        <div class="ext-dim-top">◀━━━ Ø 86 mm (Straight Zero-Taper) ━━━▶</div>
+        <img src="./blender_3d/renders/render_01_hero_hot_red_transparent.png" alt="TEPLO·GO Exterior Hero View">
+        <div class="ext-caption">
+          <b>Flush-Fit CPLA Lid · PBS-Kraft · Moscow Metro Sleeve</b><br>
+          ฐานบิด 38 mm ร่องจับกันลื่น · สติกเกอร์ Thermochromic เนื้อด้าน (🔵→🟡→🔴) · ตรา EAC
+        </div>
+      </div>
+    </section>
+
+    <!-- Column 2: True-to-Scale Interactive SVG Cutaway -->
+    <section class="col-card">
+      <div class="col-kicker">True-to-Scale Cutaway (12 / 128 / 38 mm)</div>
+      <div class="cut-stage">
+        <svg id="cutawaySvg" viewBox="0 0 380 510" style="width:100%;max-height:540px;" aria-label="แบบตัดผ่าวิศวกรรม TEPLO·GO 12/128/38 mm">
+          <!-- Total Height Bracket -->
+          <line x1="22" y1="30" x2="22" y2="480" stroke="#5A1422" stroke-width="1.5"/>
+          <line x1="16" y1="30" x2="28" y2="30" stroke="#5A1422" stroke-width="1.5"/>
+          <line x1="16" y1="480" x2="28" y2="480" stroke="#5A1422" stroke-width="1.5"/>
+          <text x="14" y="255" transform="rotate(-90 14 255)" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#5A1422">TOTAL 178 mm (100%)</text>
+
+          <!-- Outer PBS-Kraft Wall -->
+          <rect x="70" y="30" width="180" height="450" rx="10" fill="#DEC49F" stroke="#5A1422" stroke-width="2"/>
+
+          <!-- 1. Top Lid 12mm (y=30..62) -->
+          <g class="cut-zone" data-zone="lid">
+            <rect x="68" y="28" width="184" height="24" rx="5" fill="#1F2429" stroke="#111" stroke-width="1.5"/>
+            <rect x="86" y="24" width="38" height="7" rx="3" fill="#2F373F"/>
+            <!-- Silicone Rim-Lock Seal -->
+            <rect x="71" y="52" width="178" height="6" rx="3" fill="#06B6D4"/>
+            <!-- Easy Peel QR Foil -->
+            <rect x="80" y="59" width="160" height="5" fill="#D1D5DB" stroke="#6B7280" stroke-width="0.8"/>
+            <rect x="140" y="57" width="40" height="8" rx="2" fill="#FFF" stroke="#5A1422" stroke-width="1"/>
+            <text x="160" y="63.5" text-anchor="middle" font-family="JetBrains Mono" font-size="6.5" font-weight="700" fill="#5A1422">QR</text>
+            <text x="262" y="45" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#0E6BA8">12 mm (6.7%)</text>
+          </g>
+
+          <!-- 2. Headspace 15mm (y=65..95) -->
+          <g class="cut-zone" data-zone="headspace">
+            <rect x="82" y="66" width="156" height="32" fill="#FFFBEB" stroke="#CBD5E1" stroke-dasharray="3,2"/>
+            <text x="160" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#475569">15 mm HEADSPACE (14%)</text>
+            <text x="262" y="84" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#64748B">Expansion</text>
+          </g>
+
+          <!-- 3. Soup Cup 128mm (y=98..384) -->
+          <g class="cut-zone" data-zone="cup">
+            <rect x="78" y="66" width="164" height="318" rx="6" fill="none" stroke="#EFE6D5" stroke-width="6"/>
+            <rect x="83" y="98" width="154" height="281" rx="8" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.5"/>
+            <!-- Diced Borscht Chunks -->
+            <rect x="102" y="122" width="13" height="13" rx="2" fill="#F59E0B" opacity="0.85"/>
+            <rect x="145" y="140" width="15" height="12" rx="2" fill="#5B210E" opacity="0.9"/>
+            <rect x="192" y="130" width="12" height="12" rx="2" fill="#DC2626" opacity="0.85"/>
+            <rect x="115" y="185" width="14" height="14" rx="2" fill="#7F1D1D" opacity="0.9"/>
+            <rect x="166" y="205" width="16" height="13" rx="2" fill="#FBBF24" opacity="0.8"/>
+            <rect x="200" y="245" width="13" height="13" rx="2" fill="#5B210E" opacity="0.9"/>
+            <rect x="128" y="275" width="15" height="12" rx="2" fill="#F59E0B" opacity="0.85"/>
+            <rect x="172" y="315" width="14" height="14" rx="2" fill="#78350F" opacity="0.9"/>
+            <rect x="108" y="335" width="13" height="12" rx="2" fill="#FDE68A" opacity="0.75"/>
+            <text x="160" y="236" text-anchor="middle" font-family="Sarabun" font-size="14" font-weight="800" fill="#FFF8EF">ซุป 400 ml (86% Fill)</text>
+            <text x="160" y="254" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#FDE68A">PP/EVOH/PP · 121.1°C</text>
+            <text x="262" y="236" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#B91C1C">128 mm (71.9%)</text>
+          </g>
+
+          <!-- Sealed Cup Barrier Line -->
+          <rect x="72" y="384" width="176" height="4" fill="#5A1422"/>
+
+          <!-- 4. Heating Chamber 38mm (y=388..480) -->
+          <g class="cut-zone" data-zone="heat">
+            <rect x="74" y="388" width="172" height="92" rx="5" fill="#1E293B"/>
+            <!-- Flood overlay triggered on Step 3 -->
+            <rect id="svg-flood-overlay" x="80" y="392" width="160" height="42" rx="6" fill="#0EA5E9" opacity="0"/>
+            <!-- 16mm OEM Bare CaO Pouch -->
+            <rect x="86" y="394" width="148" height="32" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+            <text x="160" y="414" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1E293B">OEM Bare CaO (70–80 g)</text>
+
+            <!-- 4mm Molded PP Saw-Tooth Ring -->
+            <polygon points="84,435 94,427 104,435 114,427 124,435 134,427 144,435 154,427 164,435 174,427 184,435 194,427 204,435 214,427 224,435 234,427 236,435" fill="#94A3B8"/>
+
+            <!-- Lower Water Cup & Twist Base 18mm -->
+            <g id="svg-lower-water">
+              <!-- Taut Foil Membrane -->
+              <line x1="86" y1="440" x2="234" y2="440" stroke="#E2E8F0" stroke-width="2.5"/>
+              <!-- 45ml Water Cup -->
+              <rect x="86" y="442" width="148" height="26" rx="4" fill="#0284C7" stroke="#BAE6FD" stroke-width="1.2"/>
+              <text x="160" y="459" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#FFFFFF">45 ml RIGID WATER CUP</text>
+              <!-- Twist 90 Base -->
+              <rect x="70" y="468" width="180" height="14" rx="4" fill="#111827" stroke="#C8962E" stroke-width="1.2"/>
+              <text x="160" y="478" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="700" fill="#FDE68A">TWIST 90° BASE</text>
+            </g>
+            <text x="262" y="438" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#C8962E">38 mm (21.4%)</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Column 3: Detailed Callout Stack & Shelf-Life -->
+    <section class="specs-col">
+      <article class="zone-card lid is-active" data-zone="lid">
+        <div class="z-head">
+          <div class="z-title">12 mm TOP LID SYSTEM · ฝา CPLA + Rim-Lock + Unique QR Foil</div>
+          <div class="z-badges"><span class="zb">Formacia / DoEco</span></div>
+        </div>
+        <ul class="z-list">
+          <li>ฝา Flush-Fit CPLA สีดำด้านเรียบเสมอขอบ (ทนร้อน ~90–100°C) + ช่อง Cool-Sip &amp; รูระบายไอน้ำ</li>
+          <li>แหวนซิลิโคนสีฟ้า Rim-Lock 360° กันซุปรั่ว + ฟอยล์ลอกง่ายพิมพ์ Unique QR ใต้ฝา (8 ฟรี 1 กันแอบสแกน)</li>
+        </ul>
+      </article>
+
+      <article class="zone-card headspace" data-zone="headspace">
+        <div class="z-head">
+          <div class="z-title">15 mm HEADSPACE · ช่องขยายตัวสุญญากาศ (14% ของความลึกถ้วย)</div>
+        </div>
+        <ul class="z-list">
+          <li>พื้นที่ควบคุมการขยายตัวของซุปเมื่อเดือดร้อน 65–75°C เหนือระดับซุป 400 ml ป้องกันซุปพุ่งล้นเวลาเปิดฝา</li>
+        </ul>
+      </article>
+
+      <article class="zone-card cup" data-zone="cup">
+        <div class="z-head">
+          <div class="z-title">128 mm SOUP CUP (71.9% H) · PP/EVOH/PP 5-LAYER RETORT &amp; SHELF-LIFE</div>
+          <div class="z-badges">
+            <span class="zb red">400 ml · 86% FILL</span>
+            <span class="zb gold">หั่นเต๋า ≤ 6 mm</span>
+            <span class="zb">121.1°C Sterile</span>
+          </div>
+        </div>
+        <ul class="z-list">
+          <li>ถ้วยแข็ง 5 ชั้น PP/EVOH/PP (Georg Polymer) ก้นมนแนบซอง CaO · เนื้อสัตว์ผ่าน FGIS Mercury (Miratorg/Cherkizovo)</li>
+        </ul>
+        <div class="shelf-grid">
+          <div class="shelf-pill">
+            <strong>1. เก็บอุณหภูมิห้อง 12–24 เดือน</strong>
+            ฆ่าเชื้อ Retort 121.1°C (F₀ ≥ 3 นาที) ทำลายสปอร์ <i>C. botulinum</i> ไร้สารกันบูด
+          </div>
+          <div class="shelf-pill">
+            <strong>2. พัก EVOH Retort Shock 10–14 วัน</strong>
+            ให้ไอน้ำที่แทรกในชั้น EVOH คายออกจนค่ากั้นออกซิเจนคืนตัว 100% ก่อนแพ็ก
+          </div>
+          <div class="shelf-pill">
+            <strong>3. USDA Two-Hour Rule ≤ 2 ชม.</strong>
+            หลังเปิดฝาเข้า Danger Zone 4–60°C กินให้หมดใน 2 ชม. (แช่ ≤4°C ได้ 3–4 วัน)
+          </div>
+        </div>
+      </article>
+
+      <article class="zone-card heat" data-zone="heat">
+        <div class="z-head">
+          <div class="z-title">38 mm HEATING CHAMBER (21.4% H) — TWIST-TO-CUT TAUT FOIL MEMBRANE</div>
+          <div class="z-badges"><span class="zb dark">Zero Floating Bags · Zero Metal Pins</span></div>
+        </div>
+        <div class="chamber-rows">
+          <div class="ch-row"><span class="ch-mm">16 mm</span><div><b>Upper · OEM Bare CaO Non-Al Pouch (70–80 g):</b> สูตรไร้ผงอะลูมิเนียม ไร้ก๊าซ H₂ (Greltek/NPK SOTA)</div></div>
+          <div class="ch-row"><span class="ch-mm">4 mm</span><div><b>Middle · Molded PP Saw-Tooth Cutter Ring:</b> วงแหวนฟัน 16 ซี่ฉีดขึ้นรูปชิ้นเดียว ฉีกฟอยล์ 360°</div></div>
+          <div class="ch-row"><span class="ch-mm">18 mm</span><div><b>Lower · Rigid 45 ml Water Cup + Taut Foil + Twist Base:</b> ถ้วยน้ำปิดฟอยล์ขึงตึงบนเกลียว 90°</div></div>
+        </div>
+        <div class="seq-grid">
+          <button type="button" class="seq-btn is-active" data-seq="1"><strong>1. บิดฐาน Twist 90°</strong>บิดฐานสีดำตามลูกศร เกลียวข้างสั้นพร้อมตัดฟอยล์ทันที</button>
+          <button type="button" class="seq-btn" data-seq="2"><strong>2. ยกตัว +5 mm (Lift)</strong>ฐานยกขึ้น 5 mm ดันวงแหวนฟัน PP ฉีกฟอยล์ 360°</button>
+          <button type="button" class="seq-btn" data-seq="3"><strong>3. น้ำ 45 ml ท่วม CaO</strong>CaO+H₂O (ΔH° −65.2 kJ/mol) ร้อน 65–75°C ใน 6–10 นาที</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.body.classList.add('is-embed');
+    }
+    const zoneEls = Array.from(document.querySelectorAll('.zone-card'));
+    const svgZones = Array.from(document.querySelectorAll('.cut-zone'));
+    function setZone(z) {
+      zoneEls.forEach(c => c.classList.toggle('is-active', c.dataset.zone === z));
+      svgZones.forEach(s => s.classList.toggle('is-active', s.dataset.zone === z));
+    }
+    zoneEls.forEach(c => c.addEventListener('click', () => setZone(c.dataset.zone)));
+    svgZones.forEach(s => s.addEventListener('click', () => setZone(s.dataset.zone)));
+
+    const svgEl = document.getElementById('cutawaySvg');
+    const seqBtns = Array.from(document.querySelectorAll('.seq-btn'));
+    function setSeq(n) {
+      seqBtns.forEach(b => b.classList.toggle('is-active', b.dataset.seq === String(n)));
+      svgEl.classList.remove('seq-lifting', 'seq-flooding');
+      if (String(n) === '2') svgEl.classList.add('seq-lifting');
+      if (String(n) === '3') svgEl.classList.add('seq-flooding');
+      setZone('heat');
+    }
+    seqBtns.forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); setSeq(b.dataset.seq); }));
+  </script>
+</body>
+</html>
