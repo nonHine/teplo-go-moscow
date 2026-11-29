@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>TEPLO·GO 3D Exploded Viewer — ซุปกระบอกตรงอุ่นร้อนในตัว 400 ml</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.169.0",
+        "three/addons/": "https://esm.sh/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --cream: #FFF8EF;
+      --stone: #EFE4D4;
+      --stone-deep: #E2D2BC;
+      --burgundy: #5A1422;
+      --burgundy-dark: #3D0B16;
+      --gold: #D9A74A;
+      --gold-soft: #F5E1B8;
+      --borscht: #D91E2A;
+      --ink: #1A1416;
+      --ink-muted: #5A4B4F;
+      --cold-blue: #1E78FF;
+      --warm-amber: #E59B00;
+      --hot-red: #E52222;
+      --font-body: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --header-h: 60px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--borscht);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    small.thb {
+      font-size: 0.8em;
+      font-weight: 600;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    /* Top Editorial Header */
+    .viewer-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background-color: var(--burgundy);
+      color: var(--cream);
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 14px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-block-size: 44px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      background-color: rgba(255, 248, 239, 0.12);
+      border: 1.5px solid var(--gold);
+      color: var(--cream);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 200ms var(--ease-spring), background-color 160ms ease;
+    }
+
+    .back-link:hover {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+      transform: translateY(-1px);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: clamp(1.05rem, 2.5vw, 1.32rem);
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone);
+      white-space: nowrap;
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .brand-sub { display: inline; }
+    }
+
+    .live-temp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-block-size: 36px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background-color: var(--burgundy-dark);
+      border: 1.5px solid var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cream);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .temp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: var(--hot-red);
+      border: 1.5px solid #FFFFFF;
+      flex-shrink: 0;
+      transition: background-color 220ms ease;
+    }
+
+    /* Main Split App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 416px;
+      min-height: calc(100dvh - var(--header-h));
+    }
+
+    @media (min-width: 980px) {
+      body {
+        height: 100dvh;
+        overflow: hidden;
+      }
+      .app-shell {
+        height: calc(100dvh - var(--header-h));
+        overflow: hidden;
+      }
+    }
+
+    @media (max-width: 979px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+    }
+
+    /* 3D Stage Column */
+    .stage-pane {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #FFFDF9 0%, #FFF8EF 52%, #EFE4D4 100%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    @media (max-width: 979px) {
+      .stage-pane {
+        height: 54dvh;
+        min-height: 340px;
+        max-height: 490px;
+        border-bottom: 3px solid var(--gold);
+      }
+    }
+
+    #canvas-host {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      flex: 1 1 auto;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #canvas-host:active {
+      cursor: grabbing;
+    }
+
+    #canvas-host canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Stage Floating HUD */
+    .stage-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .spec-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background-color: rgba(255, 248, 239, 0.92);
+      border: 1.5px solid var(--burgundy);
+      color: var(--burgundy);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      max-width: 100%;
+    }
+
+    .active-part-toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background-color: var(--burgundy);
+      color: var(--cream);
+      border: 1.5px solid var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      max-width: 60%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stage-hud-bottom {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .cam-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .cam-btn {
+      min-block-size: 38px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--burgundy);
+      background-color: rgba(255, 248, 239, 0.94);
+      color: var(--burgundy);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: transform 180ms var(--ease-spring), background-color 160ms ease;
+    }
+
+    .cam-btn:hover {
+      transform: translateY(-1px);
+      background-color: var(--stone);
+    }
+
+    .cam-btn.is-active {
+      background-color: var(--burgundy);
+      color: var(--cream);
+      border-color: var(--gold);
+    }
+
+    .gesture-hint {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background-color: rgba(26, 20, 22, 0.78);
+      color: var(--cream);
+      font-size: 0.72rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .gesture-hint { display: inline-flex; }
+    }
+
+    /* Loading & Error Overlay */
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: rgba(255, 248, 239, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 280ms ease;
+    }
+
+    .stage-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner-ring {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      border: 4px solid var(--stone-deep);
+      border-top-color: var(--burgundy);
+      border-right-color: var(--gold);
+      animation: spin360 0.85s linear infinite;
+    }
+
+    @keyframes spin360 {
+      to { transform: rotate(360deg); }
+    }
+
+    .overlay-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: var(--burgundy);
+      margin: 0;
+    }
+
+    .overlay-sub {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 340px;
+    }
+
+    .retry-btn {
+      min-block-size: 44px;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      border: 2px solid var(--gold);
+      background-color: var(--burgundy);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    /* Right Editorial Inspector & Control Drawer */
+    .inspector-pane {
+      background-color: var(--cream);
+      border-left: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 979px) {
+      .inspector-pane {
+        border-left: 0;
+        padding: 14px 14px 32px;
+      }
+    }
+
+    .panel-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--stone-deep);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .panel-card.burgundy-accent {
+      background-color: var(--burgundy);
+      color: var(--cream);
+      border-color: var(--gold);
+    }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-card.burgundy-accent .card-kicker {
+      color: var(--gold);
+    }
+
+    /* Explode Slider Control */
+    .explode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .explode-pct-badge {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background-color: var(--burgundy);
+      color: var(--gold);
+    }
+
+    .range-input {
+      width: 100%;
+      height: 10px;
+      accent-color: var(--burgundy);
+      cursor: pointer;
+      margin: 4px 0 12px;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-block-size: 44px;
+      padding: 8px 12px;
+      border-radius: 9999px;
+      border: 2px solid var(--burgundy);
+      background-color: var(--cream);
+      color: var(--burgundy);
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: transform 200ms var(--ease-spring), background-color 160ms ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      background-color: var(--stone);
+    }
+
+    .action-btn.primary {
+      background-color: var(--burgundy);
+      color: var(--cream);
+      border-color: var(--gold);
+    }
+
+    .action-btn.primary:hover {
+      background-color: var(--burgundy-dark);
+    }
+
+    .action-btn.heat-cta {
+      width: 100%;
+      background-color: var(--borscht);
+      color: #FFFFFF;
+      border-color: var(--gold);
+      font-size: 0.92rem;
+      min-block-size: 48px;
+    }
+
+    .action-btn.heat-cta:hover {
+      background-color: #B71420;
+    }
+
+    /* Twist-to-Heat Live Status Strip */
+    .heat-status-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background-color: rgba(255, 248, 239, 0.12);
+      border: 1px solid rgba(217, 167, 74, 0.5);
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .heat-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: rgba(255, 248, 239, 0.2);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .heat-progress-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--cold-blue) 0%, #FFB800 50%, var(--hot-red) 100%);
+      transform-origin: left center;
+      transform: scaleX(1);
+      transition: transform 140ms linear;
+    }
+
+    /* Thermochromic Sticker Manual Buttons */
+    .thermo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .thermo-btn {
+      min-block-size: 44px;
+      padding: 6px 6px;
+      border-radius: 12px;
+      border: 2px solid var(--stone-deep);
+      background-color: var(--cream);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      transition: transform 180ms var(--ease-spring), border-color 160ms ease;
+    }
+
+    .thermo-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .thermo-btn.is-active[data-thermo="cold"] {
+      background-color: #E8F1FF;
+      border-color: var(--cold-blue);
+      color: #0B3B8C;
+    }
+
+    .thermo-btn.is-active[data-thermo="warm"] {
+      background-color: #FFF5D6;
+      border-color: var(--warm-amber);
+      color: #7A4F00;
+    }
+
+    .thermo-btn.is-active[data-thermo="hot"] {
+      background-color: #FFE8E8;
+      border-color: var(--hot-red);
+      color: #8A0F14;
+    }
+
+    /* 8-Part Chips Grid */
+    .parts-chips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .part-chip {
+      min-block-size: 44px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--stone-deep);
+      background-color: var(--cream);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 180ms var(--ease-spring), background-color 160ms ease;
+    }
+
+    .part-chip:hover {
+      background-color: var(--stone);
+      transform: translateY(-1px);
+    }
+
+    .part-chip.is-selected {
+      background-color: var(--burgundy);
+      color: var(--cream);
+      border-color: var(--gold);
+    }
+
+    .chip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: var(--gold-soft);
+      color: var(--burgundy-dark);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .part-chip.is-selected .chip-num {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+    }
+
+    .chip-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    /* Selected Part Detail Card */
+    .detail-box {
+      background-color: var(--stone);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .detail-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background-color: var(--burgundy);
+      color: var(--gold);
+    }
+
+    .detail-cost {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--borscht);
+    }
+
+    .detail-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+
+    .detail-desc {
+      margin: 0 0 10px;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .partner-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(90, 20, 34, 0.3);
+      font-size: 0.78rem;
+    }
+
+    .partner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--burgundy);
+      color: var(--burgundy);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .partner-pill:hover {
+      background-color: var(--burgundy);
+      color: var(--cream);
+    }
+
+    /* Compact Financial Footer Pill */
+    .bom-footer-strip {
+      background-color: var(--burgundy-dark);
+      color: var(--cream);
+      border-radius: 14px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+
+    .bom-footer-strip strong {
+      font-family: var(--font-mono);
+      color: var(--gold);
+    }
+
+    @media (max-width: 480px) {
+      .viewer-header { padding: 0 8px; gap: 6px; }
+      .header-left { gap: 6px; }
+      .back-link { padding: 0 9px; font-size: 0.72rem; min-block-size: 38px; }
+      .brand-title { font-size: 0.92rem; letter-spacing: 0.02em; }
+      .live-temp-pill { padding: 3px 8px; font-size: 0.7rem; gap: 5px; }
+      .cam-presets { width: 100%; justify-content: center; gap: 4px; flex-wrap: nowrap; }
+      .cam-btn { padding: 4px 7px; font-size: 0.67rem; min-block-size: 34px; white-space: nowrap; }
+      .stage-hud-top { top: 8px; left: 8px; right: 8px; }
+      .stage-hud-bottom { bottom: 8px; left: 6px; right: 6px; }
+      .spec-tag, .active-part-toast { font-size: 0.66rem; padding: 4px 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner-ring { animation: none; }
+      .action-btn, .cam-btn, .thermo-btn, .part-chip, .back-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="viewer-header">
+    <div class="header-left">
+      <a class="back-link" href="../teplo_go_presentation.html" aria-label="กลับไปยังสไลด์นำเสนอ TEPLO·GO">
+        <span aria-hidden="true">←</span>
+        <span>สไลด์นำเสนอ</span>
+      </a>
+      <div class="brand-lockup">
+        <h1 class="brand-title">TEPLO·GO 3D</h1>
+        <span class="brand-sub">Ø86×178 mm · 400 ml</span>
+      </div>
+    </div>
+    <div class="live-temp-pill" aria-live="polite" id="header-temp-pill">
+      <span class="temp-dot" id="header-temp-dot" aria-hidden="true"></span>
+      <span id="header-temp-text">72°C · พร้อมดื่ม</span>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- Left / Top Interactive 3D Studio Viewport -->
+    <section class="stage-pane" aria-label="พื้นที่แสดงโมเดล 3 มิติ TEPLO·GO">
+      <div class="stage-hud-top">
+        <span class="spec-tag">8-PART GLB · 1:1 CAD</span>
+        <span class="active-part-toast" id="hud-part-toast" aria-live="polite">05 · เปลือก PBS-Kraft &amp; ปลอก Metro</span>
+      </div>
+
+      <div id="canvas-host" role="application" aria-label="โมเดล 3 มิติซุปกระบอก TEPLO·GO ลากเพื่อหมุนและคลิกเพื่อตรวจแต่ละชิ้นส่วน"></div>
+
+      <div class="stage-hud-bottom">
+        <div class="cam-presets" role="group" aria-label="มุมกล้องด่วน">
+          <button type="button" class="cam-btn is-active" data-cam="front">หน้า Front</button>
+          <button type="button" class="cam-btn" data-cam="back">หลัง TR CU 022</button>
+          <button type="button" class="cam-btn" data-cam="top">มุมบน Lid</button>
+          <button type="button" class="cam-btn" data-cam="exploded">แยก 8 ชิ้น Exploded</button>
+        </div>
+        <span class="gesture-hint">ลากหมุน · ซูม · แตะชิ้นส่วนเพื่อตรวจสเปก</span>
+      </div>
+
+      <!-- Loading & Graceful Error Overlay -->
+      <div class="stage-overlay" id="stage-overlay" role="status" aria-live="polite">
+        <div class="spinner-ring" id="overlay-spinner" aria-hidden="true"></div>
+        <p class="overlay-title" id="overlay-title">กำลังโหลดโมเดล 3D TEPLO·GO</p>
+        <p class="overlay-sub" id="overlay-sub">กำลังเตรียมชิ้นส่วน 8 ชั้นและพื้นผิวสตูดิโอ 4K…</p>
+        <button type="button" class="retry-btn" id="retry-load-btn" hidden>ลองโหลดใหม่อีกครั้ง</button>
+      </div>
+    </section>
+
+    <!-- Right / Bottom Editorial Controls & 8-Part Inspector -->
+    <aside class="inspector-pane" aria-label="แผงควบคุมการแยกชิ้นส่วนและข้อมูลสเปก">
+      <!-- 1. Explode Control Card -->
+      <div class="panel-card">
+        <div class="card-kicker">
+          <span>EXPLODED VIEW CONTROL</span>
+          <span class="explode-pct-badge" id="explode-pct-badge">0% ประกอบรวม</span>
+        </div>
+        <label for="explode-slider" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">ระดับการแยกชิ้นส่วน 0 ถึง 100 เปอร์เซ็นต์</label>
+        <input type="range" id="explode-slider" class="range-input" min="0" max="100" value="0" step="1">
+        <div class="btn-row-2">
+          <button type="button" class="action-btn primary" id="btn-toggle-explode">แยก 8 ชิ้น (Explode)</button>
+          <button type="button" class="action-btn" id="btn-reset-view">รีเซ็ตมุมมอง</button>
+        </div>
+      </div>
+
+      <!-- 2. Twist-to-Heat Simulation Card -->
+      <div class="panel-card burgundy-accent">
+        <div class="card-kicker">
+          <span>TWIST-TO-CUT TAUT FOIL (38 MM BASE)</span>
+          <span id="heat-state-tag">READY</span>
+        </div>
+        <button type="button" class="action-btn heat-cta" id="btn-twist-heat">
+          🔥 จำลองบิดฐาน 90° (Twist-to-Heat)
+        </button>
+        <div class="heat-status-bar" aria-live="polite">
+          <span id="heat-desc">บิด 90° ยกฐาน +5 mm ฉีกฟอยล์น้ำ 45 ml สู่ CaO</span>
+          <strong id="heat-temp-readout" style="font-family:var(--font-mono);color:var(--gold);white-space:nowrap;">72°C</strong>
+        </div>
+        <div class="heat-progress-track" aria-hidden="true">
+          <div class="heat-progress-fill" id="heat-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- 3. Manual Thermochromic Sticker State -->
+      <div class="panel-card">
+        <div class="card-kicker">
+          <span>THERMOCHROMIC LEUCO DYE STICKER</span>
+          <span>ไร้แก้ว · MATTE-SATIN</span>
+        </div>
+        <div class="thermo-grid" role="group" aria-label="สลับสถานะสีสติกเกอร์วัดอุณหภูมิ">
+          <button type="button" class="thermo-btn" data-thermo="cold">🔵 เย็น<br>&lt;40°C</button>
+          <button type="button" class="thermo-btn" data-thermo="warm">🟡 อุ่น<br>40–60°C</button>
+          <button type="button" class="thermo-btn is-active" data-thermo="hot">🔴 พร้อมดื่ม<br>65–75°C</button>
+        </div>
+      </div>
+
+      <!-- 4. Clickable 8-Part Inspector -->
+      <div class="panel-card">
+        <div class="card-kicker">
+          <span>8-COMPONENT INSPECTOR</span>
+          <span>แตะ 3D หรือปุ่มด้านล่าง</span>
+        </div>
+
+        <div class="parts-chips" id="parts-chips" role="group" aria-label="เลือกชิ้นส่วน 1 ถึง 8"></div>
+
+        <div class="detail-box" aria-live="polite">
+          <div class="detail-head">
+            <span class="detail-badge" id="detail-badge">PART 05 / 08</span>
+            <span class="detail-cost" id="detail-cost">11 + 3 RUB <small class="thb">(≈6.2 บ.)</small></span>
+          </div>
+          <h2 class="detail-title" id="detail-title">เปลือกกระบอก PBS-Kraft + ปลอก Moscow Metro + สติกเกอร์ Thermochromic</h2>
+          <p class="detail-desc" id="detail-desc"></p>
+          <div class="partner-row" id="detail-partners"></div>
+        </div>
+      </div>
+
+      <!-- 5. Compact Verified BOM & Retail Strip -->
+      <div class="bom-footer-strip">
+        <span>BOM โรงงานเอง: <strong>126 RUB</strong> <small class="thb">(≈52 บ.)</small></span>
+        <span>ปลีกเฉลี่ย: <strong>249 RUB</strong> <small class="thb">(≈103 บ.)</small></span>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // Exact 8 named component nodes in ./teplo_go.glb (Y-up meters)
+    const PARTS = [
+      {
+        idx: 0,
+        num: '01',
+        nodeName: 'Part_01_Lid_CPLA',
+        explodeY: 0.115,
+        shortLabel: 'ฝา CPLA 12 mm',
+        title: 'ฝาชีวภาพ Flush-Fit CPLA (12 mm) + ช่อง Cool-Sip',
+        costHtml: '6 RUB <small class="thb">(≈2.5 บ.)</small>',
+        spec: 'ฝาชีวภาพทนร้อน CPLA เรียบเสมอตัวกระบอก (Flush-Fit ไร้ขอบยื่น) พร้อมช่องยกซด Cool-Sip วาล์วกันหก Anti-Spill และรูระบายไอน้ำ Micro Steam-Vent ยกซดมือเดียวได้แม้ใส่ถุงมือกันหนาว',
+        focusY: 0.172,
+        partners: [
+          { name: 'Formacia', url: 'https://formacia.ru/' },
+          { name: 'PolyKap', url: 'https://polykap.ru/' },
+          { name: 'DoEco', url: 'https://doeco.ru/' }
+        ]
+      },
+      {
+        idx: 1,
+        num: '02',
+        nodeName: 'Part_02_Silicone_Gasket',
+        explodeY: 0.088,
+        shortLabel: 'ซีลซิลิโคน 360°',
+        title: 'แหวนซีลซิลิโคน 360° Rim-Lock Seal',
+        costHtml: 'รวมในชุดฝา 6 RUB <small class="thb">(≈2.5 บ.)</small>',
+        spec: 'แหวนซิลิโคนเกรดอาหารล็อกปากถ้วยแข็ง PP/EVOH/PP รอบทิศ 360° ป้องกันซุปร้อนรั่วซึม 100% ระหว่างเดินหรือโดยสารรถไฟฟ้า Moscow Metro',
+        focusY: 0.166,
+        partners: [
+          { name: 'Formacia', url: 'https://formacia.ru/' },
+          { name: 'DoEco', url: 'https://doeco.ru/' }
+        ]
+      },
+      {
+        idx: 2,
+        num: '03',
+        nodeName: 'Part_03_QR_Foil_Seal',
+        explodeY: 0.062,
+        shortLabel: 'ฟอยล์ Unique QR',
+        title: 'แผ่นฟอยล์ Easy-Peel พิมพ์ Unique QR Code ใต้ฝา (8 ฟรี 1)',
+        costHtml: 'รวมในชุดถ้วย 19 RUB <small class="thb">(≈8 บ.)</small>',
+        spec: 'ปิดผนึกสุญญากาศทนฆ่าเชื้อ Retort 121.1°C พร้อมพิมพ์รหัส Unique QR Code ใช้ครั้งเดียวไว้ด้านในแผ่นฟอยล์ป้องกันคนแอบสแกนสะสมแต้มฟรีโดยไม่ซื้อ (8 แต้มแลกฟรี 1 กระบอก + ส่วนลด 10–15%)',
+        focusY: 0.164,
+        partners: [
+          { name: 'Georg Polymer', url: 'https://www.georgpolymer.ru/' }
+        ]
+      },
+      {
+        idx: 3,
+        num: '04',
+        nodeName: 'Part_04_Soup_And_Cup',
+        explodeY: 0.028,
+        shortLabel: 'ถ้วย & ซุป 400 ml',
+        title: 'ถ้วยแข็ง PP/EVOH/PP (128 mm) + ซุปบอร์ชต์รัสเซีย 400 ml (86%)',
+        costHtml: 'ถ้วย 19 + ซุป 35 RUB <small class="thb">(≈22.5 บ.)</small>',
+        spec: 'ถ้วยแข็งกั้นออกซิเจน 5 ชั้น PP/EVOH/PP ฆ่าเชื้อ 121.1°C เก็บอุณหภูมิห้องได้ 12–24 เดือน (พัก EVOH Retort Shock 14 วัน) บรรจุซุป 400 ml เต็ม 86% เหลือช่องว่างขยายตัว 15 mm เนื้อวัว/ผักหั่นเต๋า ≤ 6 mm ผ่านระบบ FGIS Mercury',
+        focusY: 0.105,
+        partners: [
+          { name: 'Georg Polymer', url: 'https://www.georgpolymer.ru/' },
+          { name: 'ABH Miratorg', url: 'https://miratorg.ru/' },
+          { name: 'Cherkizovo', url: 'https://cherkizovo.com/' }
+        ]
+      },
+      {
+        idx: 4,
+        num: '05',
+        nodeName: 'Part_05_Shell_And_Sleeve',
+        explodeY: 0.000,
+        shortLabel: 'เปลือก & สติกเกอร์',
+        title: 'กระบอกตรง PBS-Kraft + ปลอก Metro + สติกเกอร์ Thermochromic',
+        costHtml: 'กระบอก 11 + ฉลาก 3 RUB <small class="thb">(≈6.2 บ.)</small>',
+        spec: 'กระบอกทรงตรงดิ่ง Ø86×178 mm เคลือบ PBS ย่อยสลายได้ ปลอกลูกฟูกลายสถาปัตยกรรม Moscow Metro กันร้อนมือ ด้านหน้าติดสติกเกอร์ Leuco Dye Thermochromic เนื้อด้านไร้แก้วเปลี่ยนสีทั้งดวง (ฟ้า→เหลือง→แดง) ด้านหลังพิมพ์ฉลาก TR CU 022/2011 + EAC',
+        focusY: 0.092,
+        partners: [
+          { name: 'Formacia', url: 'https://formacia.ru/' },
+          { name: 'DoEco', url: 'https://doeco.ru/' },
+          { name: 'Rostest', url: 'https://rostest.ru/' },
+          { name: 'Sercons', url: 'https://www.serconsrus.ru/' }
+        ]
+      },
+      {
+        idx: 5,
+        num: '06',
+        nodeName: 'Part_06_CaO_Heater_Pouch',
+        explodeY: -0.042,
+        shortLabel: 'ไส้ซอง CaO ไร้ Al',
+        title: 'ไส้ซองความร้อน БНП OEM Bare Insert สูตร CaO ไร้ผง Al (16 mm)',
+        costHtml: '38 RUB <small class="thb">(≈15.8 บ.)</small>',
+        spec: 'สั่งผลิตเฉพาะไส้ซองแคลเซียมออกไซด์ 70–80 g ไร้ผงอะลูมิเนียม (ตัดถุงซิปล็อกใหญ่แบบชุดทหาร MRE ออก ลดต้นทุนจาก 70–95 เหลือ 38 RUB และไม่เกิดฝุ่นเคมีในโรงงานอาหาร) คายความร้อน ΔH° = −65.2 kJ/mol แยกขาดจากห้องซุป 100%',
+        focusY: 0.031,
+        partners: [
+          { name: 'Greltek', url: 'https://greltech.ru/' },
+          { name: 'NPK SOTA', url: 'https://npksota.ru/' },
+          { name: 'Kronidov', url: 'https://kronidov.ru/' }
+        ]
+      },
+      {
+        idx: 6,
+        num: '07',
+        nodeName: 'Part_07_Sawtooth_Cutter',
+        explodeY: -0.072,
+        shortLabel: 'วงแหวนฟันกรีด 360°',
+        title: 'วงแหวนฟันพลาสติก PP ฉีกฟอยล์ 360° (4 mm · 16 ฟัน)',
+        costHtml: 'รวมในชุดฐาน 11 RUB <small class="thb">(≈5 บ.)</small>',
+        spec: 'ชิ้นส่วนฉีดขึ้นรูปพลาสติก PP ชิ้นเดียวไร้เข็มโลหะ มีฟันกรีดคม 16 ซี่รอบวง เมื่อฐานด้านล่างถูกบิดยกขึ้น 5 mm ฟันทั้ง 16 ซี่จะกรีดแผ่นฟอยล์ขึงตึงให้ขาดรอบทิศ 360° ในทันที',
+        focusY: 0.023,
+        partners: [
+          { name: 'Formacia', url: 'https://formacia.ru/' },
+          { name: 'PolyKap', url: 'https://polykap.ru/' }
+        ]
+      },
+      {
+        idx: 7,
+        num: '08',
+        nodeName: 'Part_08_Water_And_Twist_Base',
+        explodeY: -0.110,
+        shortLabel: 'ถ้วยน้ำ & ฐานบิด 90°',
+        title: 'ถ้วยน้ำ 45 ml + แผ่นฟอยล์ขึงตึง + ฐานบิด TWIST 90° (18 mm)',
+        costHtml: 'รวมในชุดฐาน & ไส้อุ่น',
+        spec: 'ฐานกันลื่นสีดำด้านมีร่อง Knurled Grip และป้ายทอง TWIST 90° ภายในบรรจุถ้วยน้ำแข็ง 45 ml ปิดผนึกด้วยแผ่นฟอยล์อะลูมิเนียมขึงตึง เกลียวข้าง 3 จุดยกฐานขึ้น 5 mm เมื่อบิด 90° ปล่อยน้ำไหลท่วมซอง CaO อย่างทั่วถึง',
+        focusY: 0.010,
+        partners: [
+          { name: 'Greltek', url: 'https://greltech.ru/' },
+          { name: 'NPK SOTA', url: 'https://npksota.ru/' }
+        ]
+      }
+    ];
+
+    const THERMO_STATES = {
+      cold: {
+        hex: '#1E78FF',
+        color: new THREE.Color('#1E78FF'),
+        emissive: new THREE.Color('#1E78FF'),
+        emissiveIntensity: 0.22,
+        tempText: '15°C · เย็น',
+        shortTemp: '15°C',
+        progress: 0.08
+      },
+      warm: {
+        hex: '#FFB800',
+        color: new THREE.Color('#FFB800'),
+        emissive: new THREE.Color('#FFB800'),
+        emissiveIntensity: 0.26,
+        tempText: '52°C · กำลังอุ่น',
+        shortTemp: '52°C',
+        progress: 0.56
+      },
+      hot: {
+        hex: '#E52222',
+        color: new THREE.Color('#E52222'),
+        emissive: new THREE.Color('#E52222'),
+        emissiveIntensity: 0.30,
+        tempText: '72°C · พร้อมดื่ม',
+        shortTemp: '72°C',
+        progress: 1.0
+      }
+    };
+
+    function getPresetForViewport(key) {
+      const portrait = host.clientWidth < 520;
+      const presets = {
+        front: {
+          pos: new THREE.Vector3(0.0, 0.104, portrait ? 0.42 : 0.36),
+          target: new THREE.Vector3(0.0, portrait ? 0.086 : 0.090, 0.0)
+        },
+        back: {
+          pos: new THREE.Vector3(0.0, 0.104, portrait ? -0.42 : -0.36),
+          target: new THREE.Vector3(0.0, portrait ? 0.086 : 0.090, 0.0)
+        },
+        top: {
+          pos: new THREE.Vector3(0.0, 0.32, 0.16),
+          target: new THREE.Vector3(0.0, 0.135, 0.0)
+        },
+        exploded: {
+          pos: new THREE.Vector3(portrait ? 0.24 : 0.30, 0.14, portrait ? 0.72 : 0.64),
+          target: new THREE.Vector3(0.0, 0.092, 0.0)
+        }
+      };
+      return presets[key];
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // DOM refs
+    const host = document.getElementById('canvas-host');
+    const overlay = document.getElementById('stage-overlay');
+    const overlaySpinner = document.getElementById('overlay-spinner');
+    const overlayTitle = document.getElementById('overlay-title');
+    const overlaySub = document.getElementById('overlay-sub');
+    const retryBtn = document.getElementById('retry-load-btn');
+    const explodeSlider = document.getElementById('explode-slider');
+    const explodePctBadge = document.getElementById('explode-pct-badge');
+    const btnToggleExplode = document.getElementById('btn-toggle-explode');
+    const btnResetView = document.getElementById('btn-reset-view');
+    const btnTwistHeat = document.getElementById('btn-twist-heat');
+    const heatStateTag = document.getElementById('heat-state-tag');
+    const heatDesc = document.getElementById('heat-desc');
+    const heatTempReadout = document.getElementById('heat-temp-readout');
+    const heatProgressFill = document.getElementById('heat-progress-fill');
+    const headerTempDot = document.getElementById('header-temp-dot');
+    const headerTempText = document.getElementById('header-temp-text');
+    const hudPartToast = document.getElementById('hud-part-toast');
+    const chipsContainer = document.getElementById('parts-chips');
+    const camBtns = Array.from(document.querySelectorAll('.cam-btn'));
+    const thermoBtns = Array.from(document.querySelectorAll('.thermo-btn'));
+
+    // Build 8-Part Chips
+    PARTS.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'part-chip' + (p.idx === 4 ? ' is-selected' : '');
+      btn.dataset.partIdx = String(p.idx);
+      btn.innerHTML = `<span class="chip-num">${p.num}</span><span class="chip-label">${p.shortLabel}</span>`;
+      btn.addEventListener('click', () => selectPart(p.idx, true));
+      chipsContainer.appendChild(btn);
+    });
+    const partChips = Array.from(chipsContainer.querySelectorAll('.part-chip'));
+
+    // Three.js State
+    let renderer, scene, camera, controls;
+    let modelRoot = null;
+    const partNodes = new Array(PARTS.length).fill(null);
+    const partBasePos = new Array(PARTS.length).fill(null);
+    const meshToPartIdx = new Map();
+    const originalEmissive = new Map();
+    let thermoMaterial = null;
+
+    let selectedPartIdx = 4;
+    let targetExplode = 0;
+    let currentExplode = 0;
+
+    // Camera transition state
+    let camAnim = null;
+
+    // Twist-to-Heat simulation state
+    let heatSim = {
+      active: false,
+      elapsed: 0,
+      duration: 4.0,
+      baseRotY: 0,
+      baseLiftY: 0,
+      targetRotY: 0,
+      targetLiftY: 0
+    };
+
+    // Temp colors for interpolation
+    const colCold = new THREE.Color('#1E78FF');
+    const colWarm = new THREE.Color('#FFB800');
+    const colHot = new THREE.Color('#E52222');
+    const workingColor = new THREE.Color('#E52222');
+
+    function initThree() {
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+      } catch (err) {
+        showError('อุปกรณ์นี้ไม่รองรับ WebGL 3D', 'กรุณาเปิดด้วยเบราว์เซอร์รุ่นปัจจุบัน หรือกลับไปดูภาพเรนเดอร์ 4K ในหน้าสไลด์นำเสนอ');
+        return false;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(host.clientWidth, host.clientHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      host.appendChild(renderer.domElement);
+
+      scene = new THREE.Scene();
+
+      // Studio PMREM Lighting via RoomEnvironment
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 0.85;
+      pmrem.dispose();
+
+      // Key, Fill & Rim Editorial Lights
+      const hemi = new THREE.HemisphereLight(0xFFF9F0, 0xD8C3AE, 0.55);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(0xFFF6E8, 1.35);
+      keyLight.position.set(1.4, 2.2, 1.8);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 0.2;
+      keyLight.shadow.camera.far = 6;
+      keyLight.shadow.camera.left = -0.35;
+      keyLight.shadow.camera.right = 0.35;
+      keyLight.shadow.camera.top = 0.45;
+      keyLight.shadow.camera.bottom = -0.25;
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xF5D28A, 0.75);
+      rimLight.position.set(-1.5, 1.2, -1.6);
+      scene.add(rimLight);
+
+      // Subtle grounded shadow receiver plane
+      const shadowGeo = new THREE.CircleGeometry(0.16, 48);
+      const shadowMat = new THREE.ShadowMaterial({ opacity: 0.16 });
+      const shadowFloor = new THREE.Mesh(shadowGeo, shadowMat);
+      shadowFloor.rotation.x = -Math.PI / 2;
+      shadowFloor.position.y = -0.001;
+      shadowFloor.receiveShadow = true;
+      scene.add(shadowFloor);
+
+      // Camera & OrbitControls
+      const aspect = Math.max(host.clientWidth, 1) / Math.max(host.clientHeight, 1);
+      camera = new THREE.PerspectiveCamera(36, aspect, 0.01, 20);
+      const initPreset = getPresetForViewport('front');
+      camera.position.copy(initPreset.pos);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.copy(initPreset.target);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.075;
+      controls.enablePan = false;
+      controls.minDistance = 0.16;
+      controls.maxDistance = 1.15;
+      controls.maxPolarAngle = Math.PI * 0.88;
+      controls.minPolarAngle = 0.08;
+      controls.update();
+
+      // Cancel preset camera tween as soon as user interacts
+      controls.addEventListener('start', () => {
+        camAnim = null;
+      });
+
+      setupRaycasting();
+      setupResize();
+      renderer.render(scene, camera);
+      loadGLB();
+      return true;
+    }
+
+    function showError(title, sub) {
+      overlay.classList.remove('is-hidden');
+      overlaySpinner.hidden = true;
+      overlayTitle.textContent = title;
+      overlaySub.textContent = sub;
+      retryBtn.hidden = false;
+    }
+
+    function loadGLB() {
+      overlay.classList.remove('is-hidden');
+      overlaySpinner.hidden = false;
+      retryBtn.hidden = true;
+      overlayTitle.textContent = 'กำลังโหลดโมเดล 3D TEPLO·GO';
+      overlaySub.textContent = 'กำลังโหลด ./teplo_go.glb (8 ชิ้นส่วน + พื้นผิว 4K)…';
+
+      const loader = new GLTFLoader();
+      loader.load(
+        './teplo_go.glb',
+        (gltf) => {
+          if (modelRoot) {
+            scene.remove(modelRoot);
+          }
+          modelRoot = gltf.scene;
+          scene.add(modelRoot);
+
+          meshToPartIdx.clear();
+          originalEmissive.clear();
+          thermoMaterial = null;
+
+          // Bind exact 8 component nodes and map meshes for click raycasting
+          PARTS.forEach((p, i) => {
+            const node = modelRoot.getObjectByName(p.nodeName);
+            partNodes[i] = node || null;
+            if (node) {
+              partBasePos[i] = node.position.clone();
+              node.traverse((child) => {
+                if (child.isMesh) {
+                  child.castShadow = true;
+                  child.receiveShadow = true;
+                  meshToPartIdx.set(child.uuid, i);
+                  if (child.material && child.material.name !== 'Mat_Thermo_Pill' && child.material.emissive) {
+                    if (!originalEmissive.has(child.material.uuid)) {
+                      originalEmissive.set(child.material.uuid, {
+                        color: child.material.emissive.clone(),
+                        intensity: child.material.emissiveIntensity ?? 1
+                      });
+                    }
+                  }
+                }
+              });
+            }
+          });
+
+          // Locate Thermo_Pill_Full / Mat_Thermo_Pill for matte-satin live color switching
+          modelRoot.traverse((child) => {
+            if (child.isMesh) {
+              const mats = Array.isArray(child.material) ? child.material : [child.material];
+              mats.forEach((m) => {
+                if (!m) return;
+                if (m.name === 'Mat_Thermo_Pill' || child.name === 'Thermo_Pill_Full') {
+                  thermoMaterial = m;
+                  // Enforce matte-satin glass-free sticker appearance
+                  m.roughness = 0.64;
+                  m.metalness = 0.0;
+                  if ('clearcoat' in m) m.clearcoat = 0.0;
+                }
+              });
+            }
+          });
+
+          applyThermoState('hot', false);
+          selectPart(4, false);
+          overlay.classList.add('is-hidden');
+          if (!animStarted) {
+            animStarted = true;
+            lastTime = performance.now();
+            animate();
+          }
+        },
+        (evt) => {
+          if (evt.lengthComputable && evt.total > 0) {
+            const pct = Math.min(100, Math.round((evt.loaded / evt.total) * 100));
+            overlaySub.textContent = `กำลังดาวน์โหลดโมเดล 3D… ${pct}%`;
+          }
+        },
+        (err) => {
+          console.error('GLB load failed:', err);
+          showError(
+            'ไม่สามารถโหลดไฟล์ ./teplo_go.glb ได้',
+            'หากเปิดผ่าน file:// กรุณารันผ่าน Local HTTP Server หรือ GitHub Pages เพื่อให้เบราว์เซอร์โหลดโมเดล 3D ได้'
+          );
+        }
+      );
+    }
+
+    retryBtn.addEventListener('click', loadGLB);
+
+    function setCameraPreset(presetKey) {
+      const preset = getPresetForViewport(presetKey);
+      if (!preset || !camera || !controls) return;
+
+      camBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.cam === presetKey));
+
+      if (presetKey === 'exploded') {
+        stopHeatSim(false);
+        setExplodeTarget(1.0);
+      } else if (presetKey === 'front' || presetKey === 'back') {
+        // Keep current explode unless coming back cleanly
+      }
+
+      if (reducedMotion) {
+        camera.position.copy(preset.pos);
+        controls.target.copy(preset.target);
+        controls.update();
+        camAnim = null;
+        return;
+      }
+
+      camAnim = {
+        startPos: camera.position.clone(),
+        endPos: preset.pos.clone(),
+        startTarget: controls.target.clone(),
+        endTarget: preset.target.clone(),
+        t: 0,
+        dur: 0.65
+      };
+    }
+
+    camBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
+    });
+
+    function setExplodeTarget(val01) {
+      targetExplode = Math.max(0, Math.min(1, val01));
+      const pct = Math.round(targetExplode * 100);
+      explodeSlider.value = String(pct);
+      if (pct === 0) {
+        explodePctBadge.textContent = '0% ประกอบรวม';
+        btnToggleExplode.textContent = 'แยก 8 ชิ้น (Explode)';
+      } else if (pct === 100) {
+        explodePctBadge.textContent = '100% แยกครบ 8 ชิ้น';
+        btnToggleExplode.textContent = 'ประกอบรวม (Assemble)';
+      } else {
+        explodePctBadge.textContent = `${pct}% แยกชิ้นส่วน`;
+        btnToggleExplode.textContent = pct >= 50 ? 'ประกอบรวม (Assemble)' : 'แยก 8 ชิ้น (Explode)';
+      }
+
+      // Reset twist rotation/lift when user explodes the parts
+      if (targetExplode > 0.02 && !heatSim.active) {
+        heatSim.targetRotY = 0;
+        heatSim.targetLiftY = 0;
+      }
+
+      if (reducedMotion) {
+        currentExplode = targetExplode;
+        applyPartTransforms();
+      }
+    }
+
+    explodeSlider.addEventListener('input', () => {
+      stopHeatSim(false);
+      setExplodeTarget(Number(explodeSlider.value) / 100);
+    });
+
+    btnToggleExplode.addEventListener('click', () => {
+      stopHeatSim(false);
+      const next = targetExplode >= 0.5 ? 0 : 1;
+      setExplodeTarget(next);
+      if (next === 1) {
+        setCameraPreset('exploded');
+      } else {
+        setCameraPreset('front');
+      }
+    });
+
+    btnResetView.addEventListener('click', () => {
+      stopHeatSim(false);
+      heatSim.targetRotY = 0;
+      heatSim.targetLiftY = 0;
+      setExplodeTarget(0);
+      applyThermoState('hot', false);
+      selectPart(4, false);
+      setCameraPreset('front');
+    });
+
+    function updateThermoColor(colorObj, emissiveStrength, hexDot, tempLabel, shortTemp, progress01) {
+      if (thermoMaterial) {
+        thermoMaterial.color.copy(colorObj);
+        if (thermoMaterial.emissive) {
+          thermoMaterial.emissive.copy(colorObj);
+          thermoMaterial.emissiveIntensity = emissiveStrength;
+        }
+        thermoMaterial.needsUpdate = true;
+      }
+      headerTempDot.style.backgroundColor = hexDot;
+      headerTempText.textContent = tempLabel;
+      heatTempReadout.textContent = shortTemp;
+      heatProgressFill.style.transform = `scaleX(${Math.max(0.05, Math.min(1, progress01))})`;
+    }
+
+    function applyThermoState(stateKey, cancelSim = true) {
+      if (cancelSim) stopHeatSim(false);
+      const st = THERMO_STATES[stateKey];
+      if (!st) return;
+      thermoBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.thermo === stateKey));
+      updateThermoColor(st.color, st.emissiveIntensity, st.hex, st.tempText, st.shortTemp, st.progress);
+      if (stateKey === 'cold') {
+        heatStateTag.textContent = 'COLD <40°C';
+        heatDesc.textContent = 'ก่อนบิดฐาน: แถบ Leuco Dye สีฟ้าสนิท (<40°C)';
+      } else if (stateKey === 'warm') {
+        heatStateTag.textContent = 'WARMING';
+        heatDesc.textContent = 'กำลังคายความร้อน CaO + H₂O: แถบเปลี่ยนเป็นสีเหลือง';
+      } else {
+        heatStateTag.textContent = 'READY 65–75°C';
+        heatDesc.textContent = 'ซุปร้อนพร้อมซด 65–75°C: แถบสีแดงเข้มชัดเจน';
+      }
+    }
+
+    thermoBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyThermoState(btn.dataset.thermo, true));
+    });
+
+    function stopHeatSim(resetLabel = true) {
+      heatSim.active = false;
+      if (resetLabel) {
+        btnTwistHeat.textContent = '🔥 จำลองบิดฐาน 90° (Twist-to-Heat)';
+      }
+    }
+
+    function startTwistToHeat() {
+      // Reset explode to 0% & bring camera to front hero angle so user watches twist + color shift
+      setExplodeTarget(0);
+      setCameraPreset('front');
+
+      heatSim.active = true;
+      heatSim.elapsed = 0;
+      heatSim.duration = 4.0;
+      heatSim.baseRotY = 0;
+      heatSim.baseLiftY = 0;
+      heatSim.targetRotY = -Math.PI / 2;
+      heatSim.targetLiftY = 0.0052;
+
+      btnTwistHeat.textContent = '⏳ กำลังจำลองบิดฐาน 90° และอุ่นซุป…';
+      heatStateTag.textContent = 'TWISTING 90°';
+      heatDesc.textContent = 'บิดฐาน 90° → ยก +5 mm ฉีกฟอยล์น้ำ 45 ml ลงซอง CaO…';
+      thermoBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.thermo === 'cold'));
+      updateThermoColor(colCold, 0.22, '#1E78FF', '15°C · เริ่มบิดฐาน', '15°C', 0.05);
+
+      if (reducedMotion) {
+        // Jump straight to final heated twisted state for reduced motion users
+        heatSim.active = false;
+        heatSim.baseRotY = -Math.PI / 2;
+        heatSim.baseLiftY = 0.0052;
+        applyPartTransforms();
+        applyThermoState('hot', false);
+        btnTwistHeat.textContent = '🔥 จำลองบิดฐาน 90° (Twist-to-Heat)';
+      }
+    }
+
+    btnTwistHeat.addEventListener('click', startTwistToHeat);
+
+    function highlightPartMeshes(partIdx) {
+      // Restore all emissive first
+      partNodes.forEach((node) => {
+        if (!node) return;
+        node.traverse((child) => {
+          if (child.isMesh && child.material && child.material.name !== 'Mat_Thermo_Pill' && originalEmissive.has(child.material.uuid)) {
+            const orig = originalEmissive.get(child.material.uuid);
+            child.material.emissive.copy(orig.color);
+            child.material.emissiveIntensity = orig.intensity;
+          }
+        });
+      });
+
+      const activeNode = partNodes[partIdx];
+      if (!activeNode) return;
+      activeNode.traverse((child) => {
+        if (child.isMesh && child.material && child.material.name !== 'Mat_Thermo_Pill' && child.material.name !== 'Mat_Metro_Sleeve' && child.material.emissive) {
+          child.material.emissive.set('#D9A74A');
+          child.material.emissiveIntensity = 0.14;
+        }
+      });
+    }
+
+    function selectPart(idx, focusCamera = false) {
+      selectedPartIdx = idx;
+      const p = PARTS[idx];
+      if (!p) return;
+
+      partChips.forEach((c, i) => c.classList.toggle('is-selected', i === idx));
+      hudPartToast.textContent = `${p.num} · ${p.shortLabel}`;
+      document.getElementById('detail-badge').textContent = `PART ${p.num} / 08`;
+      document.getElementById('detail-cost').innerHTML = p.costHtml;
+      document.getElementById('detail-title').textContent = p.title;
+      document.getElementById('detail-desc').textContent = p.spec;
+
+      const partnersEl = document.getElementById('detail-partners');
+      partnersEl.innerHTML = '<strong style="color:var(--burgundy-dark);">พาร์ตเนอร์รัสเซีย:</strong>';
+      p.partners.forEach((pt) => {
+        const a = document.createElement('a');
+        a.className = 'partner-pill';
+        a.href = pt.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = `${pt.name} ↗`;
+        partnersEl.appendChild(a);
+      });
+
+      highlightPartMeshes(focusCamera ? idx : -1);
+
+      // If user clicked an internal hidden part while assembled, smoothly nudge explode open so they can see it!
+      if (focusCamera && (idx === 1 || idx === 2 || idx === 3 || idx === 5 || idx === 6) && targetExplode < 0.35) {
+        stopHeatSim(false);
+        setExplodeTarget(0.85);
+      }
+
+      if (focusCamera && controls && camera) {
+        const targetY = p.focusY + p.explodeY * targetExplode;
+        if (reducedMotion) {
+          controls.target.set(0, targetY, 0);
+          controls.update();
+        } else {
+          camAnim = {
+            startPos: camera.position.clone(),
+            endPos: camera.position.clone(),
+            startTarget: controls.target.clone(),
+            endTarget: new THREE.Vector3(0, targetY, 0),
+            t: 0,
+            dur: 0.45
+          };
+        }
+      }
+    }
+
+    function setupRaycasting() {
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let downX = 0;
+      let downY = 0;
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        downX = e.clientX;
+        downY = e.clientY;
+      });
+
+      renderer.domElement.addEventListener('pointerup', (e) => {
+        const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+        if (dist > 6 || !modelRoot) return; // Ignore orbit drag
+
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(modelRoot.children, true);
+        for (const hit of hits) {
+          const pIdx = meshToPartIdx.get(hit.object.uuid);
+          if (pIdx !== undefined) {
+            selectPart(pIdx, false);
+            break;
+          }
+        }
+      });
+    }
+
+    function applyPartTransforms() {
+      PARTS.forEach((p, i) => {
+        const node = partNodes[i];
+        const base = partBasePos[i];
+        if (!node || !base) return;
+        let y = base.y + p.explodeY * currentExplode;
+        if (i === 7) {
+          y += heatSim.baseLiftY * (1 - currentExplode);
+          node.rotation.y = heatSim.baseRotY * (1 - currentExplode);
+        }
+        node.position.set(base.x, y, base.z);
+      });
+    }
+
+    function setupResize() {
+      const onResize = () => {
+        if (!renderer || !camera) return;
+        const w = Math.max(host.clientWidth, 1);
+        const h = Math.max(host.clientHeight, 1);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      };
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(onResize).observe(host);
+      } else {
+        window.addEventListener('resize', onResize);
+      }
+    }
+
+    let animStarted = false;
+    let lastTime = performance.now();
+    function animate(now = performance.now()) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      // Smooth spring-like damping on Explode factor
+      const diff = targetExplode - currentExplode;
+      if (Math.abs(diff) > 0.0005) {
+        currentExplode += diff * Math.min(1, dt * 9.5);
+      } else {
+        currentExplode = targetExplode;
+      }
+
+      // Twist-to-Heat 4-second timeline
+      if (heatSim.active) {
+        heatSim.elapsed += dt;
+        const p = Math.min(1, heatSim.elapsed / heatSim.duration);
+
+        // Phase 1 (0..0.30): Smoothly twist -90 deg (-PI/2) & lift +5.2 mm (+0.0052 m)
+        const twistT = Math.min(1, p / 0.30);
+        const easeTwist = 1 - Math.pow(1 - twistT, 3);
+        heatSim.baseRotY = -Math.PI / 2 * easeTwist;
+        heatSim.baseLiftY = 0.0052 * easeTwist;
+
+        // Phase 2 (0.15..1.0): Exothermic CaO + H2O heating 15°C -> 72°C (Blue -> Yellow -> Red)
+        const heatT = Math.max(0, Math.min(1, (p - 0.15) / 0.85));
+        const tempC = Math.round(15 + (72 - 15) * heatT);
+
+        let hexDot = '#1E78FF';
+        let label = `${tempC}°C · เย็น`;
+        let stateKey = 'cold';
+        if (heatT < 0.5) {
+          workingColor.copy(colCold).lerp(colWarm, heatT * 2);
+          if (tempC >= 40) {
+            hexDot = '#FFB800';
+            label = `${tempC}°C · กำลังอุ่น`;
+            stateKey = 'warm';
+            heatStateTag.textContent = 'EXOTHERMIC CaO';
+            heatDesc.textContent = 'ปฏิกิริยา CaO + H₂O (−65.2 kJ/mol) กำลังอุ่นซุป 400 ml…';
+          }
+        } else {
+          workingColor.copy(colWarm).lerp(colHot, (heatT - 0.5) * 2);
+          hexDot = tempC >= 65 ? '#E52222' : '#FFB800';
+          label = tempC >= 65 ? `${tempC}°C · พร้อมดื่ม` : `${tempC}°C · กำลังอุ่น`;
+          stateKey = tempC >= 65 ? 'hot' : 'warm';
+          if (tempC >= 65) {
+            heatStateTag.textContent = 'READY 65–75°C';
+            heatDesc.textContent = 'ซุปร้อน 65–75°C พร้อมลอกฟอยล์สแกน QR และยกซด!';
+          }
+        }
+
+        thermoBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.thermo === stateKey));
+        updateThermoColor(workingColor, 0.22 + 0.08 * heatT, hexDot, label, `${tempC}°C`, heatT);
+
+        if (p >= 1) {
+          heatSim.active = false;
+          btnTwistHeat.textContent = '🔥 จำลองบิดฐาน 90° อีกครั้ง';
+        }
+      } else {
+        // Ease base rot/lift back to target when not simulating
+        heatSim.baseRotY += (heatSim.targetRotY - heatSim.baseRotY) * Math.min(1, dt * 8);
+        heatSim.baseLiftY += (heatSim.targetLiftY - heatSim.baseLiftY) * Math.min(1, dt * 8);
+      }
+
+      applyPartTransforms();
+
+      // Smooth Camera Preset Transition
+      if (camAnim) {
+        camAnim.t += dt / camAnim.dur;
+        const k = Math.min(1, camAnim.t);
+        const ease = 1 - Math.pow(1 - k, 3);
+        camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+        controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+        if (k >= 1) camAnim = null;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    initThree();
+  </script>
+</body>
+</html>
