@@ -621,35 +621,115 @@
 
     .metro-wrap {
       background:
-        radial-gradient(circle at 50% 50%, rgba(16, 48, 72, 0.92) 0%, #0E1622 70%, #090E17 100%);
-      border: 2px solid rgba(56, 189, 248, 0.45);
+        radial-gradient(circle at 50% 48%, rgba(16, 52, 82, 0.94) 0%, #0D1726 68%, #070C14 100%);
+      border: 2px solid rgba(56, 189, 248, 0.5);
       border-radius: 24px;
-      padding: 14px;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 0 42px rgba(14, 165, 233, 0.16);
+      box-shadow: inset 0 0 54px rgba(14, 165, 233, 0.22), 0 18px 40px rgba(8, 15, 28, 0.35);
     }
 
-    .metro-station {
+    #s2OrbitalCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #s2OrbitalCanvas:active {
+      cursor: grabbing;
+    }
+
+    .s2-hud-labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .s2-hud-pill {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
       cursor: pointer;
-      transition: transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(10, 20, 36, 0.86);
+      border: 1.8px solid rgba(56, 189, 248, 0.72);
+      color: #F8FAFC;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .metro-station:hover .st-ring {
-      stroke: #38BDF8;
-      stroke-width: 5;
+    .s2-hud-pill .pill-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.22);
+      color: #38BDF8;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
     }
 
-    .metro-station.active .st-dot {
-      fill: #38BDF8;
+    .s2-hud-pill:hover {
+      background: rgba(14, 42, 74, 0.96);
+      border-color: #38BDF8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
     }
 
-    .metro-station.active .st-ring {
-      stroke: #F59E0B;
-      stroke-width: 6;
-      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.85));
+    .s2-hud-pill.active {
+      background: linear-gradient(135deg, #5A1422 0%, #8B151B 100%);
+      border-color: #F59E0B;
+      color: #FFF8EF;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.7);
+    }
+
+    .s2-hud-pill.active .pill-num {
+      background: #F59E0B;
+      color: #1A1416;
+    }
+
+    .s2-hud-top {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #38BDF8;
+      pointer-events: none;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .s2-hud-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(9, 15, 26, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #CBD5E1;
+      white-space: nowrap;
+      pointer-events: none;
     }
 
     .s2-right {
@@ -1007,43 +1087,112 @@
     }
 
     .s6-video-wrap {
-      background: radial-gradient(circle at 50% 45%, #2A0F18 0%, #14090D 100%);
+      background: radial-gradient(circle at 28% 50%, #35111D 0%, #1B0910 56%, #11060A 100%);
       border: 2px solid var(--gold);
       border-radius: 18px;
       overflow: hidden;
-      height: 360px;
+      height: 365px;
       flex-shrink: 0;
       position: relative;
+      display: grid;
+      grid-template-columns: 385px 1fr;
+      gap: 16px;
+      padding: 14px 18px;
+      align-items: stretch;
+    }
+
+    .s6-3d-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 48%, rgba(217, 167, 74, 0.14) 0%, rgba(16, 7, 11, 0.45) 75%);
+      border: 1px solid rgba(217, 167, 74, 0.28);
+    }
+
+    #s6CutawayCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #s6CutawayCanvas:active {
+      cursor: grabbing;
+    }
+
+    .s6-3d-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #F3DFB6;
+      background: rgba(20, 8, 12, 0.82);
+      border: 1px solid rgba(217, 167, 74, 0.55);
+      border-radius: 999px;
+      padding: 4px 10px;
+      pointer-events: none;
+    }
+
+    .s6-3d-phase-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #FFF8EF;
+      background: rgba(14, 10, 14, 0.86);
+      border: 1.5px solid #38BDF8;
+      border-radius: 999px;
+      padding: 4px 12px;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .s6-steps-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .s6-step-card {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(255, 248, 239, 0.06);
+      border: 1.5px solid rgba(217, 167, 74, 0.26);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .s6-step-card.active {
+      background: rgba(217, 167, 74, 0.16);
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(217, 167, 74, 0.28);
+      transform: translateX(3px);
+    }
+
+    .s6-step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
     }
-
-    @keyframes physBaseTwist {
-      0%, 10% { transform: translateY(0px) scaleX(1); }
-      22%, 88% { transform: translateY(-10px) scaleX(0.96); }
-      100% { transform: translateY(0px) scaleX(1); }
-    }
-    @keyframes physWaterRise {
-      0%, 18% { height: 0px; y: 274px; opacity: 0.2; }
-      38%, 85% { height: 52px; y: 222px; opacity: 0.92; }
-      100% { height: 0px; y: 274px; opacity: 0.2; }
-    }
-    @keyframes physThermoShift {
-      0%, 24% { fill: #1E78FF; }
-      52% { fill: #FFB800; }
-      72%, 88% { fill: #E52222; }
-      100% { fill: #1E78FF; }
-    }
-    @keyframes physSteamUp {
-      0%, 35% { opacity: 0; transform: translateY(10px); }
-      60%, 84% { opacity: 0.85; transform: translateY(-10px); }
-      100% { opacity: 0; transform: translateY(-18px); }
-    }
-    .anim-base-twist { animation: physBaseTwist 7.5s ease-in-out infinite; transform-origin: center; }
-    .anim-water-rise { animation: physWaterRise 7.5s ease-in-out infinite; }
-    .anim-thermo-shift { animation: physThermoShift 7.5s ease-in-out infinite; }
-    .anim-steam-up { animation: physSteamUp 7.5s ease-in-out infinite; }
 
     .s6-chem-row {
       display: grid;
@@ -1191,16 +1340,16 @@
        =========================================== */
     .s9-grid {
       display: grid;
-      grid-template-columns: 1010px 1fr;
-      gap: 24px;
+      grid-template-columns: 1070px 1fr;
+      gap: 22px;
       height: 100%;
     }
 
     .bmc-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      grid-template-rows: 1fr 1fr 0.72fr;
-      gap: 10px;
+      grid-template-rows: 1fr 1fr 0.68fr;
+      gap: 9px;
       height: 100%;
     }
 
@@ -1208,28 +1357,28 @@
       background: var(--white);
       border: 1.8px solid var(--stone-line);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 11px 13px;
       text-align: left;
       font-family: var(--font-sans);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       overflow: hidden;
       transition: all 0.18s ease;
     }
 
     .bmc-cell-title {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--red);
       border-bottom: 1.5px solid var(--stone-line);
-      padding-bottom: 4px;
+      padding-bottom: 3px;
     }
 
     .bmc-cell-body {
-      font-size: 14px;
-      line-height: 1.44;
+      font-size: 15.8px;
+      line-height: 1.42;
       color: var(--ink);
     }
 
@@ -1583,46 +1732,11 @@
 
           <div class="slide-body">
             <div class="s2-grid">
-              <div class="metro-wrap reveal d1">
-                <svg viewBox="0 0 740 720" width="740" height="720" role="img" aria-label="แผนภาพวงแหวน 7 ด้าน Moscow Smart City">
-                  <defs>
-                    <radialGradient id="hudGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
-                      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.08"/>
-                      <stop offset="100%" stop-color="#090E17" stop-opacity="0"/>
-                    </radialGradient>
-                    <linearGradient id="hudRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#38BDF8"/>
-                      <stop offset="50%" stop-color="#F59E0B"/>
-                      <stop offset="100%" stop-color="#38BDF8"/>
-                    </linearGradient>
-                  </defs>
-                  <g pointer-events="none">
-                    <!-- Subtle IT Grid & Radar Concentric Rings -->
-                    <g stroke="#38BDF8" stroke-opacity="0.14" stroke-width="1">
-                      <line x1="370" y1="24" x2="370" y2="696"/>
-                      <line x1="34" y1="360" x2="706" y2="360"/>
-                      <line x1="125" y1="115" x2="615" y2="605"/>
-                      <line x1="615" y1="115" x2="125" y2="605"/>
-                      <circle cx="370" cy="360" r="315" fill="none" stroke-dasharray="4 8"/>
-                      <circle cx="370" cy="360" r="245" fill="none"/>
-                      <circle cx="370" cy="360" r="175" fill="none" stroke-dasharray="3 6"/>
-                    </g>
-                    <circle cx="370" cy="360" r="270" fill="url(#hudGlow)"/>
-                    <circle cx="370" cy="360" r="245" fill="none" stroke="#38BDF8" stroke-width="18" opacity="0.15"/>
-                    <circle cx="370" cy="360" r="245" fill="none" stroke="url(#hudRingGrad)" stroke-width="5"/>
-                    <circle cx="370" cy="360" r="218" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="8 8" opacity="0.85"/>
-                    <circle cx="370" cy="360" r="142" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="14 6" opacity="0.6"/>
-                    <!-- Center Core Node -->
-                    <circle cx="370" cy="360" r="114" fill="#0F1B2D" stroke="#38BDF8" stroke-width="3"/>
-                    <circle cx="370" cy="360" r="102" fill="none" stroke="#F59E0B" stroke-width="1.5" opacity="0.7"/>
-                    <text x="370" y="330" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-weight="700" font-size="13" letter-spacing="2">SYSTEM CORE · 2030</text>
-                    <text x="370" y="362" text-anchor="middle" fill="#F8FAFC" font-family="Playfair Display" font-weight="900" font-size="30">MOSCOW</text>
-                    <text x="370" y="390" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-weight="700" font-size="16">SMART CITY</text>
-                    <text x="370" y="416" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="13">7 / 7 U4SSC NODES</text>
-                  </g>
-                  <g id="metroStationsSvg"></g>
-                </svg>
+              <div class="metro-wrap reveal d1" aria-label="โมเดล 3D วงแหวน 7 ด้าน Moscow Smart City">
+                <canvas id="s2OrbitalCanvas" aria-label="โมเดล 3 มิติวงแหวนอัจฉริยะ 7 ด้านของกรุงมอสโก"></canvas>
+                <div id="s2HudLabels" class="s2-hud-labels"></div>
+                <div class="s2-hud-top mono">MOSCOW SMART CITY 2030 · 3D INTERACTIVE ORBIT</div>
+                <div class="s2-hud-hint">🖱️ ลากหมุน 3D ได้ 360° · คลิกโหนด 1–7 เพื่อดูคำอธิบาย</div>
               </div>
 
               <div class="s2-right reveal d2">
@@ -1800,16 +1914,16 @@
                     </button>
                   </div>
 
-                  <div class="card" id="flavorDetailCard" style="padding:18px 22px;display:grid;grid-template-columns:260px 1fr 220px;gap:18px;align-items:center;flex:1;">
-                    <div style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle, rgba(217,167,74,0.18) 0%, transparent 72%);border-radius:16px;padding:6px;">
-                      <img id="flSoupImg" src="./assets/soups/borscht.png" alt="ภาพเมนูซุป TEPLO·GO" style="width:248px;height:248px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,0.22));">
+                  <div class="card" id="flavorDetailCard" style="padding:16px 18px;display:grid;grid-template-columns:208px 1fr 272px;gap:16px;align-items:center;flex:1;">
+                    <div style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle, rgba(217,167,74,0.18) 0%, transparent 72%);border-radius:16px;padding:4px;">
+                      <img id="flSoupImg" src="./assets/soups/borscht.png" alt="ภาพเมนูซุป TEPLO·GO" style="width:198px;height:198px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,0.22));">
                     </div>
                     <div>
-                      <div class="mono" style="font-size:13.5px;color:var(--red);font-weight:700;" id="flRu">Борщ классический · เนื้อวัว FGIS Mercury</div>
-                      <div style="font-size:25px;font-weight:800;color:var(--burgundy);margin:6px 0;" id="flTitle">Classic Beef Borscht (บอร์ชต์เนื้อวัวรัสเซีย)</div>
-                      <p style="margin:0;font-size:17px;line-height:1.58;color:var(--ink);" id="flDesc"></p>
+                      <div class="mono" style="font-size:13px;color:var(--red);font-weight:700;" id="flRu">Борщ классический · เนื้อวัว FGIS Mercury</div>
+                      <div style="font-size:23px;font-weight:800;color:var(--burgundy);margin:5px 0;" id="flTitle">Classic Beef Borscht (บอร์ชต์เนื้อวัวรัสเซีย)</div>
+                      <p style="margin:0;font-size:16.5px;line-height:1.55;color:var(--ink);" id="flDesc"></p>
                     </div>
-                    <div style="background:var(--burgundy);color:var(--cream);border-radius:16px;padding:16px 18px;font-family:var(--font-mono);font-size:14.5px;line-height:1.8;" id="flMacros"></div>
+                    <div style="background:var(--burgundy);color:var(--cream);border-radius:16px;padding:15px 17px;font-family:var(--font-mono);font-size:14px;line-height:1.9;white-space:nowrap;" id="flMacros"></div>
                   </div>
                 </div>
               </div>
@@ -1973,89 +2087,40 @@
             <div class="s6-grid">
               <!-- Left: Endless Looping 3D Cutaway Animation + Enlarged Temp Curve & Microcapsule -->
               <div class="s6-left reveal d1">
-                <div class="s6-video-wrap" aria-label="อนิเมชั่นวนลูปกลไกอุ่นร้อน TEPLO·GO">
-                  <svg viewBox="0 0 940 345" width="940" height="345" role="img" aria-label="กลไก Cutaway บิดฐาน 90 องศาฉีกฟอยล์ น้ำไหลท่วม CaO">
-                    <defs>
-                      <linearGradient id="soupHeatGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-                        <stop offset="0%" stop-color="#D91E2A"/>
-                        <stop offset="50%" stop-color="#8B151B"/>
-                        <stop offset="100%" stop-color="#C83E2B"/>
-                      </linearGradient>
-                    </defs>
-                    <!-- Left Cutaway Cylinder Assembly -->
-                    <g transform="translate(80, 12)">
-                      <!-- Steam Particles -->
-                      <g class="anim-steam-up">
-                        <path d="M 110 24 C 102 10, 120 2, 112 -8" fill="none" stroke="#F3DFB6" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M 135 20 C 127 6, 145 -2, 137 -12" fill="none" stroke="#F3DFB6" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M 160 24 C 152 10, 170 2, 162 -8" fill="none" stroke="#F3DFB6" stroke-width="3" stroke-linecap="round"/>
-                      </g>
+                <div class="s6-video-wrap" aria-label="โมเดล 3D ผ่าครึ่ง Blender วนลูปกลไกอุ่นร้อน TEPLO·GO">
+                  <div class="s6-3d-stage">
+                    <canvas id="s6CutawayCanvas" aria-label="โมเดล 3D ผ่าครึ่ง TEPLO·GO จาก Blender แสดงกลไกบิดฐาน 90 องศาฉีกฟอยล์"></canvas>
+                    <div class="s6-3d-badge">BLENDER 3D CUTAWAY · ลากหมุน 360°</div>
+                    <div class="s6-3d-phase-pill" id="s6PhasePill">PHASE 1 · TWIST 90° ↑ 5mm</div>
+                  </div>
 
-                      <!-- CPLA Top Lid 12mm -->
-                      <rect x="64" y="24" width="142" height="22" rx="7" fill="#1C1A1B" stroke="#D9A74A" stroke-width="2"/>
-                      <rect x="78" y="20" width="24" height="6" rx="2" fill="#D9A74A"/>
+                  <div class="s6-steps-col">
+                    <div class="mono" style="font-size:13px;font-weight:800;color:var(--gold);letter-spacing:0.08em;">CONTINUOUS 3D THERMAL CYCLE · AUTO LOOP</div>
 
-                      <!-- Outer PBS-Kraft Shell 178mm -->
-                      <rect x="66" y="46" width="138" height="218" rx="6" fill="#C49A6C" stroke="#E8DAC6" stroke-width="2"/>
+                    <div class="s6-step-card active" id="s6Step1">
+                      <div class="s6-step-num" style="background:#D9A74A;color:#1A1416;">1</div>
+                      <div>
+                        <div style="font-size:18.5px;font-weight:800;color:#FFF8EF;line-height:1.25;">บิดฐาน 90° ยก 5 มม. ฉีกฟอยล์ 360° (0–30 วิ)</div>
+                        <div style="font-size:14.5px;color:#F3DFB6;margin-top:3px;">เขี้ยว PP ฉีกฟอยล์ขึงตึงใต้น้ำ → น้ำ 45 ml ไหลท่วมซอง OEM Bare CaO ทันที</div>
+                      </div>
+                    </div>
 
-                      <!-- Inner PP/EVOH/PP Cup 128mm (Soup Chamber) -->
-                      <path d="M 76 50 L 194 50 L 188 184 Q 186 196 174 196 L 96 196 Q 84 196 82 184 Z" fill="#F8F1E5" stroke="#5A1422" stroke-width="2"/>
-                      <path d="M 80 68 L 190 68 L 185 182 Q 183 192 173 192 L 97 192 Q 87 192 85 182 Z" fill="url(#soupHeatGrad)"/>
-                      <!-- Diced Bits <= 6mm -->
-                      <rect x="98" y="96" width="7" height="7" rx="1.5" fill="#F3DFB6"/>
-                      <rect x="128" y="122" width="7" height="7" rx="1.5" fill="#FFB800"/>
-                      <rect x="156" y="106" width="7" height="7" rx="1.5" fill="#FFF8EF"/>
-                      <rect x="112" y="152" width="7" height="7" rx="1.5" fill="#F3DFB6"/>
-                      <rect x="148" y="160" width="7" height="7" rx="1.5" fill="#E8DAC6"/>
+                    <div class="s6-step-card" id="s6Step2">
+                      <div class="s6-step-num" style="background:#38BDF8;color:#0F172A;">2</div>
+                      <div>
+                        <div style="font-size:18.5px;font-weight:800;color:#FFF8EF;line-height:1.25;">คายความร้อน ΔH° = −65.2 kJ/mol (3–4 นาที)</div>
+                        <div style="font-size:14.5px;color:#E2E8F0;margin-top:3px;">ไอน้ำเดือดโอบถ้วย 128 mm · แถบ Leuco Dye เปลี่ยนจากสีน้ำเงิน→เหลือง</div>
+                      </div>
+                    </div>
 
-                      <!-- Thermochromic Band (Animated Blue -> Yellow -> Red) -->
-                      <rect x="54" y="76" width="162" height="94" rx="10" fill="#5A1422" stroke="#D9A74A" stroke-width="2"/>
-                      <text x="135" y="102" text-anchor="middle" fill="#FFF8EF" font-family="Playfair Display" font-weight="900" font-size="18">TEPLO·GO</text>
-                      <rect class="anim-thermo-shift" x="108" y="114" width="54" height="42" rx="10" fill="#1E78FF" stroke="#FFF8EF" stroke-width="2"/>
-
-                      <!-- Lower Exothermic Chamber 38mm -->
-                      <rect x="74" y="200" width="122" height="62" rx="6" fill="#1E181A"/>
-                      <!-- Animated Water Rising into CaO -->
-                      <rect class="anim-water-rise" x="78" y="222" width="114" height="38" rx="4" fill="#38BDF8"/>
-                      <!-- OEM Bare CaO Pouch -->
-                      <rect x="92" y="206" width="86" height="30" rx="6" fill="#ECE4D8" stroke="#D9A74A" stroke-width="2"/>
-                      <text x="135" y="225" text-anchor="middle" fill="#5A1422" font-family="JetBrains Mono" font-weight="800" font-size="11">CaO + H₂O</text>
-
-                      <!-- Foil & Sawtooth Ring -->
-                      <line x1="78" y1="262" x2="192" y2="262" stroke="#E2E8F0" stroke-width="3" stroke-dasharray="6 3"/>
-
-                      <!-- Animated Twist-to-Cut Base (Twists & Lifts +5mm) -->
-                      <g class="anim-base-twist">
-                        <rect x="64" y="264" width="142" height="40" rx="10" fill="#141416" stroke="#D9A74A" stroke-width="2.5"/>
-                        <path d="M 100 288 C 122 296, 152 296, 174 288" fill="none" stroke="#D9A74A" stroke-width="2.5" stroke-linecap="round"/>
-                        <polygon points="174,282 182,288 172,293" fill="#D9A74A"/>
-                        <text x="135" y="280" text-anchor="middle" fill="#FFF8EF" font-family="JetBrains Mono" font-weight="700" font-size="11">TWIST 90° ↑ 5mm</text>
-                      </g>
-                    </g>
-
-                    <!-- Right Live Loop Timeline Callouts (3 Steps) -->
-                    <g transform="translate(365, 28)">
-                      <text x="0" y="14" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="14" letter-spacing="1.5">CONTINUOUS THERMAL CYCLE · NO VIDEO CONTROLS</text>
-
-                      <rect x="0" y="34" width="535" height="78" rx="14" fill="rgba(255,248,239,0.08)" stroke="rgba(217,167,74,0.45)" stroke-width="1.5"/>
-                      <circle cx="34" cy="73" r="18" fill="#D9A74A"/>
-                      <text x="34" y="79" text-anchor="middle" fill="#1A1416" font-family="JetBrains Mono" font-weight="800" font-size="16">1</text>
-                      <text x="68" y="64" fill="#FFF8EF" font-family="Sarabun" font-weight="800" font-size="19">บิดฐาน 90° ยก 5 มม. ฉีกฟอยล์ 360° (0–30 วิ)</text>
-                      <text x="68" y="92" fill="#F3DFB6" font-family="Sarabun" font-size="15.5">เขี้ยว PP ฉีกฟอยล์ขึงตึงใต้น้ำ → น้ำ 45 ml ไหลท่วมซอง OEM Bare CaO ทันที</text>
-
-                      <rect x="0" y="126" width="535" height="78" rx="14" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.5)" stroke-width="1.5"/>
-                      <circle cx="34" cy="165" r="18" fill="#38BDF8"/>
-                      <text x="34" y="171" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono" font-weight="800" font-size="16">2</text>
-                      <text x="68" y="156" fill="#FFF8EF" font-family="Sarabun" font-weight="800" font-size="19">คายความร้อน ΔH° = −65.2 kJ/mol (3–4 นาที)</text>
-                      <text x="68" y="184" fill="#E2E8F0" font-family="Sarabun" font-size="14.5">ไอน้ำเดือดโอบถ้วย 128 mm · แถบ Leuco Dye เปลี่ยนจากสีน้ำเงิน→เหลือง</text>
-
-                      <rect x="0" y="218" width="535" height="78" rx="14" fill="rgba(229,34,34,0.16)" stroke="rgba(229,34,34,0.65)" stroke-width="1.5"/>
-                      <circle cx="34" cy="257" r="18" fill="#E52222"/>
-                      <text x="34" y="263" text-anchor="middle" fill="#FFF8EF" font-family="JetBrains Mono" font-weight="800" font-size="16">3</text>
-                      <text x="68" y="248" fill="#FFF8EF" font-family="Sarabun" font-weight="800" font-size="19">พร้อมดื่ม 65–75°C ซดมือเดียวบนรถไฟ (6–10 นาที)</text>
-                      <text x="68" y="276" fill="#F3DFB6" font-family="Sarabun" font-size="15.5">แถบสีเปลี่ยนเป็นสีแดงสด · เก็บความร้อนซดได้นาน 25–30 นาทีท่ามกลางหิมะ</text>
-                    </g>
-                  </svg>
+                    <div class="s6-step-card" id="s6Step3">
+                      <div class="s6-step-num" style="background:#E52222;color:#FFF8EF;">3</div>
+                      <div>
+                        <div style="font-size:18.5px;font-weight:800;color:#FFF8EF;line-height:1.25;">พร้อมดื่ม 65–75°C ซดมือเดียวบนรถไฟ (6–10 นาที)</div>
+                        <div style="font-size:14.5px;color:#F3DFB6;margin-top:3px;">แถบสีเปลี่ยนเป็นสีแดงสด · เก็บความร้อนซดได้นาน 25–30 นาทีท่ามกลางหิมะ</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="s6-chem-row">
@@ -2221,117 +2286,86 @@
                   <rect x="14" y="14" width="1052" height="542" rx="14" fill="none" stroke="#D8C7B1" stroke-width="2" stroke-dasharray="10 6"/>
                   <text x="32" y="38" font-family="JetBrains Mono" font-size="13" font-weight="800" fill="#5A1422">TEPLO·GO FACTORY MOSCOW OBLAST · ONE-WAY 8-STEP PRODUCTION LINE (10 STAFF / SHIFT)</text>
 
-                  <!-- Top Row: Steps 1 -> 2 -> 3 -> 4 -->
+                  <!-- Top Row: Steps 1 -> 2 -> 3 -> 4 (Blender 3D Isometric Renders) -->
                   <g class="cad-zone active" data-zone="0" transform="translate(28,54)">
                     <rect x="0" y="0" width="236" height="222" rx="16" fill="#FFFDF9" stroke="#5A1422" stroke-width="2.5"/>
-                    <polygon points="48,130 118,96 188,130 118,164" fill="#EFE4D4" stroke="#8C735B" stroke-width="1.5"/>
-                    <rect x="74" y="88" width="44" height="30" rx="4" fill="#5A1422" stroke="#D9A74A" stroke-width="1.5"/>
-                    <rect x="122" y="100" width="34" height="22" rx="4" fill="#D9A74A"/>
-                    <rect x="132" y="108" width="20" height="16" rx="3" fill="#B91C1C"/>
-                    <circle cx="28" cy="28" r="16" fill="#5A1422"/>
-                    <text x="28" y="34" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="16">1</text>
-                    <text x="54" y="33" font-family="Sarabun" font-size="17" font-weight="800" fill="#5A1422">ขั้นตอนที่ 1 · 90 m²</text>
-                    <text x="118" y="186" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">รับวัตถุดิบ FGIS Mercury</text>
-                    <text x="118" y="207" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">Miratorg / Cherkizovo (≤4°C)</text>
+                    <image href="./assets/factory_3d/step_1.png" x="28" y="42" width="180" height="135" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>
+                    <circle cx="26" cy="26" r="15" fill="#5A1422"/>
+                    <text x="26" y="31.5" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="15">1</text>
+                    <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#5A1422">ขั้นตอนที่ 1 · 90 m²</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">รับวัตถุดิบ FGIS Mercury</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">Miratorg / Cherkizovo (≤4°C)</text>
                   </g>
 
                   <g class="cad-zone" data-zone="1" transform="translate(288,54)">
                     <rect x="0" y="0" width="236" height="222" rx="16" fill="#FFFDF9" stroke="#5A1422" stroke-width="2.5"/>
-                    <polygon points="48,130 118,96 188,130 118,164" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/>
-                    <rect x="76" y="92" width="42" height="30" rx="5" fill="#0F766E"/>
-                    <rect x="124" y="84" width="38" height="38" rx="6" fill="#475569"/>
-                    <rect x="132" y="94" width="22" height="10" rx="2" fill="#38BDF8"/>
-                    <circle cx="28" cy="28" r="16" fill="#5A1422"/>
-                    <text x="28" y="34" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="16">2</text>
-                    <text x="54" y="33" font-family="Sarabun" font-size="17" font-weight="800" fill="#5A1422">ขั้นตอนที่ 2 · 100 m²</text>
-                    <text x="118" y="186" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ล้าง &amp; หั่นเต๋า ≤ 6 mm</text>
-                    <text x="118" y="207" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">แยกโซนดิบ SanPiN ชัดเจน</text>
+                    <image href="./assets/factory_3d/step_2.png" x="28" y="42" width="180" height="135" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>
+                    <circle cx="26" cy="26" r="15" fill="#5A1422"/>
+                    <text x="26" y="31.5" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="15">2</text>
+                    <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#5A1422">ขั้นตอนที่ 2 · 100 m²</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ล้าง &amp; หั่นเต๋า ≤ 6 mm</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">แยกโซนดิบ SanPiN ชัดเจน</text>
                   </g>
 
                   <g class="cad-zone" data-zone="2" transform="translate(548,54)">
                     <rect x="0" y="0" width="236" height="222" rx="16" fill="#FFFDF9" stroke="#5A1422" stroke-width="2.5"/>
-                    <polygon points="48,130 118,96 188,130 118,164" fill="#FDECE8" stroke="#D91E2A" stroke-width="1.5"/>
-                    <ellipse cx="94" cy="96" rx="22" ry="11" fill="#64748B" stroke="#1E293B" stroke-width="1.5"/>
-                    <rect x="72" y="96" width="44" height="32" rx="6" fill="#94A3B8"/>
-                    <ellipse cx="144" cy="96" rx="22" ry="11" fill="#64748B" stroke="#1E293B" stroke-width="1.5"/>
-                    <rect x="122" y="96" width="44" height="32" rx="6" fill="#94A3B8"/>
-                    <ellipse cx="94" cy="96" rx="15" ry="6" fill="#D91E2A"/>
-                    <ellipse cx="144" cy="96" rx="15" ry="6" fill="#D9A74A"/>
-                    <circle cx="28" cy="28" r="16" fill="#5A1422"/>
-                    <text x="28" y="34" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="16">3</text>
-                    <text x="54" y="33" font-family="Sarabun" font-size="17" font-weight="800" fill="#5A1422">ขั้นตอนที่ 3 · 100 m²</text>
-                    <text x="118" y="186" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ต้มซุป 3 สูตร Low-Odor</text>
-                    <text x="118" y="207" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">หม้อต้มไอน้ำ 400 ml / ถ้วย</text>
+                    <image href="./assets/factory_3d/step_3.png" x="28" y="42" width="180" height="135" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>
+                    <circle cx="26" cy="26" r="15" fill="#5A1422"/>
+                    <text x="26" y="31.5" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="15">3</text>
+                    <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#5A1422">ขั้นตอนที่ 3 · 100 m²</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ต้มซุป 3 สูตร Low-Odor</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">หม้อต้มไอน้ำ 400 ml / ถ้วย</text>
                   </g>
 
                   <g class="cad-zone" data-zone="3" transform="translate(808,54)">
                     <rect x="0" y="0" width="242" height="222" rx="16" fill="#FFFDF9" stroke="#5A1422" stroke-width="2.5"/>
-                    <polygon points="48,130 121,96 194,130 121,164" fill="#EFE4D4" stroke="#5A1422" stroke-width="1.5"/>
-                    <rect x="74" y="114" width="96" height="16" rx="4" fill="#334155"/>
-                    <rect x="102" y="76" width="38" height="36" rx="5" fill="#5A1422" stroke="#D9A74A" stroke-width="1.5"/>
-                    <rect x="86" y="102" width="12" height="12" rx="2" fill="#D9A74A"/>
-                    <rect x="144" y="102" width="12" height="12" rx="2" fill="#D9A74A"/>
-                    <circle cx="28" cy="28" r="16" fill="#5A1422"/>
-                    <text x="28" y="34" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="16">4</text>
-                    <text x="54" y="33" font-family="Sarabun" font-size="17" font-weight="800" fill="#5A1422">ขั้นตอนที่ 4 · 95 m²</text>
-                    <text x="121" y="186" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">บรรจุ &amp; พิมพ์ Unique QR</text>
-                    <text x="121" y="207" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">1,000–3,000 ถ้วย/ชม. อัตโนมัติ</text>
+                    <image href="./assets/factory_3d/step_4.png" x="31" y="42" width="180" height="135" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>
+                    <circle cx="26" cy="26" r="15" fill="#5A1422"/>
+                    <text x="26" y="31.5" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="15">4</text>
+                    <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#5A1422">ขั้นตอนที่ 4 · 95 m²</text>
+                    <text x="121" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">บรรจุ &amp; พิมพ์ Unique QR</text>
+                    <text x="121" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">1,000–3,000 ถ้วย/ชม. อัตโนมัติ</text>
                   </g>
 
                   <!-- Bottom Row (Serpentine S-Curve Right -> Left: 5 -> 6 -> 7 -> 8) -->
                   <g class="cad-zone" data-zone="4" transform="translate(808,306)">
                     <rect x="0" y="0" width="242" height="222" rx="16" fill="#FFFDF9" stroke="#D91E2A" stroke-width="2.5"/>
-                    <polygon points="48,130 121,96 194,130 121,164" fill="#FEE2E2" stroke="#D91E2A" stroke-width="1.5"/>
-                    <rect x="70" y="88" width="102" height="36" rx="18" fill="#475569" stroke="#D91E2A" stroke-width="2"/>
-                    <circle cx="88" cy="106" r="14" fill="#D91E2A"/>
-                    <text x="128" y="110" font-family="JetBrains Mono" font-size="11" font-weight="800" fill="#FFF">121.1°C</text>
-                    <circle cx="28" cy="28" r="16" fill="#D91E2A"/>
-                    <text x="28" y="34" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="16">5</text>
-                    <text x="54" y="33" font-family="Sarabun" font-size="17" font-weight="800" fill="#D91E2A">ขั้นตอนที่ 5 · 110 m²</text>
-                    <text x="121" y="186" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ฆ่าเชื้อ PLC Retort 121.1°C</text>
-                    <text x="121" y="207" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">อยู่ได้ 12–24 เดือน ไร้สารกันบูด</text>
+                    <image href="./assets/factory_3d/step_5.png" x="31" y="42" width="180" height="135" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>
+                    <circle cx="26" cy="26" r="15" fill="#D91E2A"/>
+                    <text x="26" y="31.5" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="15">5</text>
+                    <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#D91E2A">ขั้นตอนที่ 5 · 110 m²</text>
+                    <text x="121" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ฆ่าเชื้อ PLC Retort 121.1°C</text>
+                    <text x="121" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">อยู่ได้ 12–24 เดือน ไร้สารกันบูด</text>
                   </g>
 
                   <g class="cad-zone" data-zone="5" transform="translate(548,306)">
                     <rect x="0" y="0" width="236" height="222" rx="16" fill="#FFFDF9" stroke="#D9A74A" stroke-width="2.5"/>
-                    <polygon points="48,130 118,96 188,130 118,164" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
-                    <rect x="74" y="82" width="38" height="44" rx="4" fill="#FFF" stroke="#8C735B" stroke-width="1.5"/>
-                    <rect x="122" y="82" width="38" height="44" rx="4" fill="#FFF" stroke="#8C735B" stroke-width="1.5"/>
-                    <line x1="74" y1="96" x2="112" y2="96" stroke="#D9A74A" stroke-width="3"/>
-                    <line x1="74" y1="112" x2="112" y2="112" stroke="#D9A74A" stroke-width="3"/>
-                    <line x1="122" y1="96" x2="160" y2="96" stroke="#D9A74A" stroke-width="3"/>
-                    <line x1="122" y1="112" x2="160" y2="112" stroke="#D9A74A" stroke-width="3"/>
-                    <circle cx="28" cy="28" r="16" fill="#D97706"/>
-                    <text x="28" y="34" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="16">6</text>
-                    <text x="54" y="33" font-family="Sarabun" font-size="17" font-weight="800" fill="#92400E">ขั้นตอนที่ 6 · 120 m²</text>
-                    <text x="118" y="186" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">พัก EVOH Retort Shock 14 วัน</text>
-                    <text x="118" y="207" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">คายไอน้ำ กั้นออกซิเจนคืนตัว 100%</text>
+                    <image href="./assets/factory_3d/step_6.png" x="28" y="42" width="180" height="135" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>
+                    <circle cx="26" cy="26" r="15" fill="#D97706"/>
+                    <text x="26" y="31.5" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="15">6</text>
+                    <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#92400E">ขั้นตอนที่ 6 · 120 m²</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">พัก EVOH Retort Shock 14 วัน</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">คายไอน้ำ กั้นออกซิเจนคืนตัว 100%</text>
                   </g>
 
                   <g class="cad-zone" data-zone="6" transform="translate(288,306)">
                     <rect x="0" y="0" width="236" height="222" rx="16" fill="#FFFDF9" stroke="#5A1422" stroke-width="2.5"/>
-                    <polygon points="48,130 118,96 188,130 118,164" fill="#EFE4D4" stroke="#5A1422" stroke-width="1.5"/>
-                    <rect x="78" y="84" width="24" height="44" rx="4" fill="#C49A6C" stroke="#5A1422" stroke-width="1.5"/>
-                    <rect x="112" y="96" width="22" height="28" rx="4" fill="#ECE4D8" stroke="#D9A74A" stroke-width="1.5"/>
-                    <rect x="142" y="106" width="24" height="20" rx="4" fill="#1C1A1B" stroke="#D9A74A" stroke-width="1.5"/>
-                    <circle cx="28" cy="28" r="16" fill="#5A1422"/>
-                    <text x="28" y="34" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="16">7</text>
-                    <text x="54" y="33" font-family="Sarabun" font-size="17" font-weight="800" fill="#5A1422">ขั้นตอนที่ 7 · 95 m²</text>
-                    <text x="118" y="186" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ประกอบ OEM БНП &amp; ฐานบิด</text>
-                    <text x="118" y="207" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">โซนแห้ง 100% (โรงงานปลอดผง)</text>
+                    <image href="./assets/factory_3d/step_7.png" x="28" y="42" width="180" height="135" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>
+                    <circle cx="26" cy="26" r="15" fill="#5A1422"/>
+                    <text x="26" y="31.5" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="15">7</text>
+                    <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#5A1422">ขั้นตอนที่ 7 · 95 m²</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ประกอบ OEM БНП &amp; ฐานบิด</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">โซนแห้ง 100% (โรงงานปลอดผง)</text>
                   </g>
 
                   <g class="cad-zone" data-zone="7" transform="translate(28,306)">
                     <rect x="0" y="0" width="236" height="222" rx="16" fill="#FFFDF9" stroke="#2D7A4F" stroke-width="2.5"/>
-                    <polygon points="48,130 118,96 188,130 118,164" fill="#DCFCE7" stroke="#2D7A4F" stroke-width="1.5"/>
-                    <rect x="64" y="88" width="84" height="42" rx="6" fill="#5A1422" stroke="#D9A74A" stroke-width="2"/>
-                    <text x="106" y="113" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="12">20ft / 40ft</text>
-                    <rect x="154" y="100" width="26" height="28" rx="4" fill="#C49A6C" stroke="#5A1422" stroke-width="1.5"/>
-                    <circle cx="28" cy="28" r="16" fill="#2D7A4F"/>
-                    <text x="28" y="34" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="16">8</text>
-                    <text x="54" y="33" font-family="Sarabun" font-size="17" font-weight="800" fill="#1E5F3A">ขั้นตอนที่ 8 · 90 m²</text>
-                    <text x="118" y="186" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">แพ็กลัง 24 ชิ้น &amp; ขึ้นตู้ Dock</text>
-                    <text x="118" y="207" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">Zero Cold-Chain เข้า Hub มอสโก</text>
+                    <image href="./assets/factory_3d/step_8.png" x="28" y="42" width="180" height="135" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>
+                    <circle cx="26" cy="26" r="15" fill="#2D7A4F"/>
+                    <text x="26" y="31.5" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="15">8</text>
+                    <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1E5F3A">ขั้นตอนที่ 8 · 90 m²</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">แพ็กลัง 24 ชิ้น &amp; ขึ้นตู้ Dock</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">Zero Cold-Chain เข้า Hub มอสโก</text>
                   </g>
 
                   <!-- Layer 1: SanPiN One-Way S-Curve Process Arrows -->
@@ -2352,16 +2386,16 @@
                     <rect x="862" y="528" width="132" height="24" rx="6" fill="#D91E2A"/><text x="928" y="544" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-size="11.5" font-weight="700">MChS FIRE EXIT 2</text>
                   </g>
 
-                  <!-- Layer 3: Staff & HACCP CCP Badges -->
-                  <g id="cadLayerStaff">
-                    <rect x="44" y="132" width="78" height="22" rx="6" fill="#1E78FF"/><text x="83" y="147" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="12" font-weight="700">CCP-1 · 1 คน</text>
-                    <rect x="304" y="132" width="52" height="22" rx="6" fill="#1E78FF"/><text x="330" y="147" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="12" font-weight="700">2 คน</text>
-                    <rect x="564" y="132" width="52" height="22" rx="6" fill="#1E78FF"/><text x="590" y="147" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="12" font-weight="700">2 คน</text>
-                    <rect x="824" y="132" width="76" height="22" rx="6" fill="#1E78FF"/><text x="862" y="147" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="12" font-weight="700">Auto · 1 คน</text>
-                    <rect x="824" y="384" width="96" height="22" rx="6" fill="#5A1422"/><text x="872" y="399" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-size="11" font-weight="700">CCP-2 121.1°C</text>
-                    <rect x="564" y="384" width="100" height="22" rx="6" fill="#5A1422"/><text x="614" y="399" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-size="11" font-weight="700">CCP-3 14d EVOH</text>
-                    <rect x="304" y="384" width="76" height="22" rx="6" fill="#1E78FF"/><text x="342" y="399" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="12" font-weight="700">2 คน (Dry)</text>
-                    <rect x="44" y="384" width="52" height="22" rx="6" fill="#1E78FF"/><text x="70" y="399" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="12" font-weight="700">1 คน</text>
+                  <!-- Layer 3: Staff & HACCP CCP Badges (Top-Right Sky Corner — Zero 3D Overlap) -->
+                  <g id="cadLayerStaff" pointer-events="none">
+                    <rect x="176" y="96" width="78" height="20" rx="6" fill="#1E78FF"/><text x="215" y="110" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="11.5" font-weight="700">CCP-1 · 1 คน</text>
+                    <rect x="462" y="96" width="52" height="20" rx="6" fill="#1E78FF"/><text x="488" y="110" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="11.5" font-weight="700">2 คน</text>
+                    <rect x="722" y="96" width="52" height="20" rx="6" fill="#1E78FF"/><text x="748" y="110" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="11.5" font-weight="700">2 คน</text>
+                    <rect x="964" y="96" width="76" height="20" rx="6" fill="#1E78FF"/><text x="1002" y="110" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="11.5" font-weight="700">Auto · 1 คน</text>
+                    <rect x="944" y="348" width="96" height="20" rx="6" fill="#5A1422"/><text x="992" y="362" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-size="10.5" font-weight="700">CCP-2 121.1°C</text>
+                    <rect x="674" y="348" width="100" height="20" rx="6" fill="#5A1422"/><text x="724" y="362" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-size="10.5" font-weight="700">CCP-3 14d EVOH</text>
+                    <rect x="438" y="348" width="76" height="20" rx="6" fill="#1E78FF"/><text x="476" y="362" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="11.5" font-weight="700">2 คน (Dry)</text>
+                    <rect x="202" y="348" width="52" height="20" rx="6" fill="#1E78FF"/><text x="228" y="362" text-anchor="middle" fill="#FFF" font-family="Sarabun" font-size="11.5" font-weight="700">1 คน</text>
                   </g>
                 </svg>
 
@@ -3092,21 +3126,21 @@
             </table>
 
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;" class="reveal d2">
-              <div class="card-burgundy" style="padding:20px 24px;display:flex;flex-direction:column;justify-content:center;">
-                <div class="mono" style="font-size:14.5px;color:var(--gold);font-weight:700;">1. COMMERCIAL STERILITY 121.1°C</div>
-                <p style="margin:8px 0 0 0;font-size:17.5px;line-height:1.58;color:var(--cream);">
+              <div class="card-burgundy" style="padding:18px 24px;display:flex;flex-direction:column;justify-content:center;">
+                <div class="mono" style="font-size:18px;color:var(--gold);font-weight:800;letter-spacing:0.03em;">1. COMMERCIAL STERILITY 121.1°C</div>
+                <p style="margin:10px 0 0 0;font-size:21.5px;line-height:1.52;color:var(--cream);">
                   ฆ่าเชื้อ PLC Retort Autoclave (<em>F₀ ≥ 3 นาที</em>) ทำลายสปอร์ <em>Clostridium botulinum</em> เก็บอุณหภูมิห้องได้ <strong>12–24 เดือน</strong> ไม่ใส่สารกันบูด
                 </p>
               </div>
-              <div class="card-stone" style="padding:20px 24px;border-left:5px solid var(--gold);display:flex;flex-direction:column;justify-content:center;">
-                <div class="mono" style="font-size:14.5px;color:var(--burgundy);font-weight:700;">2. EVOH RETORT SHOCK (10–14 วัน)</div>
-                <p style="margin:8px 0 0 0;font-size:17.5px;line-height:1.58;">
+              <div class="card-stone" style="padding:18px 24px;border-left:5px solid var(--gold);display:flex;flex-direction:column;justify-content:center;">
+                <div class="mono" style="font-size:18px;color:var(--burgundy);font-weight:800;letter-spacing:0.03em;">2. EVOH RETORT SHOCK (10–14 วัน)</div>
+                <p style="margin:10px 0 0 0;font-size:21.5px;line-height:1.52;">
                   ไอน้ำแรงดันสูงทำให้ชั้น EVOH อมความชื้นชั่วคราว (OTR เพิ่ม) → ต้อง <strong>พักแห้ง 10–14 วัน</strong> ให้ชั้นกั้นออกซิเจนคืนตัว 100% ก่อนแพ็กลงตู้
                 </p>
               </div>
-              <div class="card-stone" style="padding:20px 24px;border-left:5px solid var(--red);display:flex;flex-direction:column;justify-content:center;">
-                <div class="mono" style="font-size:14.5px;color:var(--red);font-weight:700;">3. USDA TWO-HOUR RULE</div>
-                <p style="margin:8px 0 0 0;font-size:17.5px;line-height:1.58;">
+              <div class="card-stone" style="padding:18px 24px;border-left:5px solid var(--red);display:flex;flex-direction:column;justify-content:center;">
+                <div class="mono" style="font-size:18px;color:var(--red);font-weight:800;letter-spacing:0.03em;">3. USDA TWO-HOUR RULE</div>
+                <p style="margin:10px 0 0 0;font-size:21.5px;line-height:1.52;">
                   หลังลอกฟอยล์เปิดรับอากาศ เข้าสู่ Danger Zone <strong>4°C–60°C</strong> ต้องกินให้หมดใน <strong>≤ 2 ชม.</strong> ที่อุณหภูมิห้อง (หรือแช่เย็น ≤ 4°C ได้ 3–4 วัน)
                 </p>
               </div>
@@ -3621,48 +3655,34 @@
         }
       ];
 
-      const svgG = document.getElementById('metroStationsSvg');
+      const hudLabels = document.getElementById('s2HudLabels');
+      const shortNames = ['Mobility', 'Governance', 'Living', 'Environment', 'Energy', 'Economy', 'People'];
+      const pillButtons = PILLARS.map((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 's2-hud-pill';
+        btn.dataset.pillar = String(idx);
+        btn.innerHTML = `<span class="pill-num">${p.id}</span><span>${shortNames[idx]}</span>`;
+        btn.addEventListener('click', () => selectPillar(idx));
+        if (hudLabels) hudLabels.appendChild(btn);
+        return btn;
+      });
+
       const selectPillar = (idx) => {
         const p = PILLARS[idx];
+        if (!p) return;
+        window.teploActivePillarIdx = idx;
         document.getElementById('pDetailTag').textContent = `0${p.id} · ${p.name.toUpperCase()}`;
         document.getElementById('pDetailTitle').textContent = p.th;
         document.getElementById('pDetailProof').textContent = p.proof;
         document.getElementById('pDetailLink').textContent = p.link;
         document.getElementById('pDetailGraphic').innerHTML = p.svg;
-        svgG.querySelectorAll('.metro-station').forEach((g, i) => g.classList.toggle('active', i === idx));
+        pillButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
+        if (typeof window.teploS2Sync3D === 'function') window.teploS2Sync3D(idx);
       };
 
-      PILLARS.forEach((p, idx) => {
-        const angle = (-90 + idx * (360 / 7)) * (Math.PI / 180);
-        const cx = 370 + 245 * Math.cos(angle);
-        const cy = 360 + 245 * Math.sin(angle);
-        const lx = 370 + 314 * Math.cos(angle);
-        const ly = 360 + 314 * Math.sin(angle);
-
-        const spoke = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        spoke.setAttribute('x1', '370');
-        spoke.setAttribute('y1', '360');
-        spoke.setAttribute('x2', String(cx));
-        spoke.setAttribute('y2', String(cy));
-        spoke.setAttribute('stroke', '#38BDF8');
-        spoke.setAttribute('stroke-width', '1.2');
-        spoke.setAttribute('stroke-opacity', '0.35');
-        spoke.setAttribute('stroke-dasharray', '4 4');
-        spoke.setAttribute('pointer-events', 'none');
-        svgG.appendChild(spoke);
-
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('class', 'metro-station');
-        g.innerHTML = `
-          <circle class="st-ring" cx="${cx}" cy="${cy}" r="30" fill="#0F1B2D" stroke="#38BDF8" stroke-width="3.5"/>
-          <circle class="st-dot" cx="${cx}" cy="${cy}" r="17" fill="#1E293B"/>
-          <text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="15" font-weight="800">${p.id}</text>
-          <text x="${lx}" y="${ly + 5}" text-anchor="middle" fill="#E2E8F0" font-family="Sarabun" font-size="16" font-weight="800">${p.name.replace('Smart ', '')}</text>
-          <circle class="st-hit" cx="${cx}" cy="${cy}" r="38" fill="transparent"/>
-        `;
-        g.addEventListener('click', () => selectPillar(idx));
-        svgG.appendChild(g);
-      });
+      window.teploSelectPillar = selectPillar;
+      window.teploS2PillButtons = pillButtons;
       selectPillar(0);
     })();
 
@@ -4189,19 +4209,27 @@
     renderBomUI();
 
     /* === LIGHTWEIGHT REUSABLE 3D SPIN STUDIO (FOR SLIDE 1 HERO & SLIDE 8 SHOWCASE) === */
-    function createSpinShowcase(canvasId, camDist, autoSpeed, fov = 34) {
+    function createSpinShowcase(canvasId, camDist, autoSpeed, fov = 34, fallbackW = 760, fallbackH = 880) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return { setActive() {} };
       let inited = false, active = false, raf = null;
       let renderer, scene, camera, controls;
-      let last = performance.now();
+
+      function syncSize() {
+        const w = canvas.parentElement.clientWidth || fallbackW;
+        const h = canvas.parentElement.clientHeight || fallbackH;
+        if (renderer && camera && w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+      }
 
       function init() {
         if (inited) return;
         inited = true;
-        const rect = canvas.parentElement.getBoundingClientRect();
-        const w = Math.max(400, Math.round(rect.width || canvas.clientWidth || 720));
-        const h = Math.max(400, Math.round(rect.height || canvas.clientHeight || 720));
+        const w = canvas.parentElement.clientWidth || fallbackW;
+        const h = canvas.parentElement.clientHeight || fallbackH;
 
         renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -4256,10 +4284,9 @@
         });
       }
 
-      function tick(now) {
+      function tick() {
         if (!active) { raf = null; return; }
         raf = requestAnimationFrame(tick);
-        last = now;
         controls.update();
         renderer.render(scene, camera);
       }
@@ -4269,7 +4296,7 @@
           active = run;
           if (run) {
             init();
-            last = performance.now();
+            syncSize();
             if (!raf) raf = requestAnimationFrame(tick);
           } else if (raf) {
             cancelAnimationFrame(raf);
@@ -4279,8 +4306,507 @@
       };
     }
 
-    const slide1Hero3D = createSpinShowcase('s1HeroCanvas', 0.34, 2.0, 34);
-    const slide8Spin3D = createSpinShowcase('s8SpinCanvas', 0.33, 2.6, 33);
+    /* === SLIDE 2: INTERACTIVE 3D CYBER-HUD ORBITAL RING (7 SMART CITY PILLARS) === */
+    function createSmartCity3D() {
+      const canvas = document.getElementById('s2OrbitalCanvas');
+      if (!canvas) return { setActive() {} };
+      let inited = false, active = false, raf = null;
+      let renderer, scene, camera, controls;
+      let orbitGroup, gyro1, gyro2, coreWire, coreGlow, particles;
+      const nodeMeshes = [];
+      const nodeHalos = [];
+      const beamLines = [];
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let activeIdx = window.teploActivePillarIdx || 0;
+      let hoverIdx = -1;
+      let downX = 0, downY = 0;
+
+      const COL_CYAN = new THREE.Color('#38BDF8');
+      const COL_GOLD = new THREE.Color('#F59E0B');
+      const COL_DEEP = new THREE.Color('#0E7490');
+
+      function syncSize() {
+        const w = canvas.parentElement.clientWidth || 790;
+        const h = canvas.parentElement.clientHeight || 740;
+        if (renderer && camera && w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+      }
+
+      function updateNodeStyles() {
+        nodeMeshes.forEach((m, i) => {
+          const isSel = (i === activeIdx);
+          const isHov = (i === hoverIdx);
+          m.material.color.copy(isSel ? COL_GOLD : (isHov ? new THREE.Color('#7DD3FC') : COL_CYAN));
+          m.material.emissive.copy(isSel ? COL_GOLD : COL_CYAN);
+          m.material.emissiveIntensity = isSel ? 1.35 : (isHov ? 0.95 : 0.45);
+          if (nodeHalos[i]) {
+            nodeHalos[i].material.color.copy(isSel ? COL_GOLD : COL_CYAN);
+            nodeHalos[i].material.opacity = isSel ? 0.95 : 0.4;
+          }
+          if (beamLines[i]) {
+            beamLines[i].material.color.copy(isSel ? COL_GOLD : COL_CYAN);
+            beamLines[i].material.opacity = isSel ? 0.85 : 0.25;
+          }
+        });
+      }
+
+      window.teploS2Sync3D = (idx) => {
+        activeIdx = idx;
+        if (inited) updateNodeStyles();
+      };
+
+      function getPointerNDC(ev) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      }
+
+      function init() {
+        if (inited) return;
+        inited = true;
+        const w = canvas.parentElement.clientWidth || 790;
+        const h = canvas.parentElement.clientHeight || 740;
+
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+        camera.position.set(0, 4.2, 10.2);
+
+        controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.enableZoom = false;
+        controls.enablePan = false;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.55;
+        controls.minPolarAngle = 0.55;
+        controls.maxPolarAngle = 1.48;
+        controls.target.set(0, 0, 0);
+
+        const pillsHover = window.teploS2PillButtons || [];
+        pillsHover.forEach((btn) => {
+          btn.addEventListener('pointerenter', () => { controls.autoRotate = false; });
+          btn.addEventListener('pointerleave', () => { controls.autoRotate = true; });
+        });
+
+        scene.add(new THREE.AmbientLight(0x88CCFF, 0.65));
+        const key = new THREE.DirectionalLight(0xFFF6E8, 1.4);
+        key.position.set(5, 8, 6);
+        scene.add(key);
+        const ptCyan = new THREE.PointLight(0x38BDF8, 3.2, 16);
+        ptCyan.position.set(-4, 2, 4);
+        scene.add(ptCyan);
+        const ptGold = new THREE.PointLight(0xF59E0B, 2.8, 16);
+        ptGold.position.set(4, -1.5, -3);
+        scene.add(ptGold);
+
+        // Central Moscow Smart Core
+        const coreSolid = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.92, 1),
+          new THREE.MeshStandardMaterial({ color: 0x0F2540, emissive: 0x0EA5E9, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.78 })
+        );
+        scene.add(coreSolid);
+
+        coreWire = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.18, 2),
+          new THREE.MeshBasicMaterial({ color: 0x38BDF8, wireframe: true, transparent: true, opacity: 0.42 })
+        );
+        scene.add(coreWire);
+
+        coreGlow = new THREE.Mesh(
+          new THREE.TorusGeometry(1.42, 0.025, 16, 80),
+          new THREE.MeshBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.85 })
+        );
+        coreGlow.rotation.x = Math.PI / 2;
+        scene.add(coreGlow);
+
+        // Tilted Cyber-HUD Gyroscope Rings
+        gyro1 = new THREE.Mesh(
+          new THREE.TorusGeometry(2.15, 0.018, 12, 96),
+          new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.48 })
+        );
+        gyro1.rotation.set(Math.PI / 3, 0.4, 0);
+        scene.add(gyro1);
+
+        gyro2 = new THREE.Mesh(
+          new THREE.TorusGeometry(2.65, 0.015, 12, 96),
+          new THREE.MeshBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.35 })
+        );
+        gyro2.rotation.set(-Math.PI / 4, -0.5, 0.3);
+        scene.add(gyro2);
+
+        // Orbital Data Particle Field
+        const pCount = 260;
+        const pPos = new Float32Array(pCount * 3);
+        const pCol = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount; i++) {
+          const ang = (i / pCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
+          const rad = 1.9 + Math.random() * 2.55;
+          pPos[i * 3] = Math.cos(ang) * rad;
+          pPos[i * 3 + 1] = (Math.random() - 0.5) * 1.6;
+          pPos[i * 3 + 2] = Math.sin(ang) * rad;
+          const c = (i % 3 === 0) ? COL_GOLD : COL_CYAN;
+          pCol[i * 3] = c.r; pCol[i * 3 + 1] = c.g; pCol[i * 3 + 2] = c.b;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+        particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.075, vertexColors: true, transparent: true, opacity: 0.78 }));
+        scene.add(particles);
+
+        // Main 7-Pillar Orbital Ring Group
+        orbitGroup = new THREE.Group();
+        orbitGroup.rotation.x = 0.14;
+        scene.add(orbitGroup);
+
+        const mainRing = new THREE.Mesh(
+          new THREE.TorusGeometry(3.05, 0.032, 16, 120),
+          new THREE.MeshStandardMaterial({ color: 0x38BDF8, emissive: 0x0EA5E9, emissiveIntensity: 0.6, roughness: 0.25, metalness: 0.8 })
+        );
+        mainRing.rotation.x = Math.PI / 2;
+        orbitGroup.add(mainRing);
+
+        const outerTrack = new THREE.Mesh(
+          new THREE.TorusGeometry(3.38, 0.012, 12, 120),
+          new THREE.MeshBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.35 })
+        );
+        outerTrack.rotation.x = Math.PI / 2;
+        orbitGroup.add(outerTrack);
+
+        for (let i = 0; i < 7; i++) {
+          const ang = -Math.PI / 2 + (i * Math.PI * 2) / 7;
+          const nx = Math.cos(ang) * 3.05;
+          const nz = Math.sin(ang) * 3.05;
+          const ny = Math.sin(i * 1.4) * 0.28;
+
+          // Radial energy beam to center
+          const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(nx, ny, nz)]);
+          const lineMat = new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.3 });
+          const line = new THREE.Line(lineGeo, lineMat);
+          orbitGroup.add(line);
+          beamLines.push(line);
+
+          // 3D Pillar Orb
+          const orb = new THREE.Mesh(
+            new THREE.SphereGeometry(0.32, 28, 28),
+            new THREE.MeshStandardMaterial({ color: 0x38BDF8, emissive: 0x38BDF8, emissiveIntensity: 0.5, roughness: 0.18, metalness: 0.45 })
+          );
+          orb.position.set(nx, ny, nz);
+          orb.userData.pillarIdx = i;
+          orbitGroup.add(orb);
+          nodeMeshes.push(orb);
+
+          // Equatorial Halo around Orb
+          const halo = new THREE.Mesh(
+            new THREE.TorusGeometry(0.46, 0.022, 12, 48),
+            new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.5 })
+          );
+          halo.position.copy(orb.position);
+          halo.rotation.x = Math.PI / 2.2;
+          orbitGroup.add(halo);
+          nodeHalos.push(halo);
+        }
+
+        updateNodeStyles();
+
+        canvas.addEventListener('pointerdown', (ev) => { downX = ev.clientX; downY = ev.clientY; });
+        canvas.addEventListener('pointermove', (ev) => {
+          getPointerNDC(ev);
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(nodeMeshes, false);
+          const nextHover = hits.length ? hits[0].object.userData.pillarIdx : -1;
+          if (nextHover !== hoverIdx) {
+            hoverIdx = nextHover;
+            canvas.style.cursor = hoverIdx >= 0 ? 'pointer' : 'grab';
+            updateNodeStyles();
+          }
+        });
+        canvas.addEventListener('pointerup', (ev) => {
+          if (Math.hypot(ev.clientX - downX, ev.clientY - downY) > 7) return;
+          getPointerNDC(ev);
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(nodeMeshes, false);
+          if (hits.length && typeof window.teploSelectPillar === 'function') {
+            window.teploSelectPillar(hits[0].object.userData.pillarIdx);
+          }
+        });
+      }
+
+      const projVec = new THREE.Vector3();
+      function tick(now) {
+        if (!active) { raf = null; return; }
+        raf = requestAnimationFrame(tick);
+        const t = now * 0.001;
+        coreWire.rotation.y = t * 0.35;
+        coreWire.rotation.x = Math.sin(t * 0.5) * 0.25;
+        coreGlow.rotation.z = -t * 0.6;
+        gyro1.rotation.z = t * 0.42;
+        gyro1.rotation.y = t * 0.22;
+        gyro2.rotation.x = -Math.PI / 4 + Math.sin(t * 0.45) * 0.2;
+        gyro2.rotation.z = -t * 0.35;
+        particles.rotation.y = -t * 0.08;
+
+        const w = canvas.parentElement.clientWidth || 790;
+        const h = canvas.parentElement.clientHeight || 740;
+        const pills = window.teploS2PillButtons || [];
+
+        nodeMeshes.forEach((orb, i) => {
+          const isSel = (i === activeIdx);
+          const targetS = isSel ? (1.26 + Math.sin(t * 4.5) * 0.07) : (i === hoverIdx ? 1.15 : 1.0);
+          orb.scale.setScalar(orb.scale.x + (targetS - orb.scale.x) * 0.14);
+          if (nodeHalos[i]) {
+            nodeHalos[i].rotation.z = t * (isSel ? 1.8 : 0.7);
+            nodeHalos[i].scale.setScalar(isSel ? 1.25 : 0.96);
+          }
+          if (pills[i]) {
+            orb.getWorldPosition(projVec);
+            projVec.y += 0.56;
+            projVec.project(camera);
+            const sx = (projVec.x * 0.5 + 0.5) * w;
+            const sy = (-projVec.y * 0.5 + 0.5) * h;
+            const clampedX = Math.max(72, Math.min(w - 72, sx));
+            const clampedY = Math.max(54, Math.min(h - 54, sy));
+            pills[i].style.left = `${clampedX}px`;
+            pills[i].style.top = `${clampedY}px`;
+            pills[i].style.zIndex = String(Math.round((1 - projVec.z) * 100) + (isSel ? 50 : 0));
+            const depthOpacity = Math.max(0.68, Math.min(1, 1.35 - projVec.z * 0.5));
+            pills[i].style.opacity = isSel ? '1' : depthOpacity.toFixed(2);
+          }
+        });
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      return {
+        setActive(run) {
+          active = run;
+          if (run) {
+            init();
+            syncSize();
+            if (!raf) raf = requestAnimationFrame(tick);
+          } else if (raf) {
+            cancelAnimationFrame(raf);
+            raf = null;
+          }
+        }
+      };
+    }
+
+    /* === SLIDE 6: BLENDER 3D CUTAWAY AUTO-LOOP ANIMATION (teplo_go_cutaway.glb) === */
+    function createCutaway3D() {
+      const canvas = document.getElementById('s6CutawayCanvas');
+      if (!canvas) return { setActive() {} };
+      let inited = false, active = false, raf = null;
+      let renderer, scene, camera, controls;
+      let rigTwist = null, rigBaseY = 0, rigBaseRotY = 0;
+      let waterFlood = null, caoFizz = null, caoFizzY = 0, soupBubbles = null, soupBubblesY = 0;
+      let caoMat = null, thermoMat6 = null;
+      let tStart = performance.now();
+
+      const C_COLD = new THREE.Color('#1E78FF');
+      const C_WARM = new THREE.Color('#FFB800');
+      const C_HOT  = new THREE.Color('#E52222');
+      const C_GLOW = new THREE.Color('#FF5A1F');
+      const tmpC = new THREE.Color();
+
+      const step1El = document.getElementById('s6Step1');
+      const step2El = document.getElementById('s6Step2');
+      const step3El = document.getElementById('s6Step3');
+      const phasePill = document.getElementById('s6PhasePill');
+
+      function syncSize() {
+        const w = canvas.parentElement.clientWidth || 385;
+        const h = canvas.parentElement.clientHeight || 337;
+        if (renderer && camera && w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+      }
+
+      function init() {
+        if (inited) return;
+        inited = true;
+        const w = canvas.parentElement.clientWidth || 385;
+        const h = canvas.parentElement.clientHeight || 337;
+
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        scene = new THREE.Scene();
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        pmrem.dispose();
+
+        camera = new THREE.PerspectiveCamera(34, w / h, 0.01, 20);
+        camera.position.set(0.05, 0.10, 0.34);
+
+        controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+        controls.enableZoom = false;
+        controls.enablePan = false;
+        controls.target.set(0, 0.09, 0);
+
+        const key = new THREE.DirectionalLight(0xFFF6E8, 1.55);
+        key.position.set(1.8, 2.6, 2.8);
+        scene.add(key);
+        const fill = new THREE.DirectionalLight(0xB8DCFF, 0.75);
+        fill.position.set(-2.2, 1.0, 1.8);
+        scene.add(fill);
+        const rim = new THREE.DirectionalLight(0xFFD080, 0.85);
+        rim.position.set(-1.5, 2.2, -2.5);
+        scene.add(rim);
+
+        new GLTFLoader().load('./github_pages_3d_template/teplo_go_cutaway.glb', (gltf) => {
+          const root = gltf.scene;
+          scene.add(root);
+          const box = new THREE.Box3().setFromObject(root);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          const dist = Math.max(size.y * 1.92, 0.30);
+          controls.target.copy(center);
+          camera.position.set(center.x + 0.045, center.y + 0.012, center.z + dist);
+          controls.update();
+
+          root.traverse((obj) => {
+            if (obj.name === 'Rig_Twist_Base_Lift') {
+              rigTwist = obj;
+              rigBaseY = obj.position.y;
+              rigBaseRotY = obj.rotation.y;
+            }
+            if (obj.name === 'Water_Rising_Flood') waterFlood = obj;
+            if (obj.name === 'Group_CaO_Fizz') { caoFizz = obj; caoFizzY = obj.position.y; }
+            if (obj.name === 'Group_Soup_Bubbles') { soupBubbles = obj; soupBubblesY = obj.position.y; }
+            if (obj.isMesh) {
+              const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+              for (const m of mats) {
+                if (!m) continue;
+                m.side = THREE.DoubleSide;
+                if (m.name === 'Mat_Thermo_Pill' || obj.name === 'Thermo_Pill_Full') thermoMat6 = m;
+                if (m.name === 'Mat_CaO_Pouch' || obj.name === 'OEM_Bare_CaO_Pouch') caoMat = m;
+              }
+            }
+          });
+        });
+      }
+
+      const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+      function tick(now) {
+        if (!active) { raf = null; return; }
+        raf = requestAnimationFrame(tick);
+        const cycle = ((now - tStart) % 8000) / 8000;
+
+        let twistP = 0, floodP = 0.04, heatP = 0, fizzOn = false, boilOn = false;
+        let phase = 1;
+        if (cycle < 0.32) {
+          phase = 1;
+          const u = easeInOut(cycle / 0.32);
+          twistP = u;
+          floodP = 0.04 + Math.max(0, (u - 0.35) / 0.65) * 0.96;
+        } else if (cycle < 0.66) {
+          phase = 2;
+          const u = (cycle - 0.32) / 0.34;
+          twistP = 1;
+          floodP = 1;
+          heatP = u * 0.55;
+          fizzOn = true;
+        } else if (cycle < 0.92) {
+          phase = 3;
+          const u = (cycle - 0.66) / 0.26;
+          twistP = 1;
+          floodP = 1;
+          heatP = 0.55 + u * 0.45;
+          fizzOn = true;
+          boilOn = true;
+        } else {
+          phase = 1;
+          const u = 1 - easeInOut((cycle - 0.92) / 0.08);
+          twistP = u;
+          floodP = 0.04 + u * 0.96;
+          heatP = u;
+        }
+
+        if (rigTwist) {
+          rigTwist.rotation.y = rigBaseRotY - (Math.PI / 2) * twistP;
+          rigTwist.position.y = rigBaseY + 0.0052 * twistP;
+        }
+        if (waterFlood) {
+          waterFlood.scale.y = Math.max(0.02, floodP);
+        }
+        if (caoFizz) {
+          caoFizz.visible = fizzOn;
+          caoFizz.position.y = caoFizzY + (fizzOn ? Math.abs(Math.sin(now * 0.012)) * 0.004 : 0);
+        }
+        if (soupBubbles) {
+          soupBubbles.visible = boilOn;
+          soupBubbles.position.y = soupBubblesY + (boilOn ? Math.sin(now * 0.01) * 0.003 : 0);
+        }
+        if (caoMat && caoMat.emissive) {
+          caoMat.emissive.copy(C_GLOW);
+          caoMat.emissiveIntensity = fizzOn ? (0.45 + heatP * 0.95) : 0;
+        }
+        if (thermoMat6) {
+          if (heatP < 0.5) tmpC.lerpColors(C_COLD, C_WARM, heatP / 0.5);
+          else tmpC.lerpColors(C_WARM, C_HOT, (heatP - 0.5) / 0.5);
+          thermoMat6.color.copy(tmpC);
+          if (thermoMat6.emissive) {
+            thermoMat6.emissive.copy(tmpC);
+            thermoMat6.emissiveIntensity = 0.25;
+          }
+        }
+
+        if (step1El && step2El && step3El) {
+          step1El.classList.toggle('active', phase === 1);
+          step2El.classList.toggle('active', phase === 2);
+          step3El.classList.toggle('active', phase === 3);
+        }
+        if (phasePill) {
+          if (phase === 1) { phasePill.textContent = 'PHASE 1 · TWIST 90° ↑ 5mm'; phasePill.style.borderColor = '#D9A74A'; }
+          else if (phase === 2) { phasePill.textContent = 'PHASE 2 · ΔH° = −65.2 kJ/mol'; phasePill.style.borderColor = '#38BDF8'; }
+          else { phasePill.textContent = 'PHASE 3 · HOT 65–75°C READY'; phasePill.style.borderColor = '#E52222'; }
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      return {
+        setActive(run) {
+          active = run;
+          if (run) {
+            init();
+            syncSize();
+            tStart = performance.now();
+            if (!raf) raf = requestAnimationFrame(tick);
+          } else if (raf) {
+            cancelAnimationFrame(raf);
+            raf = null;
+          }
+        }
+      };
+    }
+
+    const slide1Hero3D = createSpinShowcase('s1HeroCanvas', 0.34, 2.0, 34, 760, 880);
+    const slide2Orbital3D = createSmartCity3D();
+    const slide6Cutaway3D = createCutaway3D();
+    const slide8Spin3D = createSpinShowcase('s8SpinCanvas', 0.33, 2.6, 33, 1120, 810);
 
     /* === SLIDE 5 INTERACTIVE 3D EXPLODED VIEWER & BOM CAMERA FOCUS === */
     const wrap = document.getElementById('s5CanvasWrap');
@@ -4553,6 +5079,8 @@
 
     const handleSlideThree = (slideIndex) => {
       slide1Hero3D.setActive(slideIndex === 0);
+      slide2Orbital3D.setActive(slideIndex === 1);
+      slide6Cutaway3D.setActive(slideIndex === 5);
       slide8Spin3D.setActive(slideIndex === 7);
 
       const shouldRun5 = (slideIndex === 4);
