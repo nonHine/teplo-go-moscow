@@ -739,16 +739,79 @@
     }
 
     .pillar-detail {
-      background: linear-gradient(145deg, var(--burgundy) 0%, #3E0B16 100%);
+      position: relative;
+      background-color: #2B0810;
+      background-size: cover;
+      background-position: center;
       color: var(--cream);
       border: 2.5px solid var(--gold);
       border-radius: 24px;
-      padding: 32px 36px;
+      padding: 28px 34px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
+      overflow: hidden;
+      transition: background-image 0.35s ease;
+    }
+
+    .pillar-detail::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, rgba(24, 6, 11, 0.87) 0%, rgba(44, 10, 18, 0.80) 52%, rgba(16, 5, 9, 0.94) 100%);
+      z-index: 0;
+    }
+
+    .pillar-detail > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .s2-visual-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .s2-3d-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(10, 18, 30, 0.25) 72%);
+      border-radius: 16px;
+      padding: 6px;
+      height: 225px;
+    }
+
+    .s2-3d-frame img {
+      width: 248px;
+      height: 210px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+    }
+
+    .s2-kpi-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      justify-content: center;
+    }
+
+    .s2-kpi-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(12, 22, 38, 0.72);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      backdrop-filter: blur(6px);
     }
 
     /* ===========================================
@@ -817,12 +880,12 @@
     }
 
     /* ===========================================
-       SLIDE 4: 3 PNG SOUPS + MOSCOW LOCATION PHOTOS
+       SLIDE 4: MOCKUP LAYOUT — BIG SOUP PNG + FULL-BLEED LOCATION OVERLAY
        =========================================== */
     .s4-grid {
       display: grid;
       grid-template-columns: 880px 1fr;
-      gap: 26px;
+      gap: 24px;
       height: 100%;
     }
 
@@ -836,20 +899,20 @@
     .flavor-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
 
     .flavor-btn {
-      padding: 10px 12px;
+      padding: 8px 14px;
       border-radius: 16px;
-      border: 1.5px solid var(--stone-line);
+      border: 1.8px solid var(--stone-line);
       background: var(--white);
       cursor: pointer;
       text-align: left;
       font-family: var(--font-sans);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       transition: all 0.2s ease;
     }
 
@@ -865,60 +928,74 @@
       background: var(--burgundy);
       color: var(--cream);
       border-color: var(--gold);
+      box-shadow: 0 8px 18px rgba(90, 20, 34, 0.28);
     }
 
-    .loc-photo-banner {
+    .s4-loc-hero {
       position: relative;
-      height: 235px;
-      border-radius: 16px;
+      flex: 1;
+      border-radius: 20px;
       overflow: hidden;
-      border: 1.5px solid var(--stone-line);
-      flex-shrink: 0;
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 20px;
+      gap: 11px;
+      box-shadow: 0 14px 32px rgba(26, 20, 22, 0.18);
     }
 
-    .loc-photo-banner img {
+    .s4-loc-bg {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      z-index: 0;
     }
 
-    .loc-photo-caption {
+    .s4-loc-scrim {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 28px 16px 12px 16px;
-      background: linear-gradient(180deg, transparent 0%, rgba(20, 6, 10, 0.88) 100%);
-      color: #FFF8EF;
-      font-size: 16px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 6, 10, 0.14) 0%, rgba(16, 6, 10, 0.34) 36%, rgba(16, 6, 10, 0.84) 70%, rgba(12, 4, 8, 0.94) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .s4-loc-hero > *:not(.s4-loc-bg):not(.s4-loc-scrim) {
+      position: relative;
+      z-index: 2;
     }
 
     .loc-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 9px;
     }
 
     .loc-btn {
-      background: var(--white);
-      border: 1.5px solid var(--stone-line);
+      background: rgba(255, 250, 244, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 248, 239, 0.72);
       border-radius: 12px;
       padding: 10px 14px;
       text-align: left;
       cursor: pointer;
+      color: var(--ink);
       font-family: var(--font-sans);
       transition: all 0.2s ease;
     }
 
+    .loc-btn:hover {
+      background: rgba(255, 250, 244, 0.96);
+      border-color: var(--gold);
+    }
+
     .loc-btn.active {
-      background: var(--burgundy);
+      background: rgba(90, 20, 34, 0.94);
       color: var(--cream);
       border-color: var(--gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
 
     /* ===========================================
@@ -1027,22 +1104,22 @@
     .bom-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .bom-item {
       display: grid;
-      grid-template-columns: 30px 1fr auto;
+      grid-template-columns: 34px 1fr auto;
       align-items: center;
       gap: 10px;
       background: var(--white);
       border: 1.5px solid var(--stone-line);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 11px 15px;
       cursor: pointer;
       text-align: left;
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: 16px;
       transition: all 0.18s ease;
     }
 
@@ -1058,15 +1135,34 @@
     }
 
     .bom-inspector {
-      background: var(--stone);
+      background: linear-gradient(145deg, #FBF4E9 0%, var(--stone) 100%);
       border: 2px solid var(--gold);
       border-radius: 18px;
-      padding: 20px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 224px 1fr;
+      gap: 18px;
+      align-items: center;
       flex: 1;
+    }
+
+    .bom-3d-box {
+      height: 100%;
+      min-height: 215px;
+      border-radius: 14px;
+      background: radial-gradient(circle, rgba(217, 167, 74, 0.20) 0%, rgba(90, 20, 34, 0.05) 75%);
+      border: 1.5px solid rgba(217, 167, 74, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .bom-3d-box img {
+      width: 205px;
+      height: 195px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(26, 20, 22, 0.24));
     }
 
     /* ===========================================
@@ -1203,46 +1299,68 @@
     }
 
     .loyalty-phone {
-      background: var(--burgundy-deep);
+      background: linear-gradient(165deg, #4B0E1A 0%, #2B070E 60%, #1C050A 100%);
       color: var(--cream);
       border: 3px solid var(--gold);
       border-radius: 26px;
-      padding: 20px 22px;
+      padding: 18px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 12px;
       height: 100%;
+      box-shadow: 0 20px 44px rgba(26, 10, 14, 0.28);
+    }
+
+    .loyalty-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 248, 239, 0.14);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .loyalty-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #D9A74A 0%, #F59E0B 60%, #4ADE80 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .stamp-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
       gap: 10px;
-      margin: 12px 0;
+      flex: 1;
+      min-height: 168px;
     }
 
     .stamp-slot {
-      height: 66px;
-      border-radius: 14px;
+      border-radius: 16px;
       background: rgba(255, 248, 239, 0.08);
-      border: 2px dashed rgba(217, 167, 74, 0.45);
+      border: 2px dashed rgba(217, 167, 74, 0.48);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       color: var(--gold-soft);
-      transition: transform 0.35s var(--ease-out-expo), background 0.25s ease;
+      transition: transform 0.35s var(--ease-out-expo), background 0.25s ease, box-shadow 0.25s ease;
     }
 
     .stamp-slot.filled {
-      background: var(--gold);
+      background: linear-gradient(145deg, #F3CA6E 0%, #D9A74A 100%);
       color: var(--ink);
       border-style: solid;
       border-color: var(--cream);
-      transform: scale(1.04);
+      transform: scale(1.03);
+      box-shadow: 0 8px 18px rgba(217, 167, 74, 0.35);
     }
 
     /* ===========================================
@@ -1357,39 +1475,139 @@
       background: var(--white);
       border: 1.8px solid var(--stone-line);
       border-radius: 14px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       text-align: left;
       font-family: var(--font-sans);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      justify-content: space-between;
+      gap: 6px;
       overflow: hidden;
       transition: all 0.18s ease;
     }
 
     .bmc-cell-title {
       font-family: var(--font-mono);
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--red);
       border-bottom: 1.5px solid var(--stone-line);
-      padding-bottom: 3px;
+      padding-bottom: 4px;
+      flex-shrink: 0;
     }
 
     .bmc-cell-body {
-      font-size: 15.8px;
-      line-height: 1.42;
+      font-size: 16.5px;
+      line-height: 1.46;
       color: var(--ink);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    @keyframes drawCurveLine {
-      from { stroke-dashoffset: 1000; }
-      to { stroke-dashoffset: 0; }
+    .bmc-kpi-foot {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(90, 20, 34, 0.07);
+      border-left: 3px solid var(--gold);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--burgundy);
     }
-    .curve-animate {
-      stroke-dasharray: 1000;
-      stroke-dashoffset: 1000;
-      animation: drawCurveLine 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+    .s9-3d-chart-stage {
+      position: relative;
+      flex: 1;
+      min-height: 290px;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 44%, #2B0D18 0%, #15070D 70%, #0D0408 100%);
+      border: 2px solid rgba(217, 167, 74, 0.6);
+      box-shadow: inset 0 0 36px rgba(217, 167, 74, 0.12);
+    }
+
+    #s9PaybackCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .s9-chart-labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .s9-lbl {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 12px;
+      color: #FFF8EF;
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .s9-lbl-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(217, 30, 42, 0.92);
+      border: 1.5px solid #F3DFB6;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FFF8EF;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .s10-3d-head {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .s10-3d-head img {
+      width: 136px;
+      height: 106px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+    }
+
+    .qa-answer-layout {
+      display: grid;
+      grid-template-columns: 1.16fr 0.84fr;
+      gap: 24px;
+      padding: 30px 34px;
+      height: 100%;
+      align-items: stretch;
+    }
+
+    .qa-3d-stage {
+      background: radial-gradient(circle at 50% 45%, rgba(217, 167, 74, 0.18) 0%, rgba(18, 6, 10, 0.62) 76%);
+      border: 2px solid rgba(217, 167, 74, 0.55);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .qa-3d-stage img {
+      width: 100%;
+      max-width: 340px;
+      height: 290px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
     }
 
     /* ===========================================
@@ -1727,7 +1945,6 @@
               <div class="kicker"><span class="kicker-dot"></span> SMART MOSCOW 2030 · WHY MOSCOW?</div>
               <h2 class="slide-title">กรุงมอสโก: เมืองอัจฉริยะครบทั้ง <span class="serif-accent" style="color:var(--burgundy);">7 องค์ประกอบ Smart City</span></h2>
             </div>
-            <div class="head-badge">คลิกโหนดบน Cyber-HUD Radar เพื่อสลับคำอธิบายและกราฟิก</div>
           </header>
 
           <div class="slide-body">
@@ -1779,7 +1996,6 @@
               <div class="kicker"><span class="kicker-dot"></span> CORE STRENGTHS · U4SSC BENCHMARK</div>
               <h2 class="slide-title">3 จุดเด่นระดับโลกของกรุงมอสโก <span class="serif-accent" style="color:var(--gold);">ที่ปูทางสู่ TEPLO·GO</span></h2>
             </div>
-            <div class="head-badge">เกณฑ์ข้อ 2 · จุดเด่นของเมือง</div>
           </header>
 
           <div class="slide-body">
@@ -1856,17 +2072,16 @@
               <div class="kicker"><span class="kicker-dot"></span> PROBLEM → PRODUCT &amp; CHANNEL FIT</div>
               <h2 class="slide-title">Pain Point พนักงานเช้า <span style="color:var(--red);">→</span> ซุปรัสเซีย 3 รสชาติ &amp; ตู้ Vending ของเราเอง 30 ตู้</h2>
             </div>
-            <div class="head-badge">100% Owned Fleet · ไม่เช่าตู้ ไม่ฝากเจ้าอื่น</div>
           </header>
 
           <div class="slide-body">
             <div class="s4-grid">
-              <!-- Left: Pain Point + 3-Flavor Switcher -->
+              <!-- Left: Pain Point + Redesigned 3-Flavor Showcase (Mockup Layout) -->
               <div class="s4-panel reveal d1">
-                <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 20px;">
+                <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:15px 20px;">
                   <div style="border-right:1.5px solid var(--stone-line);padding-right:16px;">
-                    <div class="mono" style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:6px;">PAIN POINT (07:00–10:00 น.)</div>
-                    <ul style="margin:0;padding-left:18px;font-size:16px;line-height:1.5;">
+                    <div class="mono" style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:5px;">PAIN POINT (07:00–10:00 น.)</div>
+                    <ul style="margin:0;padding-left:18px;font-size:15.8px;line-height:1.48;">
                       <li>ใส่ถุงมือหนา รีบเปลี่ยนสาย Metro/MCD ใน −20°C</li>
                       <li>ซุปซูเปอร์ (<em>Pyaterochka/VkusVill</em>) ต้องหิ้วไปอุ่นเอง</li>
                       <li>ร้านซุป (<em>Teremok/Stolovaya</em>) ต้องต่อคิว ใช้ช้อน</li>
@@ -1874,8 +2089,8 @@
                     </ul>
                   </div>
                   <div>
-                    <div class="mono" style="font-size:13px;font-weight:700;color:var(--burgundy);margin-bottom:6px;">TEPLO·GO SOLUTION (15 วิจบ!)</div>
-                    <ul style="margin:0;padding-left:18px;font-size:16px;line-height:1.5;">
+                    <div class="mono" style="font-size:13px;font-weight:700;color:var(--burgundy);margin-bottom:5px;">TEPLO·GO SOLUTION (15 วิจบ!)</div>
+                    <ul style="margin:0;padding-left:18px;font-size:15.8px;line-height:1.48;">
                       <li><strong>รุ่นเดียวจบ “กินแล้วทิ้งทั้งใบ”</strong> 400 ml เต็มอิ่ม</li>
                       <li>กดจ่ายไร้เงินสดจบใน <strong>15 วิ</strong> · บิด 90° อุ่นระหว่างเดิน</li>
                       <li>ชิ้นเนื้อ/ผักหั่นเต๋า <strong>≤ 6 mm</strong> ซดมือเดียวไม่ใช้ช้อน</li>
@@ -1884,51 +2099,52 @@
                   </div>
                 </div>
 
-                <div class="card-stone" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <h3 style="margin:0;font-size:21px;color:var(--burgundy);">🍲 3 เมนูซุปรัสเซียแท้ (400 ml / ~400 g · หั่นเต๋า ≤ 6 mm)</h3>
-                    <span class="mono" style="font-size:15px;font-weight:700;color:var(--red);">229–259 RUB <span class="thb">(≈95–107 บ.)</span></span>
-                  </div>
-
+                <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px 20px;gap:12px;">
                   <div class="flavor-tabs" id="flavorTabs">
                     <button type="button" class="flavor-btn active" data-flavor="0">
                       <img src="./assets/soups/borscht.png" alt="Classic Beef Borscht" loading="lazy">
                       <div>
-                        <div style="font-weight:700;font-size:15px;line-height:1.25;">1. Classic Beef Borscht</div>
+                        <div style="font-weight:800;font-size:14.5px;line-height:1.2;">1. Beef Borscht</div>
                         <div class="mono" style="font-size:12px;opacity:0.85;margin-top:2px;">250–300 kcal</div>
                       </div>
                     </button>
                     <button type="button" class="flavor-btn" data-flavor="1">
                       <img src="./assets/soups/buckwheat_mushroom.png" alt="Buckwheat Mushroom Soup" loading="lazy">
                       <div>
-                        <div style="font-weight:700;font-size:15px;line-height:1.25;">2. Buckwheat Mushroom</div>
+                        <div style="font-weight:800;font-size:14.5px;line-height:1.2;">2. Buckwheat</div>
                         <div class="mono" style="font-size:12px;opacity:0.85;margin-top:2px;">310–355 kcal</div>
                       </div>
                     </button>
                     <button type="button" class="flavor-btn" data-flavor="2">
                       <img src="./assets/soups/herbal_chicken.png" alt="Herbal Chicken Broth" loading="lazy">
                       <div>
-                        <div style="font-weight:700;font-size:15px;line-height:1.25;">3. Herbal Chicken Broth</div>
+                        <div style="font-weight:800;font-size:14.5px;line-height:1.2;">3. Herbal Chicken</div>
                         <div class="mono" style="font-size:12px;opacity:0.85;margin-top:2px;">160–195 kcal</div>
                       </div>
                     </button>
                   </div>
 
-                  <div class="card" id="flavorDetailCard" style="padding:16px 18px;display:grid;grid-template-columns:208px 1fr 272px;gap:16px;align-items:center;flex:1;">
-                    <div style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle, rgba(217,167,74,0.18) 0%, transparent 72%);border-radius:16px;padding:4px;">
-                      <img id="flSoupImg" src="./assets/soups/borscht.png" alt="ภาพเมนูซุป TEPLO·GO" style="width:198px;height:198px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,0.22));">
+                  <div id="flavorDetailCard" style="flex:1;display:grid;grid-template-columns:1.06fr 0.94fr;gap:16px;align-items:center;">
+                    <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;">
+                      <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                          <span style="font-size:18px;font-weight:800;color:var(--burgundy);">3 เมนูซุปรัสเซียแท้ (400 ml · หั่นเต๋า ≤ 6 mm)</span>
+                        </div>
+                        <div class="mono" style="font-size:13px;color:var(--red);font-weight:700;" id="flRu">Борщ классический · เนื้อวัว FGIS Mercury</div>
+                        <div style="font-size:24px;font-weight:800;color:var(--burgundy);margin:4px 0 6px;line-height:1.2;" id="flTitle">Classic Beef Borscht (บอร์ชต์เนื้อวัวรัสเซีย)</div>
+                        <p style="margin:0;font-size:16.5px;line-height:1.52;color:var(--ink);" id="flDesc"></p>
+                      </div>
+                      <div style="background:var(--burgundy);color:var(--cream);border-radius:16px;padding:13px 18px;font-family:var(--font-mono);font-size:14.5px;line-height:1.8;white-space:nowrap;border:1.5px solid var(--gold);" id="flMacros"></div>
                     </div>
-                    <div>
-                      <div class="mono" style="font-size:13px;color:var(--red);font-weight:700;" id="flRu">Борщ классический · เนื้อวัว FGIS Mercury</div>
-                      <div style="font-size:23px;font-weight:800;color:var(--burgundy);margin:5px 0;" id="flTitle">Classic Beef Borscht (บอร์ชต์เนื้อวัวรัสเซีย)</div>
-                      <p style="margin:0;font-size:16.5px;line-height:1.55;color:var(--ink);" id="flDesc"></p>
+
+                    <div style="display:flex;align-items:center;justify-content:center;height:100%;background:radial-gradient(circle, rgba(217,167,74,0.22) 0%, transparent 72%);border-radius:20px;">
+                      <img id="flSoupImg" src="./assets/soups/borscht.png" alt="ภาพเมนูซุป TEPLO·GO" style="width:356px;height:356px;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,0.26));">
                     </div>
-                    <div style="background:var(--burgundy);color:var(--cream);border-radius:16px;padding:15px 17px;font-family:var(--font-mono);font-size:14px;line-height:1.9;white-space:nowrap;" id="flMacros"></div>
                   </div>
                 </div>
               </div>
 
-              <!-- Right: 30 Owned Vending Fleet + 6 Locations with Photos -->
+              <!-- Right: 30 Owned Vending Fleet + Full-Bleed Moscow Photo Overlay Card -->
               <div class="s4-panel reveal d2">
                 <div class="card-burgundy" style="padding:14px 20px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -1947,17 +2163,15 @@
                   </div>
                 </div>
 
-                <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px 20px;gap:10px;">
-                  <div style="font-weight:700;font-size:18px;color:var(--burgundy);">📍 คลิกสำรวจ 6 กลุ่มทำเลวางตู้ Vending จริงในกรุงมอสโก</div>
-                  <div class="loc-photo-banner">
-                    <img id="locPhotoImg" src="./assets/moscow/metro.jpg" alt="สถานที่จริงในกรุงมอสโก" loading="lazy">
-                    <div class="loc-photo-caption">
-                      <span id="locPhotoCap">สถานี Moscow Metro / MCC / MCD — ทำเลทราฟฟิกหนาแน่นอันดับ 1</span>
-                      <span class="mono" style="font-size:12px;color:var(--gold);">REAL MOSCOW SITE</span>
-                    </div>
+                <div class="s4-loc-hero">
+                  <img class="s4-loc-bg" id="locPhotoImg" src="./assets/moscow/metro.jpg" alt="สถานที่จริงในกรุงมอสโก" loading="lazy">
+                  <div class="s4-loc-scrim"></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;color:#FFF8EF;text-shadow:0 2px 10px rgba(0,0,0,0.85);">
+                    <span id="locPhotoCap" style="font-size:18px;font-weight:800;">สถานี Moscow Metro / MCC / MCD — ทำเลทราฟฟิกหนาแน่นอันดับ 1</span>
+                    <span class="mono" style="font-size:12px;font-weight:800;color:var(--gold);background:rgba(16,6,10,0.7);padding:4px 10px;border-radius:999px;border:1px solid var(--gold);">REAL MOSCOW SITE</span>
                   </div>
                   <div class="loc-grid" id="locGrid"></div>
-                  <div class="card-stone" id="locDetailBox" style="padding:12px 16px;font-size:15.5px;line-height:1.5;"></div>
+                  <div id="locDetailBox" style="background:rgba(255,250,244,0.92);backdrop-filter:blur(8px);border:1.5px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:15.5px;line-height:1.48;color:var(--ink);"></div>
                 </div>
               </div>
             </div>
@@ -2047,10 +2261,17 @@
                 <div class="bom-list" id="bomList"></div>
 
                 <div class="bom-inspector" id="bomInspector">
-                  <div class="mono" style="font-size:14px;font-weight:800;color:var(--red);" id="bomPartnerTag"></div>
-                  <div style="font-size:22px;font-weight:800;color:var(--burgundy);line-height:1.25;" id="bomItemTitle"></div>
-                  <div style="font-size:17.5px;line-height:1.55;color:var(--ink);" id="bomItemDesc"></div>
-                  <div class="mono" style="font-size:16px;font-weight:800;color:var(--burgundy);margin-top:4px;padding-top:8px;border-top:1.5px solid var(--stone-line);" id="bomItemCost"></div>
+                  <div class="bom-3d-box">
+                    <img id="bomPartImg" src="./assets/bom_3d/bom_1.png" alt="โมเดล 3D ชิ้นส่วน BOM TEPLO·GO 400 ml" loading="lazy">
+                  </div>
+                  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;height:100%;">
+                    <div>
+                      <div class="mono" style="font-size:13.5px;font-weight:800;color:var(--red);" id="bomPartnerTag"></div>
+                      <div style="font-size:23px;font-weight:800;color:var(--burgundy);line-height:1.22;margin:4px 0 8px;" id="bomItemTitle"></div>
+                      <div style="font-size:18px;line-height:1.52;color:var(--ink);" id="bomItemDesc"></div>
+                    </div>
+                    <div class="mono" style="font-size:15.5px;font-weight:800;color:var(--cream);background:var(--burgundy);padding:9px 14px;border-radius:10px;border-left:4px solid var(--gold);" id="bomItemCost"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2124,115 +2345,123 @@
                 </div>
 
                 <div class="s6-chem-row">
-                  <div class="card" style="padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between;">
+                  <div class="card" style="padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
                     <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <strong style="font-size:17px;color:var(--burgundy);">📈 กราฟอุณหภูมิซุป 400 ml (15°C → 72°C)</strong>
-                      <span class="mono" style="font-size:13px;font-weight:700;color:var(--red);">6–10 นาที</span>
+                      <strong style="font-size:19px;color:var(--burgundy);">📈 กราฟอุณหภูมิซุป 400 ml (15°C → 72°C)</strong>
+                      <span class="mono" style="font-size:14px;font-weight:800;color:var(--red);background:rgba(217,30,42,0.1);padding:4px 10px;border-radius:999px;">6–10 นาที</span>
                     </div>
-                    <svg viewBox="0 0 460 190" style="width:100%;height:195px;" role="img" aria-label="กราฟอุณหภูมิ 15 ถึง 72 องศาเซลเซียส">
-                      <rect x="48" y="14" width="398" height="36" fill="rgba(217,30,42,0.12)"/>
-                      <text x="305" y="36" text-anchor="end" font-size="13" font-family="Sarabun" fill="#D91E2A" font-weight="700">65–75°C พร้อมดื่ม (🔴 แดง)</text>
-                      <rect x="48" y="50" width="398" height="52" fill="rgba(217,167,74,0.15)"/>
-                      <text x="438" y="80" text-anchor="end" font-size="13" font-family="Sarabun" fill="#8A5E00" font-weight="700">40–60°C กำลังอุ่น (🟡 เหลือง)</text>
-                      <line x1="48" y1="158" x2="446" y2="158" stroke="#1A1416" stroke-width="2"/>
-                      <line x1="48" y1="14" x2="48" y2="158" stroke="#1A1416" stroke-width="2"/>
-                      <path d="M 48 150 C 106 146, 146 112, 212 74 C 278 40, 342 28, 436 30" fill="none" stroke="#D91E2A" stroke-width="5" stroke-linecap="round"/>
-                      <circle cx="48" cy="150" r="7" fill="#1E78FF"/>
-                      <circle cx="212" cy="74" r="7" fill="#FFB800"/>
-                      <circle cx="372" cy="30" r="8" fill="#D91E2A"/>
-                      <text x="40" y="155" text-anchor="end" font-size="12.5" font-family="JetBrains Mono" font-weight="700">15°</text>
-                      <text x="40" y="102" text-anchor="end" font-size="12.5" font-family="JetBrains Mono" font-weight="700">40°</text>
-                      <text x="40" y="34" text-anchor="end" font-size="12.5" font-family="JetBrains Mono" font-weight="700">72°</text>
-                      <text x="52" y="178" font-size="12.5" font-family="JetBrains Mono" font-weight="700">0m</text>
-                      <text x="196" y="178" font-size="12.5" font-family="JetBrains Mono" font-weight="700">3–4m</text>
-                      <text x="352" y="178" font-size="12.5" font-family="JetBrains Mono" font-weight="700">6–10m</text>
+                    <svg viewBox="0 0 460 190" style="width:100%;flex:1;min-height:245px;" preserveAspectRatio="none" role="img" aria-label="กราฟอุณหภูมิ 15 ถึง 72 องศาเซลเซียส">
+                      <rect x="46" y="10" width="404" height="44" fill="rgba(217,30,42,0.13)"/>
+                      <text x="315" y="36" text-anchor="end" font-size="14" font-family="Sarabun" fill="#D91E2A" font-weight="800">65–75°C พร้อมดื่ม (🔴 แดง)</text>
+                      <rect x="46" y="54" width="404" height="56" fill="rgba(217,167,74,0.16)"/>
+                      <text x="442" y="86" text-anchor="end" font-size="14" font-family="Sarabun" fill="#8A5E00" font-weight="800">40–60°C กำลังอุ่น (🟡 เหลือง)</text>
+                      <line x1="46" y1="162" x2="450" y2="162" stroke="#1A1416" stroke-width="2.5"/>
+                      <line x1="46" y1="10" x2="46" y2="162" stroke="#1A1416" stroke-width="2.5"/>
+                      <path d="M 46 154 C 106 148, 146 112, 212 74 C 278 38, 342 26, 442 28" fill="none" stroke="#D91E2A" stroke-width="5.5" stroke-linecap="round"/>
+                      <circle cx="46" cy="154" r="7.5" fill="#1E78FF"/>
+                      <circle cx="212" cy="74" r="7.5" fill="#FFB800"/>
+                      <circle cx="372" cy="28" r="8.5" fill="#D91E2A"/>
+                      <text x="38" y="158" text-anchor="end" font-size="13.5" font-family="JetBrains Mono" font-weight="800">15°</text>
+                      <text x="38" y="104" text-anchor="end" font-size="13.5" font-family="JetBrains Mono" font-weight="800">40°</text>
+                      <text x="38" y="32" text-anchor="end" font-size="13.5" font-family="JetBrains Mono" font-weight="800">72°</text>
+                      <text x="50" y="182" font-size="13.5" font-family="JetBrains Mono" font-weight="800">0m</text>
+                      <text x="196" y="182" font-size="13.5" font-family="JetBrains Mono" font-weight="800">3–4m</text>
+                      <text x="352" y="182" font-size="13.5" font-family="JetBrains Mono" font-weight="800">6–10m</text>
                     </svg>
-                    <div class="mono" style="font-size:12.5px;color:var(--ink-muted);">CaO + H₂O → Ca(OH)₂ + 65.2 kJ/mol (ไร้ไฮโดรเจน ไร้ CO₂)</div>
+                    <div class="mono" style="font-size:13.5px;font-weight:700;color:var(--burgundy);background:var(--stone);padding:8px 12px;border-radius:10px;text-align:center;">CaO + H₂O → Ca(OH)₂ + 65.2 kJ/mol · ไร้ก๊าซ H₂ ไร้ CO₂</div>
                   </div>
 
-                  <div class="card-stone" style="padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <strong style="font-size:16px;color:var(--burgundy);">🔬 ไมโครแคปซูล Leuco Dye</strong>
+                  <div class="card-stone" style="padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <strong style="font-size:18px;color:var(--burgundy);">🔬 ไมโครแคปซูล Leuco Dye</strong>
                       <div style="display:flex;gap:4px;">
-                        <button type="button" class="btn" data-mc="cold" style="padding:3px 9px;font-size:12px;">🔵 &lt;40°</button>
-                        <button type="button" class="btn" data-mc="warm" style="padding:3px 9px;font-size:12px;">🟡 50°</button>
-                        <button type="button" class="btn active" data-mc="hot" style="padding:3px 9px;font-size:12px;">🔴 70°</button>
+                        <button type="button" class="btn" data-mc="cold" style="padding:4px 9px;font-size:12.5px;">🔵 &lt;40°</button>
+                        <button type="button" class="btn" data-mc="warm" style="padding:4px 9px;font-size:12.5px;">🟡 50°</button>
+                        <button type="button" class="btn active" data-mc="hot" style="padding:4px 9px;font-size:12.5px;">🔴 70°</button>
                       </div>
                     </div>
-                    <svg viewBox="0 0 420 130" style="width:100%;height:135px;" role="img" aria-label="กลไกไมโครแคปซูล Leuco Dye">
-                      <rect x="12" y="12" width="396" height="106" rx="53" fill="#FFF8EF" stroke="#5A1422" stroke-width="3"/>
-                      <rect id="mcBg" x="20" y="20" width="380" height="90" rx="45" fill="rgba(229,34,34,0.16)"/>
+                    <svg viewBox="0 0 420 155" style="width:100%;flex:1;min-height:175px;" role="img" aria-label="กลไกไมโครแคปซูล Leuco Dye">
+                      <rect x="8" y="10" width="404" height="135" rx="66" fill="#FFF8EF" stroke="#5A1422" stroke-width="3.5"/>
+                      <rect id="mcBg" x="18" y="20" width="384" height="115" rx="56" fill="rgba(229,34,34,0.16)"/>
                       <g id="mcDye" transform="translate(0,0)">
-                        <circle cx="116" cy="65" r="24" fill="#E52222"/>
-                        <text x="116" y="69" text-anchor="middle" fill="#FFF" font-size="11" font-family="JetBrains Mono" font-weight="700">DYE</text>
+                        <circle cx="106" cy="78" r="32" fill="#E52222"/>
+                        <text x="106" y="83" text-anchor="middle" fill="#FFF" font-size="13.5" font-family="JetBrains Mono" font-weight="800">DYE</text>
                       </g>
                       <g id="mcDev" transform="translate(36,0)">
-                        <circle cx="180" cy="65" r="24" fill="#5A1422"/>
-                        <text x="180" y="69" text-anchor="middle" fill="#D9A74A" font-size="10" font-family="JetBrains Mono" font-weight="700">NON-BPA</text>
+                        <circle cx="176" cy="78" r="32" fill="#5A1422"/>
+                        <text x="176" y="83" text-anchor="middle" fill="#D9A74A" font-size="12" font-family="JetBrains Mono" font-weight="800">NON-BPA</text>
                       </g>
-                      <rect x="266" y="34" width="118" height="62" rx="12" fill="#1A1416"/>
-                      <text x="325" y="56" text-anchor="middle" fill="#D9A74A" font-size="10.5" font-family="JetBrains Mono" font-weight="700">SOLVENT Tm</text>
-                      <text id="mcStateText" x="325" y="78" text-anchor="middle" fill="#FFF8EF" font-size="12" font-family="Sarabun" font-weight="700">หลอมเหลว ≥65°C</text>
+                      <rect x="262" y="38" width="126" height="80" rx="16" fill="#1A1416"/>
+                      <text x="325" y="66" text-anchor="middle" fill="#D9A74A" font-size="12" font-family="JetBrains Mono" font-weight="800">SOLVENT Tm</text>
+                      <text id="mcStateText" x="325" y="94" text-anchor="middle" fill="#FFF8EF" font-size="14" font-family="Sarabun" font-weight="800">หลอมเหลว ≥65°C</text>
                     </svg>
-                    <div id="mcCaption" style="font-size:14px;line-height:1.45;color:var(--ink);">
+                    <div id="mcCaption" style="font-size:15.5px;line-height:1.45;color:var(--ink);background:var(--white);padding:10px 12px;border-radius:12px;border-left:4px solid var(--red);">
                       ตัวทำละลายหลอมเหลวแยก <strong>Leuco Dye</strong> ออกจาก Developer → เผยชั้นสีแดงพร้อมดื่ม (Zero Migration)
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Right: Interactive Unique QR Loyalty Simulator + Voucher Redemption Flow -->
+              <!-- Right: Full-Height Modern Telegram Mini App (Zero Whitespace) -->
               <div class="loyalty-phone reveal d2">
-                <div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(217,167,74,0.35);padding-bottom:10px;">
-                    <div>
-                      <div class="mono" style="font-size:12px;color:var(--gold);">TELEGRAM MINI APP · @TeploGoMoscowBot</div>
-                      <h3 style="margin:2px 0 0 0;font-size:23px;color:var(--cream);">Unique QR Loyalty (ใต้ฝาฟอยล์)</h3>
-                    </div>
-                    <span class="head-badge" id="loyaltyCountBadge">0 / 8 แต้ม</span>
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(217,167,74,0.38);padding-bottom:12px;">
+                  <div>
+                    <div class="mono" style="font-size:12.5px;color:var(--gold);letter-spacing:0.06em;">TELEGRAM MINI APP · @TeploGoMoscowBot</div>
+                    <h3 style="margin:3px 0 0 0;font-size:25px;color:var(--cream);">Unique QR Loyalty (ใต้ฝาฟอยล์)</h3>
                   </div>
+                  <span class="head-badge" id="loyaltyCountBadge" style="font-size:16px;padding:8px 16px;">0 / 8 แต้ม</span>
+                </div>
 
-                  <p style="font-size:14.5px;color:var(--gold-soft);margin:10px 0 6px 0;line-height:1.45;">
-                    พิมพ์ <strong>Unique QR ใช้ครั้งเดียวใต้แผ่นฟอยล์</strong> กันคนแอบสแกนฟรี · เปลี่ยนช่วงรออุ่น 6–10 นาทีให้เป็นแต้มสะสม!
-                  </p>
-
-                  <div style="background:rgba(255,248,239,0.08);border:1.5px solid rgba(217,167,74,0.45);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+                <div style="background:rgba(255,248,239,0.09);border:1.5px solid rgba(217,167,74,0.48);border-radius:16px;padding:13px 16px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
                     <div>
-                      <div class="mono" style="font-size:12px;color:var(--gold);" id="loyaltyStatusTag">STEP 1: ลอกฝาฟอยล์ → สแกน Unique QR</div>
-                      <div style="font-size:15px;font-weight:700;color:var(--cream);margin-top:2px;" id="loyaltyStatusMsg">1 กระบอก = 1 แต้ม · ครบ 8 แต้ม ฟรี 1 กระบอก!</div>
+                      <div class="mono" style="font-size:12.5px;color:var(--gold);font-weight:800;" id="loyaltyStatusTag">STEP 1: ลอกฝาฟอยล์ → สแกน Unique QR</div>
+                      <div style="font-size:17px;font-weight:800;color:var(--cream);margin-top:3px;" id="loyaltyStatusMsg">1 กระบอก = 1 แต้ม · ครบ 8 แต้ม ฟรี 1 กระบอก!</div>
                     </div>
-                    <span style="font-size:26px;" aria-hidden="true">📱</span>
+                    <span class="mono" id="loyaltyPctBadge" style="font-size:18px;font-weight:800;color:var(--gold);">0%</span>
                   </div>
-
-                  <div class="stamp-grid" id="loyaltyStampGrid"></div>
-
-                  <div id="loyaltyVoucherBox" style="background:var(--cream);color:var(--ink);border-radius:16px;padding:12px 14px;border:2px solid var(--gold);display:flex;flex-direction:column;gap:8px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-                      <div>
-                        <div class="mono" style="font-size:11.5px;font-weight:700;color:var(--red);" id="voucherTitle">REWARD STATUS</div>
-                        <div style="font-size:16.5px;font-weight:800;color:var(--burgundy);" id="voucherPrice">สะสมครบ 8/8 รับซุปฟรี 249 RUB (≈103 บ.) → 0 RUB</div>
-                        <div style="font-size:13px;color:var(--ink-muted);" id="voucherSub">สแกนรับฟรีที่ตู้ Unicum / VendShop ของ TEPLO·GO ทุกจุด</div>
-                      </div>
-                      <div id="voucherMiniQr" style="width:72px;height:72px;background:#fff;border:1.5px solid var(--burgundy);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;"></div>
-                      <div class="mono" style="background:var(--burgundy);color:var(--gold);padding:8px 10px;border-radius:10px;font-size:11.5px;font-weight:700;text-align:center;flex-shrink:0;" id="voucherCode">LOCKED<br>0 / 8</div>
-                    </div>
-                    <div id="voucherRedeemSteps" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;font-weight:700;color:var(--burgundy);border-top:1px dashed var(--stone-line);padding-top:7px;">
-                      <div style="background:rgba(90,20,34,0.06);padding:5px 8px;border-radius:8px;text-align:center;">1. รับ QR <span class="mono">FREE-8842</span></div>
-                      <div style="background:rgba(90,20,34,0.06);padding:5px 8px;border-radius:8px;text-align:center;">2. สแกนที่หน้าตู้ Unicum</div>
-                      <div style="background:rgba(45,122,79,0.12);color:#1E5F3A;padding:5px 8px;border-radius:8px;text-align:center;">3. รับซุปฟรี 1 กระบอก!</div>
-                    </div>
+                  <div class="loyalty-progress-track">
+                    <div class="loyalty-progress-fill" id="loyaltyProgressFill"></div>
                   </div>
                 </div>
 
-                <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <button type="button" class="btn btn-gold" id="loyaltyScanBtn">📷 สแกนฝา (+1 แต้ม)</button>
-                    <button type="button" class="btn btn-red" id="loyaltyAutoBtn">▶ Auto Demo (0→8)</button>
+                <div class="stamp-grid" id="loyaltyStampGrid"></div>
+
+                <div id="loyaltyVoucherBox" style="background:var(--cream);color:var(--ink);border-radius:18px;padding:15px 17px;border:2.5px solid var(--gold);display:flex;flex-direction:column;gap:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                    <div style="flex:1;">
+                      <div class="mono" style="font-size:12px;font-weight:800;color:var(--red);" id="voucherTitle">REWARD PROGRESS (8 FREE 1)</div>
+                      <div style="font-size:18px;font-weight:800;color:var(--burgundy);margin:3px 0;" id="voucherPrice">สะสม 0/8 แต้ม เพื่อปลดล็อกซุปฟรี 249 RUB (≈103 บ.)</div>
+                      <div style="font-size:13.5px;color:var(--ink-muted);" id="voucherSub">ต้นทุนสิทธิ์ QR เฉลี่ย ~12 RUB (≈5 บ./กระบอก · ~5% ของราคาขาย)</div>
+                    </div>
+                    <div id="voucherMiniQr" style="width:84px;height:84px;background:#fff;border:2px solid var(--burgundy);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;"></div>
+                    <div class="mono" style="background:var(--burgundy);color:var(--gold);padding:10px 12px;border-radius:12px;font-size:12.5px;font-weight:800;text-align:center;flex-shrink:0;" id="voucherCode">PROGRESS<br>0 / 8</div>
                   </div>
-                  <div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:8px;">
-                    <button type="button" class="btn" id="loyaltyMorningBtn" style="font-size:13px;padding:7px 10px;">⚡ Morning −15%</button>
-                    <button type="button" class="btn" id="loyaltyClaimBtn" style="font-size:13px;padding:7px 10px;">🛡️ เคลมซองด้านฟรี</button>
-                    <button type="button" class="btn" id="loyaltyResetBtn" style="font-size:13px;padding:7px 10px;">รีเซ็ต</button>
+                  <div id="voucherRedeemSteps" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;font-weight:800;color:var(--burgundy);border-top:1.5px dashed var(--stone-line);padding-top:9px;">
+                    <div style="background:rgba(90,20,34,0.07);padding:7px 8px;border-radius:9px;text-align:center;">1. รับ QR <span class="mono">FREE-8842</span></div>
+                    <div style="background:rgba(90,20,34,0.07);padding:7px 8px;border-radius:9px;text-align:center;">2. สแกนที่หน้าตู้ Unicum</div>
+                    <div style="background:rgba(45,122,79,0.14);color:#1E5F3A;padding:7px 8px;border-radius:9px;text-align:center;">3. รับซุปฟรี 1 กระบอก!</div>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px;color:var(--gold-soft);">
+                  <div style="background:rgba(255,248,239,0.07);border:1px solid rgba(217,167,74,0.32);border-radius:12px;padding:9px 12px;">
+                    <strong style="color:var(--gold);">⚡ Morning Rush 07:00–09:30:</strong> ลดทันที −15% (212 RUB ≈ 88 บ.)
+                  </div>
+                  <div style="background:rgba(255,248,239,0.07);border:1px solid rgba(217,167,74,0.32);border-radius:12px;padding:9px 12px;">
+                    <strong style="color:#4ADE80;">🛡️ เคลมซองด้าน 1 แตะ:</strong> บิดแล้วไม่ร้อนใน 3 นาที ออกคูปองกดใหม่ 0 RUB
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:9px;">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <button type="button" class="btn btn-gold" id="loyaltyScanBtn" style="padding:11px 14px;font-size:15.5px;">📷 สแกนฝา (+1 แต้ม)</button>
+                    <button type="button" class="btn btn-red" id="loyaltyAutoBtn" style="padding:11px 14px;font-size:15.5px;">▶ Auto Demo (0→8)</button>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 96px;gap:10px;">
+                    <button type="button" class="btn" id="loyaltyMorningBtn" style="font-size:14px;padding:9px 10px;">⚡ Morning −15%</button>
+                    <button type="button" class="btn" id="loyaltyClaimBtn" style="font-size:14px;padding:9px 10px;">🛡️ เคลมซองด้านฟรี</button>
+                    <button type="button" class="btn" id="loyaltyResetBtn" style="font-size:14px;padding:9px 10px;">รีเซ็ต</button>
                   </div>
                 </div>
               </div>
@@ -2272,17 +2501,17 @@
           <div class="slide-body">
             <!-- TAB 1: ISOMETRIC ILLUSTRATED 8-STEP FACTORY WORKFLOW -->
             <div class="s7-tab-panel active" id="s7PanelFactory">
-              <div class="card" style="padding:14px 18px;display:flex;flex-direction:column;gap:10px;">
+              <div class="card" style="padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <div style="font-weight:700;font-size:17px;color:var(--burgundy);">ผังภาพ Isometric 8 ขั้นตอนทางเดียวตามมาตรฐาน SanPiN (คลิกขั้นตอนที่ 1–8)</div>
+                  <div style="font-weight:800;font-size:19.5px;color:var(--burgundy);">ผังภาพ 3D Isometric 8 ขั้นตอนทางเดียวตามมาตรฐาน SanPiN (คลิกขั้นตอนที่ 1–8)</div>
                   <div style="display:flex;gap:8px;">
-                    <button type="button" class="btn active" id="layerFlowBtn" style="padding:5px 12px;font-size:13px;">[1] SanPiN Flow</button>
-                    <button type="button" class="btn active" id="layerFireBtn" style="padding:5px 12px;font-size:13px;">[2] MChS Fire</button>
-                    <button type="button" class="btn active" id="layerStaffBtn" style="padding:5px 12px;font-size:13px;">[3] Staff &amp; CCP</button>
+                    <button type="button" class="btn active" id="layerFlowBtn" style="padding:6px 13px;font-size:13.5px;">[1] SanPiN Flow</button>
+                    <button type="button" class="btn active" id="layerFireBtn" style="padding:6px 13px;font-size:13.5px;">[2] MChS Fire</button>
+                    <button type="button" class="btn active" id="layerStaffBtn" style="padding:6px 13px;font-size:13.5px;">[3] Staff &amp; CCP</button>
                   </div>
                 </div>
 
-                <svg viewBox="0 0 1080 570" style="width:100%;height:auto;max-height:575px;background:linear-gradient(180deg,#FAF4EA 0%,#F2E8D8 100%);border:1.5px solid var(--stone-line);border-radius:16px;" role="img" aria-label="แผนภาพ Isometric การผลิตซุป TEPLO·GO 8 ขั้นตอน">
+                <svg viewBox="0 0 1080 570" style="width:100%;flex:1;min-height:0;max-height:605px;background:linear-gradient(180deg,#FAF4EA 0%,#F2E8D8 100%);border:1.5px solid var(--stone-line);border-radius:16px;" role="img" aria-label="แผนภาพ Isometric การผลิตซุป TEPLO·GO 8 ขั้นตอน">
                   <rect x="14" y="14" width="1052" height="542" rx="14" fill="none" stroke="#D8C7B1" stroke-width="2" stroke-dasharray="10 6"/>
                   <text x="32" y="38" font-family="JetBrains Mono" font-size="13" font-weight="800" fill="#5A1422">TEPLO·GO FACTORY MOSCOW OBLAST · ONE-WAY 8-STEP PRODUCTION LINE (10 STAFF / SHIFT)</text>
 
@@ -2399,54 +2628,65 @@
                   </g>
                 </svg>
 
-                <div class="card-stone" id="cadZoneInfo" style="padding:12px 18px;font-size:15.5px;display:flex;justify-content:space-between;align-items:center;"></div>
+                <div class="card-stone" id="cadZoneInfo" style="padding:16px 22px;font-size:18.5px;line-height:1.5;border-left:5px solid var(--burgundy);display:flex;justify-content:space-between;align-items:center;"></div>
               </div>
 
               <!-- Side Panel: Toggle 5.1 CapEx 69M vs 5.2 5 Permits -->
-              <div style="display:flex;flex-direction:column;gap:14px;height:100%;">
+              <div style="display:flex;flex-direction:column;gap:12px;height:100%;">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <button type="button" class="btn active" id="s7SideCapexBtn" style="font-size:14px;">5.1 งบโรงงาน 69M</button>
-                  <button type="button" class="btn" id="s7SidePermitBtn" style="font-size:14px;">5.2 ใบอนุญาต 5 หน่วย</button>
+                  <button type="button" class="btn active" id="s7SideCapexBtn" style="font-size:15px;padding:9px 12px;">5.1 งบโรงงาน 69M</button>
+                  <button type="button" class="btn" id="s7SidePermitBtn" style="font-size:15px;padding:9px 12px;">5.2 ใบอนุญาต 5 หน่วย</button>
                 </div>
 
-                <div class="card" id="s7SideCapex" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+                <div class="card" id="s7SideCapex" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;gap:14px;">
                   <div>
-                    <div class="mono" style="font-size:13.5px;color:var(--red);font-weight:700;">OWN FACTORY CAPEX · 0.3 ha / 800 m²</div>
-                    <h3 style="margin:6px 0 18px 0;font-size:28px;color:var(--burgundy);">69,000,000 RUB <span class="thb">(≈28.64 ลบ.)</span></h3>
-                    <div style="display:flex;flex-direction:column;gap:18px;font-size:17px;">
-                      <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1.5px solid var(--stone-line);">
-                        <span>1. ที่ดินนิคม MO (<em>PNK/Radius</em>)</span><strong class="mono">5M <span class="thb">(≈2.08 ลบ.)</span></strong>
-                      </div>
-                      <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1.5px solid var(--stone-line);">
-                        <span>2. อาคารโรงงานอาหาร 800 m²</span><strong class="mono">44M <span class="thb">(≈18.26 ลบ.)</span></strong>
-                      </div>
-                      <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1.5px solid var(--stone-line);">
-                        <span>3. ระบบ SanPiN / ดับเพลิง MChS</span><strong class="mono">8M <span class="thb">(≈3.32 ลบ.)</span></strong>
-                      </div>
-                      <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1.5px solid var(--stone-line);">
-                        <span>4. หม้อ Retort PLC + Filler + QR</span><strong class="mono">10M <span class="thb">(≈4.15 ลบ.)</span></strong>
-                      </div>
-                      <div style="display:flex;justify-content:space-between;">
-                        <span>5. ใบอนุญาต 5 หน่วยงาน &amp; IT</span><strong class="mono">2M <span class="thb">(≈0.83 ลบ.)</span></strong>
-                      </div>
+                    <div class="mono" style="font-size:13.5px;color:var(--red);font-weight:800;">OWN FACTORY CAPEX · 0.3 ha / 800 m²</div>
+                    <h3 style="margin:4px 0 0 0;font-size:32px;color:var(--burgundy);">69,000,000 RUB <span class="thb" style="font-size:20px;">(≈28.64 ลบ.)</span></h3>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1;font-size:18px;">
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div style="display:flex;justify-content:space-between;"><span><strong>2. อาคารโรงงานอาหาร 800 m²</strong></span><strong class="mono" style="color:var(--burgundy);">44M <span class="thb">(63.8% · ≈18.26 ลบ.)</span></strong></div>
+                      <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:63.8%;height:100%;background:var(--burgundy);border-radius:999px;"></div></div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div style="display:flex;justify-content:space-between;"><span><strong>4. หม้อ Retort PLC + Filler + QR</strong></span><strong class="mono" style="color:var(--red);">10M <span class="thb">(14.5% · ≈4.15 ลบ.)</span></strong></div>
+                      <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:14.5%;height:100%;background:var(--red);border-radius:999px;"></div></div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div style="display:flex;justify-content:space-between;"><span><strong>3. ระบบ SanPiN / ดับเพลิง MChS</strong></span><strong class="mono">8M <span class="thb">(11.6% · ≈3.32 ลบ.)</span></strong></div>
+                      <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:11.6%;height:100%;background:var(--gold);border-radius:999px;"></div></div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div style="display:flex;justify-content:space-between;"><span><strong>1. ที่ดินนิคม MO</strong> (<em>PNK/Radius</em>)</span><strong class="mono">5M <span class="thb">(7.2% · ≈2.08 ลบ.)</span></strong></div>
+                      <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:7.2%;height:100%;background:#2D7A4F;border-radius:999px;"></div></div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div style="display:flex;justify-content:space-between;"><span><strong>5. ใบอนุญาต 5 หน่วยงาน &amp; IT</strong></span><strong class="mono">2M <span class="thb">(2.9% · ≈0.83 ลบ.)</span></strong></div>
+                      <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:4%;height:100%;background:#0284C7;border-radius:999px;"></div></div>
                     </div>
                   </div>
-                  <div class="card-burgundy" style="padding:18px 20px;font-size:16px;line-height:1.55;">
+
+                  <div class="card-stone" style="padding:13px 16px;font-size:16px;line-height:1.48;border-left:4px solid var(--gold);">
+                    <strong style="color:var(--burgundy);">ต้นทุนผลิตตรง (BOM):</strong> <strong>126 RUB (≈52 บ.)/กระบอก</strong> ประหยัดกว่าจ้าง Co-Pack (134 RUB) เดือนละ ~324,000 RUB ที่ยอด 40,500 ชิ้น/ด.
+                  </div>
+
+                  <div class="card-burgundy" style="padding:18px 20px;font-size:17px;line-height:1.55;">
                     <strong style="color:var(--gold);">กำลังผลิต:</strong> 30,000–50,000 กระบอก/เดือน · พนักงานกะละเพียง <strong>10 คน</strong> ด้วยเครื่องบรรจุอัตโนมัติ (แก้ปัญหาขาดแคลนแรงงานรัสเซีย &lt;3%)
                   </div>
                 </div>
 
-                <div class="card" id="s7SidePermits" style="flex:1;display:none;flex-direction:column;justify-content:space-between;">
+                <div class="card" id="s7SidePermits" style="flex:1;display:none;flex-direction:column;justify-content:space-between;padding:20px 22px;gap:10px;">
                   <div>
-                    <div class="mono" style="font-size:13px;color:var(--red);font-weight:700;">RUSSIAN PERMITS · 6–18 MONTHS</div>
-                    <h3 style="margin:4px 0 12px 0;font-size:22px;color:var(--burgundy);">ใบอนุญาตบังคับ 5 หน่วยงานรัสเซีย</h3>
-                    <div style="display:flex;flex-direction:column;gap:9px;font-size:14px;line-height:1.45;">
-                      <div class="card-stone" style="padding:10px 12px;"><strong>1. MChS (ดับเพลิง):</strong> ตรวจสปริงเกลอร์/ทางหนีไฟ/หม้อไอน้ำ · ฝ่าฝืนปรับ 300k–400k RUB <span class="thb">(≈125k–166k บ.)</span> หรือปิด 90 วัน</div>
-                      <div class="card-stone" style="padding:10px 12px;"><strong>2. Rospotrebnadzor (SanPiN):</strong> แยกโซนดิบ-สุกทางเดียว &amp; สุ่มตรวจแล็บ</div>
-                      <div class="card-stone" style="padding:10px 12px;"><strong>3. HACCP (TR CU 021):</strong> คุมจุดวิกฤต Retort 121.1°C &amp; พัก EVOH 14 วัน</div>
-                      <div class="card-stone" style="padding:10px 12px;"><strong>4. Rosselkhoznadzor (FGIS Mercury):</strong> บังคับใบสัตวแพทย์เนื้อวัว/ไก่ทุกกะ</div>
-                      <div class="card-stone" style="padding:10px 12px;"><strong>5. แล็บ EAC (Rostest / Sercons):</strong> ตรวจ 3 รสชาติ ออกตรา EAC ≥ 5 มม.</div>
-                    </div>
+                    <div class="mono" style="font-size:13.5px;color:var(--red);font-weight:800;">RUSSIAN PERMITS · 6–18 MONTHS</div>
+                    <h3 style="margin:4px 0 0 0;font-size:25px;color:var(--burgundy);">ใบอนุญาตบังคับ 5 หน่วยงานรัสเซีย</h3>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:10px;flex:1;font-size:16px;line-height:1.48;">
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:12px 15px;border-left:4px solid var(--red);"><div><strong>1. MChS (ดับเพลิง):</strong> ตรวจสปริงเกลอร์/ทางหนีไฟ/หม้อไอน้ำ · ฝ่าฝืนปรับ 300k–400k RUB <span class="thb">(≈125k–166k บ.)</span> หรือปิด 90 วัน</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:12px 15px;border-left:4px solid var(--burgundy);"><div><strong>2. Rospotrebnadzor (SanPiN):</strong> แยกโซนดิบ-สุกทางเดียว 100% &amp; สุ่มตรวจแล็บจุลชีววิทยา</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:12px 15px;border-left:4px solid var(--gold);"><div><strong>3. HACCP (TR CU 021):</strong> คุมจุดวิกฤต CCP-2 Retort 121.1°C &amp; พัก EVOH 14 วัน</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:12px 15px;border-left:4px solid #2D7A4F;"><div><strong>4. Rosselkhoznadzor (FGIS Mercury):</strong> บังคับใบสัตวแพทย์อิเล็กทรอนิกส์เนื้อวัว/ไก่ทุกกะ</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:12px 15px;border-left:4px solid #0284C7;"><div><strong>5. แล็บ EAC (Rostest / Sercons):</strong> ตรวจ 3 รสชาติ ออกตรา EAC ≥ 5 มม. ตาม TR CU 022/2011</div></div>
                   </div>
                 </div>
               </div>
@@ -2635,39 +2875,64 @@
                 <div class="bmc-grid" id="bmcGrid">
                   <article class="bmc-cell" style="grid-column:1;grid-row:1 / span 2;">
                     <span class="bmc-cell-title">8. KEY PARTNERS</span>
-                    <span class="bmc-cell-body"><strong>7 หมวดบริษัทจริงรัสเซีย:</strong><br>• นิคม PNK / Radius / Orientir<br>• ตู้ Unicum / VendShop / ATOL / NSPK<br>• เนื้อ ABH Miratorg / Cherkizovo<br>• ถ้วย Georg Polymer (5 ชั้น EVOH)<br>• กระบอก Formacia / PolyKap / DoEco<br>• ซองร้อน Greltek / NPK SOTA / Kronidov<br>• รถตู้คอนเทนเนอร์ Delovye Linii / FESCO<br>• แล็บ Rostest / Sercons &amp; EcoLine</span>
+                    <div class="bmc-cell-body">
+                      <div><strong>7 หมวดบริษัทจริงรัสเซีย:</strong><br>• นิคม PNK / Radius / Orientir<br>• ตู้ Unicum / VendShop / ATOL / NSPK<br>• เนื้อ ABH Miratorg / Cherkizovo<br>• ถ้วย Georg Polymer (5 ชั้น EVOH)<br>• กระบอก Formacia / PolyKap / DoEco<br>• ซองร้อน Greltek / NPK SOTA / Kronidov<br>• รถตู้ Delovye Linii / FESCO<br>• แล็บ Rostest / Sercons &amp; EcoLine</div>
+                      <div class="bmc-kpi-foot">100% LOCAL RUSSIA SUPPLY</div>
+                    </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:2;grid-row:1;">
                     <span class="bmc-cell-title">7. KEY ACTIVITIES</span>
-                    <span class="bmc-cell-body">ปรุงซุป 400 ml → ฆ่าเชื้อ Retort 121.1°C → พัก EVOH 14 วัน → ขนส่ง Container 20ft/40ft → บริหาร 30 ตู้ + เก็บขยะ Drop-Bin + QR Loyalty</span>
+                    <div class="bmc-cell-body">
+                      <div>ปรุงซุป 400 ml → ฆ่าเชื้อ Retort 121.1°C → พัก EVOH 14 วัน → ขนส่ง Container 20ft/40ft → บริหาร 30 ตู้ + เก็บขยะ Drop-Bin + QR Loyalty</div>
+                      <div class="bmc-kpi-foot">ONE-WAY SANPIN + ZERO COLD-CHAIN</div>
+                    </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:2;grid-row:2;">
                     <span class="bmc-cell-title">6. KEY RESOURCES</span>
-                    <span class="bmc-cell-body">โรงงาน MO 800 m² (69M RUB) · ตู้ Vending กรรมสิทธิ์เอง 30 ตู้ (13M) + รถ 2 คัน · ใบอนุญาตครบ 5 หน่วยงาน · ฐานข้อมูล QR</span>
+                    <div class="bmc-cell-body">
+                      <div>โรงงาน MO 800 m² (69M RUB) · ตู้ Vending กรรมสิทธิ์เอง 30 ตู้ (13M) + รถ 2 คัน · ใบอนุญาตครบ 5 หน่วยงาน · ฐานข้อมูล QR</div>
+                      <div class="bmc-kpi-foot">10 STAFF / SHIFT · 30 OWNED FLEET</div>
+                    </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:3;grid-row:1 / span 2;">
                     <span class="bmc-cell-title">2. VALUE PROPOSITIONS</span>
-                    <span class="bmc-cell-body"><strong>ร้อนเอง 65–75°C ใน 6–10 นาที</strong> แค่บิดฐาน Twist-to-Cut 90°<br><br>• <strong>400 ml</strong> กินแล้วทิ้งทั้งใบ ซดมือเดียวไม่ใช้ช้อน<br>• ซีล Rim-Lock 360° + สูตร Low-Odor Metro Safe<br>• แถบ Leuco Dye อ่านง่ายแม้ใส่ถุงมือหนา<br>• สะสม QR ใต้ฝา 8 ฟรี 1</span>
+                    <div class="bmc-cell-body">
+                      <div><strong>ร้อนเอง 65–75°C ใน 6–10 นาที</strong> แค่บิดฐาน Twist-to-Cut 90°<br><br>• <strong>400 ml</strong> กินแล้วทิ้งทั้งใบ ซดมือเดียวไม่ใช้ช้อน<br>• ซีล Rim-Lock 360° + สูตร Low-Odor Metro Safe<br>• แถบ Leuco Dye อ่านง่ายแม้ใส่ถุงมือหนา<br>• สะสม QR ใต้ฝา 8 ฟรี 1 + เคลมซองด้านฟรี</div>
+                      <div class="bmc-kpi-foot">ΔH° = −65.2 kJ/mol · ZERO PLUG</div>
+                    </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:4;grid-row:1;">
                     <span class="bmc-cell-title">4. RELATIONSHIPS</span>
-                    <span class="bmc-cell-body">Unique QR ใต้ฝาฟอยล์ (8 ฟรี 1 + ลดเช้า 10–15%) · ซื้อหน้าตู้จบ 15 วิ ไม่ต้องล็อกอิน · เคลมซองด้านฟรี 1 แตะ</span>
+                    <div class="bmc-cell-body">
+                      <div>Unique QR ใต้ฝาฟอยล์ (8 ฟรี 1 + ลดเช้า 10–15%) · ซื้อหน้าตู้จบ 15 วิ ไม่ต้องล็อกอิน · เคลมซองด้านฟรี 1 แตะ</div>
+                      <div class="bmc-kpi-foot">TELEGRAM MINI APP · 15s CHECKOUT</div>
+                    </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:4;grid-row:2;">
                     <span class="bmc-cell-title">3. CHANNELS</span>
-                    <span class="bmc-cell-body">ตู้ Vending ของเรา 100% (30 ตู้ ใน 6 ทำเลมอสโก + Outdoor Kiosk) + Telegram Mini App</span>
+                    <div class="bmc-cell-body">
+                      <div>ตู้ Vending ของเรา 100% (30 ตู้ ใน 6 ทำเลมอสโก + Outdoor Street Kiosk) + Telegram Mini App</div>
+                      <div class="bmc-kpi-foot">INDOOR 25 + OUTDOOR 5 · IOT</div>
+                    </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:5;grid-row:1 / span 2;">
                     <span class="bmc-cell-title">1. SEGMENTS</span>
-                    <span class="bmc-cell-body"><strong>กลุ่มหลัก (65–70%):</strong> พนักงานออฟฟิศช่วงเช้า (07:00–10:00 น.) ในอากาศ −20°C<br><br><strong>กลุ่มรอง (30–35%):</strong> นศ.มหาวิทยาลัย, นร.มัธยม, บุคลากร/ญาติใน รพ. 24 ชม., ผู้โดยสารสถานีขนส่ง</span>
+                    <div class="bmc-cell-body">
+                      <div><strong>กลุ่มหลัก (65–70%):</strong> พนักงานออฟฟิศช่วงเช้า (07:00–10:00 น.) ในอากาศ −20°C<br><br><strong>กลุ่มรอง (30–35%):</strong> นศ.มหาวิทยาลัย, นร.มัธยม, บุคลากร/ญาติใน รพ. 24 ชม., ผู้โดยสารสถานีขนส่ง</div>
+                      <div class="bmc-kpi-foot">TARGET: 40,500 CUPS / MONTH</div>
+                    </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:1 / span 2;grid-row:3;">
                     <span class="bmc-cell-title">9. COST STRUCTURE</span>
-                    <span class="bmc-cell-body">CapEx <strong>88M RUB (≈36.52 ลบ.)</strong> · BOM โรงงานเอง <strong>126 RUB (≈52 บ.)</strong> · OpEx 2.155M RUB/ด. (≈894.3k บ.) · <strong>CIT 25%</strong></span>
+                    <div class="bmc-cell-body">
+                      <div>CapEx <strong>88M RUB (≈36.52 ลบ.)</strong> · BOM โรงงานเอง <strong>126 RUB (≈52 บ.)</strong> · OpEx 2.155M RUB/ด. (≈894.3k บ.) · <strong>CIT 25%</strong></div>
+                    </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:3 / span 3;grid-row:3;">
                     <span class="bmc-cell-title">5. REVENUE STREAMS</span>
-                    <span class="bmc-cell-body">ปลีกหน้าตู้ <strong>229–259 RUB (≈95–107 บ.)</strong> เฉลี่ย 249 RUB (สุทธิหลังแต้ม ~237 RUB ≈ 98 บ.) · 40,500 ชิ้น/ด. → รายได้สุทธิ <strong>~9.60M RUB (≈3.98 ลบ.)/ด.</strong> · กำไรสุทธิหลัง CIT <strong>1.76M RUB (≈728.5k บ.)/ด.</strong></span>
+                    <div class="bmc-cell-body">
+                      <div>ปลีกหน้าตู้ <strong>229–259 RUB (≈95–107 บ.)</strong> เฉลี่ย 249 RUB (สุทธิหลังแต้ม ~237 RUB ≈ 98 บ.) · 40,500 ชิ้น/ด. → รายได้สุทธิ <strong>~9.60M RUB (≈3.98 ลบ.)/ด.</strong> · กำไรสุทธิหลัง CIT <strong>1.76M RUB (≈728.5k บ.)/ด.</strong></div>
+                    </div>
                   </article>
                 </div>
               </div>
@@ -2709,75 +2974,40 @@
                   </svg>
                 </div>
 
-                <!-- Chart 2: Animated Payback Curve + Scenario Buttons Moved Here -->
-                <div class="card-stone" style="flex:1;padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;">
+                <!-- Chart 2: Locked-Angle Three.js 3D Cashflow & Break-Even Stage (Zero Whitespace) -->
+                <div class="card-stone" style="flex:1;padding:15px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                     <strong style="font-size:17.5px;color:var(--burgundy);" id="finTitle">📊 แผนเต็มรูปแบบ (โรงงานเอง + 30 ตู้ · หลัง CIT 25%)</strong>
                     <div style="display:flex;gap:6px;">
-                      <button type="button" class="btn active" id="finModeFull" style="padding:5px 11px;font-size:12.5px;">🏭 Full 88M</button>
-                      <button type="button" class="btn" id="finModeCopack" style="padding:5px 11px;font-size:12.5px;">🚀 Co-Pack 4.6M</button>
+                      <button type="button" class="btn active" id="finModeFull" style="padding:6px 12px;font-size:13px;">🏭 Full 88M</button>
+                      <button type="button" class="btn" id="finModeCopack" style="padding:6px 12px;font-size:13px;">🚀 Co-Pack 4.6M</button>
                     </div>
                   </div>
 
                   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;" id="finMetricGrid">
-                    <div class="card" style="padding:10px 12px;">
-                      <div class="mono" style="font-size:11px;color:var(--ink-muted);">TOTAL CAPEX</div>
-                      <div class="mono" style="font-size:20px;font-weight:700;color:var(--burgundy);" id="finCapex">88M RUB</div>
-                      <div style="font-size:12.5px;color:var(--ink-muted);" id="finCapexThb">(≈36.52 ลบ.)</div>
+                    <div class="card" style="padding:10px 13px;">
+                      <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">TOTAL CAPEX</div>
+                      <div class="mono" style="font-size:22px;font-weight:800;color:var(--burgundy);" id="finCapex">88M RUB</div>
+                      <div style="font-size:13px;color:var(--ink-muted);" id="finCapexThb">(≈36.52 ลบ.)</div>
                     </div>
-                    <div class="card" style="padding:10px 12px;">
-                      <div class="mono" style="font-size:11px;color:var(--ink-muted);">NET PROFIT / MO</div>
-                      <div class="mono" style="font-size:20px;font-weight:700;color:var(--red);" id="finNetMo">1.76M RUB</div>
-                      <div style="font-size:12.5px;color:var(--ink-muted);" id="finNetThb">(≈728.5k บ.)</div>
+                    <div class="card" style="padding:10px 13px;">
+                      <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">NET PROFIT / MO</div>
+                      <div class="mono" style="font-size:22px;font-weight:800;color:var(--red);" id="finNetMo">1.76M RUB</div>
+                      <div style="font-size:13px;color:var(--ink-muted);" id="finNetThb">(≈728.5k บ.)</div>
                     </div>
-                    <div class="card" style="padding:10px 12px;">
-                      <div class="mono" style="font-size:11px;color:var(--ink-muted);">PAYBACK / ROI</div>
-                      <div class="mono" style="font-size:18px;font-weight:700;color:#2D7A4F;" id="finPaybackTag">~4.18 ปี (50.1 ด.)</div>
+                    <div class="card" style="padding:10px 13px;">
+                      <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">PAYBACK / ROI</div>
+                      <div class="mono" style="font-size:19px;font-weight:800;color:#2D7A4F;" id="finPaybackTag">~4.18 ปี (50.1 ด.)</div>
                       <div style="font-size:12.5px;color:var(--ink-muted);" id="finBomNote">ROI 5Y 19.7% · 7Y 67.6%</div>
                     </div>
                   </div>
 
-                  <svg viewBox="0 0 680 225" style="width:100%;height:190px;" role="img" aria-label="กราฟจุดคุ้มทุนสะสม 7 ปี">
-                    <defs>
-                      <linearGradient id="profitFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#2D7A4F" stop-opacity="0.3"/>
-                        <stop offset="100%" stop-color="#2D7A4F" stop-opacity="0.02"/>
-                      </linearGradient>
-                      <linearGradient id="lossFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#D91E2A" stop-opacity="0.04"/>
-                        <stop offset="100%" stop-color="#D91E2A" stop-opacity="0.24"/>
-                      </linearGradient>
-                    </defs>
-                    <!-- Subtle Y Gridlines -->
-                    <g stroke="#D8C7B1" stroke-width="1" stroke-dasharray="3 5">
-                      <line x1="68" y1="36" x2="650" y2="36"/>
-                      <line x1="68" y1="77" x2="650" y2="77"/>
-                      <line x1="68" y1="159" x2="650" y2="159"/>
-                      <line x1="68" y1="194" x2="650" y2="194"/>
-                    </g>
-                    <!-- Area Shaded Zones -->
-                    <polygon id="finLossArea" points="68,190 412,118 68,118" fill="url(#lossFillGrad)"/>
-                    <polygon id="finProfitArea" points="412,118 650,62 650,118" fill="url(#profitFillGrad)"/>
-                    <!-- Axes & Zero Break-Even Line -->
-                    <line x1="68" y1="118" x2="650" y2="118" stroke="#1A1416" stroke-width="2" stroke-dasharray="6 5"/>
-                    <text x="646" y="111" text-anchor="end" font-family="JetBrains Mono" font-size="11.5" font-weight="700" fill="#524347">Break-Even (0 RUB)</text>
-                    <line x1="68" y1="22" x2="68" y2="196" stroke="#1A1416" stroke-width="2"/>
-                    <text x="60" y="42" text-anchor="end" font-family="JetBrains Mono" font-size="11.5" fill="#2D7A4F">+60M</text>
-                    <text x="60" y="122" text-anchor="end" font-family="JetBrains Mono" font-size="11.5" font-weight="700" fill="#1A1416">0</text>
-                    <text x="60" y="194" text-anchor="end" font-family="JetBrains Mono" font-size="11.5" fill="#D91E2A">-88M</text>
-                    <!-- Animated Curve -->
-                    <path id="finCurvePath" class="curve-animate" d="M 68 190 L 146 174 L 230 156 L 315 138 L 412 118 L 495 98 L 575 80 L 650 62" fill="none" stroke="#5A1422" stroke-width="4.5" stroke-linecap="round"/>
-                    <!-- Break-Even Point + Halo -->
-                    <circle id="finBreakHalo" cx="412" cy="118" r="14" fill="rgba(217,30,42,0.22)"/>
-                    <circle id="finBreakDot" cx="412" cy="118" r="8" fill="#D91E2A" stroke="#FFF8EF" stroke-width="2.5"/>
-                    <text id="finBreakLabel" x="412" y="96" text-anchor="middle" font-family="Sarabun" font-size="14" font-weight="800" fill="#D91E2A">คุ้มทุน 4.18 ปี (50.1 ด.)</text>
-                    <!-- X-axis Years -->
-                    <text x="68" y="216" font-family="JetBrains Mono" font-size="12" font-weight="700">Yr 0</text>
-                    <text x="230" y="216" font-family="JetBrains Mono" font-size="12" font-weight="700">Yr 2</text>
-                    <text x="396" y="216" font-family="JetBrains Mono" font-size="12" font-weight="700">Yr 4</text>
-                    <text x="556" y="216" font-family="JetBrains Mono" font-size="12" font-weight="700">Yr 6</text>
-                    <text x="630" y="216" font-family="JetBrains Mono" font-size="12" font-weight="700">Yr 7</text>
-                  </svg>
+                  <div class="s9-3d-chart-stage" aria-label="กราฟ 3D จุดคุ้มทุนสะสม 7 ปี">
+                    <canvas id="s9PaybackCanvas" aria-label="กราฟแท่ง 3 มิติกระแสเงินสดสะสม TEPLO·GO"></canvas>
+                    <div id="s9ChartLabels" class="s9-chart-labels"></div>
+                    <div class="mono" style="position:absolute;top:10px;left:14px;font-size:11px;font-weight:800;color:#F3DFB6;letter-spacing:0.06em;pointer-events:none;">3D CUMULATIVE CASHFLOW (YR 0 → YR 7 · RUB)</div>
+                    <div class="mono" style="position:absolute;top:10px;right:14px;font-size:11px;font-weight:800;color:#4ADE80;pointer-events:none;" id="s9StageSub">BREAK-EVEN PLANE = 0 RUB</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2815,109 +3045,96 @@
 
           <div class="slide-body">
             <div class="s10-cols">
-              <!-- Col 1: Honest Weakness & Risks + Gauge Visual -->
-              <article class="card-burgundy reveal d1" style="display:flex;flex-direction:column;justify-content:space-between;padding:26px 28px;">
-                <div>
-                  <div class="mono" style="font-size:14px;color:var(--gold);font-weight:700;">01 · WEAKNESS &amp; RUSSIA RISKS</div>
-                  <h3 style="margin:6px 0 14px 0;font-size:28px;color:var(--cream);">ตอบตรงไปตรงมาเรื่องความเสี่ยง</h3>
+              <!-- Col 1: Honest Weakness & Risks + Blender 3D Phase-In Model -->
+              <article class="card-burgundy reveal d1" style="display:flex;flex-direction:column;justify-content:space-between;padding:24px 26px;gap:14px;">
+                <div class="s10-3d-head">
+                  <div>
+                    <div class="mono" style="font-size:13.5px;color:var(--gold);font-weight:800;">01 · WEAKNESS &amp; RUSSIA RISKS</div>
+                    <h3 style="margin:6px 0 0 0;font-size:27px;line-height:1.18;color:var(--cream);">ตอบตรงไปตรงมาเรื่องความเสี่ยง</h3>
+                  </div>
+                  <img src="./assets/s10_3d/s10_1.png" alt="โมเดล 3D แผน Phase-In ลดความเสี่ยง" loading="lazy">
+                </div>
 
-                  <svg viewBox="0 0 460 72" style="width:100%;height:68px;margin-bottom:14px;" aria-label="มาตรวัดความเสี่ยงรัสเซีย">
-                    <rect x="0" y="8" width="460" height="56" rx="12" fill="rgba(255,248,239,0.08)" stroke="rgba(217,167,74,0.4)"/>
-                    <text x="16" y="29" fill="#F3DFB6" font-family="JetBrains Mono" font-size="11.5" font-weight="700">EXIT RISK &amp; TAX</text>
-                    <rect x="148" y="18" width="290" height="12" rx="6" fill="rgba(255,255,255,0.15)"/>
-                    <rect x="148" y="18" width="235" height="12" rx="6" fill="#D91E2A"/>
-                    <text x="16" y="52" fill="#F3DFB6" font-family="JetBrains Mono" font-size="11.5" font-weight="700">MITIGATED PHASE-IN</text>
-                    <rect x="148" y="42" width="290" height="12" rx="6" fill="rgba(255,255,255,0.15)"/>
-                    <rect x="148" y="42" width="84" height="12" rx="6" fill="#2D7A4F"/>
-                  </svg>
-
-                  <div style="display:flex;flex-direction:column;gap:14px;font-size:17.5px;line-height:1.58;">
-                    <div style="background:rgba(255,248,239,0.1);padding:14px 16px;border-radius:14px;border-left:5px solid var(--red);">
-                      <strong style="color:var(--gold);">🔥 ถอนตัวออกยาก (High Exit Barriers):</strong> จมทุนถาวร 88M RUB <span class="thb">(≈36.52 ลบ.)</span> + กฎต่างชาติบังคับส่วนลดขายสูงสุด <strong>60%</strong> &amp; Exit Tax <strong>35%</strong>
-                    </div>
-                    <div style="background:rgba(255,248,239,0.1);padding:14px 16px;border-radius:14px;border-left:5px solid var(--gold);">
-                      <strong style="color:var(--gold);">👷 ขาดแคลนแรงงานรุนแรง (&lt;3% ว่างงาน):</strong> แย่งแรงงานกับภาคป้องกันประเทศ ค่าแรงพุ่งสูง
-                    </div>
-                    <div style="background:rgba(255,248,239,0.1);padding:14px 16px;border-radius:14px;border-left:5px solid var(--gold);">
-                      <strong style="color:var(--gold);">⚖️ กฎหมาย &amp; ภาษี:</strong> <strong>CIT 25%</strong> (176-FZ) + โทษ MChS / Rospotrebnadzor ปิดโรงงานสูงสุด <strong>90 วัน</strong>
-                    </div>
+                <div style="display:flex;flex-direction:column;gap:12px;flex:1;font-size:18px;line-height:1.54;">
+                  <div style="flex:1;display:flex;align-items:center;background:rgba(255,248,239,0.1);padding:14px 16px;border-radius:14px;border-left:5px solid var(--red);">
+                    <div><strong style="color:var(--gold);">🔥 ถอนตัวออกยาก (High Exit Barriers):</strong> จมทุนถาวร 88M RUB <span class="thb">(≈36.52 ลบ.)</span> + กฎต่างชาติบังคับส่วนลดขายสูงสุด <strong>60%</strong> &amp; Exit Tax <strong>35%</strong></div>
+                  </div>
+                  <div style="flex:1;display:flex;align-items:center;background:rgba(255,248,239,0.1);padding:14px 16px;border-radius:14px;border-left:5px solid var(--gold);">
+                    <div><strong style="color:var(--gold);">👷 ขาดแคลนแรงงานรุนแรง (&lt;3% ว่างงาน):</strong> แย่งแรงงานกับภาคป้องกันประเทศ ค่าแรงพุ่งสูง ต้องใช้ระบบอัตโนมัติและ IoT</div>
+                  </div>
+                  <div style="flex:1;display:flex;align-items:center;background:rgba(255,248,239,0.1);padding:14px 16px;border-radius:14px;border-left:5px solid var(--gold);">
+                    <div><strong style="color:var(--gold);">⚖️ กฎหมาย &amp; ภาษี:</strong> <strong>CIT 25%</strong> (176-FZ) + โทษ MChS / Rospotrebnadzor ปิดโรงงานสูงสุด <strong>90 วัน</strong></div>
                   </div>
                 </div>
-                <div style="background:rgba(26,20,22,0.52);padding:16px 18px;border-radius:14px;font-size:16.5px;line-height:1.55;color:var(--gold-soft);border:1px solid rgba(217,167,74,0.35);">
+
+                <div style="background:rgba(26,20,22,0.58);padding:16px 18px;border-radius:14px;font-size:16.8px;line-height:1.52;color:var(--gold-soft);border:1.5px solid rgba(217,167,74,0.42);">
                   <strong>4 แผนรับมือ:</strong> (1) <em>Phase-In</em> เริ่ม Co-Pack 4.6M ก่อน · (2) อาคาร Modular ในนิคมขายต่อง่าย · (3) เครื่องบรรจุอัตโนมัติ + ตู้ IoT ลดคน · (4) คำนวณ CIT 25% ไว้ครบแล้ว
                 </div>
               </article>
 
-              <!-- Col 2: Eco-Defense 3 Layers + Shield SVG -->
-              <article class="card reveal d2" style="display:flex;flex-direction:column;justify-content:space-between;border-top:6px solid #2D7A4F;padding:26px 28px;">
-                <div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <div>
-                      <div class="mono" style="font-size:14px;color:#2D7A4F;font-weight:700;">02 · ECO-DEFENSE 3 LAYERS</div>
-                      <h3 style="margin:6px 0 12px 0;font-size:28px;color:var(--burgundy);">ป้องกันดราม่าสิ่งแวดล้อม 3 ชั้น</h3>
-                    </div>
-                    <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
-                      <path d="M32 6 L54 14 V30 C54 44 44 54 32 58 C20 54 10 44 10 30 V14 Z" fill="#DCFCE7" stroke="#2D7A4F" stroke-width="3.5"/>
-                      <path d="M22 33 L29 40 L43 24" fill="none" stroke="#1E5F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+              <!-- Col 2: Eco-Defense 3 Layers + Blender 3D Drop-Bin Model -->
+              <article class="card reveal d2" style="display:flex;flex-direction:column;justify-content:space-between;border-top:6px solid #2D7A4F;padding:24px 26px;gap:14px;">
+                <div class="s10-3d-head">
+                  <div>
+                    <div class="mono" style="font-size:13.5px;color:#2D7A4F;font-weight:800;">02 · ECO-DEFENSE 3 LAYERS</div>
+                    <h3 style="margin:6px 0 0 0;font-size:27px;line-height:1.18;color:var(--burgundy);">ป้องกันดราม่าสิ่งแวดล้อม 3 ชั้น</h3>
                   </div>
+                  <img src="./assets/s10_3d/s10_2.png" alt="โมเดล 3D ถัง Metal Thermal Drop-Bin" loading="lazy">
+                </div>
 
-                  <div style="display:flex;flex-direction:column;gap:16px;font-size:17.5px;line-height:1.58;">
-                    <div class="card-stone" style="padding:16px 18px;border-left:5px solid #2D7A4F;">
-                      <strong style="color:#2D7A4F;font-size:18.5px;">ชั้นที่ 1 · วัสดุชีวภาพย่อยสลายได้</strong><br>
-                      เปลือก <strong>PBS-Kraft</strong> + ฝา <strong>CPLA</strong> ทนร้อน 90–100°C+ จากผู้ผลิตรัสเซีย (<em>Formacia / PolyKap / DoEco</em>)
-                    </div>
-                    <div class="card-stone" style="padding:16px 18px;border-left:5px solid #2D7A4F;">
-                      <strong style="color:#2D7A4F;font-size:18.5px;">ชั้นที่ 2 · Zero Cold-Chain 100%</strong><br>
-                      ขนส่งด้วยตู้ Container แห้งในประเทศ ไม่ใช้รถห้องเย็นและไม่กินไฟแช่แข็ง ลดคาร์บอนตลอดสาย
-                    </div>
-                    <div class="card-stone" style="padding:16px 18px;border-left:5px solid #2D7A4F;">
-                      <strong style="color:#2D7A4F;font-size:18.5px;">ชั้นที่ 3 · Metal Thermal Drop-Bin</strong><br>
-                      ถังบุโลหะทนร้อนข้างตู้ทุกจุด ทิ้งกระบอกร้อน 60–90°C ได้ทันที แล้วรถตู้เก็บส่ง <strong>EcoLine Group</strong> รีไซเคิล Closed-Loop
-                    </div>
+                <div style="display:flex;flex-direction:column;gap:14px;flex:1;font-size:18px;line-height:1.54;">
+                  <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:16px 18px;border-left:5px solid #2D7A4F;">
+                    <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 1 · วัสดุชีวภาพย่อยสลายได้</strong><br>เปลือก <strong>PBS-Kraft</strong> + ฝา <strong>CPLA</strong> ทนร้อน 90–100°C+ จากผู้ผลิตรัสเซีย (<em>Formacia / PolyKap / DoEco</em>)</div>
+                  </div>
+                  <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:16px 18px;border-left:5px solid #2D7A4F;">
+                    <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 2 · Zero Cold-Chain 100%</strong><br>ขนส่งด้วยตู้ Container แห้งในประเทศ ไม่ใช้รถห้องเย็นและไม่กินไฟแช่แข็ง ลดคาร์บอนตลอดสาย</div>
+                  </div>
+                  <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:16px 18px;border-left:5px solid #2D7A4F;">
+                    <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 3 · Metal Thermal Drop-Bin</strong><br>ถังบุโลหะทนร้อนข้างตู้ทุกจุด ทิ้งกระบอกร้อน 60–90°C ได้ทันที แล้วรถตู้เก็บส่ง <strong>EcoLine Group</strong> รีไซเคิล Closed-Loop</div>
                   </div>
                 </div>
-                <div style="font-size:15.5px;font-weight:600;color:var(--ink-muted);border-top:1.5px solid var(--stone-line);padding-top:12px;">
+
+                <div style="font-size:16px;font-weight:700;color:var(--burgundy);background:rgba(217,167,74,0.16);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;">
                   ⚠️ หากทิ้งถังสาธารณะทั่วไป: รอเย็น 30 นาที และห้ามเทผง Ca(OH)₂ ลงท่อระบายน้ำ
                 </div>
               </article>
 
-              <!-- Col 3: Smart Citizen + HCD / CSV / SDGs -->
-              <article class="card reveal d3" style="display:flex;flex-direction:column;justify-content:space-between;border-top:6px solid var(--gold);padding:26px 28px;">
-                <div>
-                  <div class="mono" style="font-size:14px;color:var(--burgundy);font-weight:700;">03 · SMART CITIZEN &amp; COURSE THEORIES</div>
-                  <h3 style="margin:6px 0 14px 0;font-size:28px;color:var(--burgundy);">เทคโนโลยี + ความรู้ + ความรับผิดชอบ</h3>
+              <!-- Col 3: Smart Citizen + HCD / CSV / SDGs + Blender 3D Model -->
+              <article class="card reveal d3" style="display:flex;flex-direction:column;justify-content:space-between;border-top:6px solid var(--gold);padding:24px 26px;gap:14px;">
+                <div class="s10-3d-head">
+                  <div>
+                    <div class="mono" style="font-size:13.5px;color:var(--burgundy);font-weight:800;">03 · SMART CITIZEN &amp; COURSE THEORIES</div>
+                    <h3 style="margin:6px 0 0 0;font-size:27px;line-height:1.18;color:var(--burgundy);">เทคโนโลยี + ความรู้ + ความรับผิดชอบ</h3>
+                  </div>
+                  <img src="./assets/s10_3d/s10_3.png" alt="โมเดล 3D Smart Citizen และ UN SDGs" loading="lazy">
+                </div>
 
-                  <!-- Smart Citizen 3-Pillar Mini Graphic -->
-                  <svg viewBox="0 0 460 72" style="width:100%;height:68px;margin-bottom:14px;" aria-label="สามเหลี่ยม Smart Citizen">
-                    <rect x="0" y="6" width="144" height="58" rx="10" fill="#F2E8D8" stroke="#D9A74A" stroke-width="1.5"/>
-                    <text x="72" y="30" text-anchor="middle" font-family="Sarabun" font-size="14" font-weight="800" fill="#5A1422">1. รู้เท่าทัน</text>
-                    <text x="72" y="50" text-anchor="middle" font-family="Sarabun" font-size="12" fill="#524347">EAC / 2-Hr Rule</text>
-                    <rect x="158" y="6" width="144" height="58" rx="10" fill="#F2E8D8" stroke="#D9A74A" stroke-width="1.5"/>
-                    <text x="230" y="30" text-anchor="middle" font-family="Sarabun" font-size="14" font-weight="800" fill="#5A1422">2. รับผิดชอบ</text>
-                    <text x="230" y="50" text-anchor="middle" font-family="Sarabun" font-size="12" fill="#524347">Drop-Bin / Low-Odor</text>
-                    <rect x="316" y="6" width="144" height="58" rx="10" fill="#F2E8D8" stroke="#D9A74A" stroke-width="1.5"/>
-                    <text x="388" y="30" text-anchor="middle" font-family="Sarabun" font-size="14" font-weight="800" fill="#5A1422">3. มีส่วนร่วม</text>
-                    <text x="388" y="50" text-anchor="middle" font-family="Sarabun" font-size="12" fill="#524347">QR โหวตเมนู</text>
-                  </svg>
+                <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;flex:1;">
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">1. รู้เท่าทัน</strong><div style="font-size:12.5px;color:var(--ink-muted);">EAC / 2-Hr Rule</div></div>
+                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">2. รับผิดชอบ</strong><div style="font-size:12.5px;color:var(--ink-muted);">Drop-Bin / Low-Odor</div></div>
+                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">3. มีส่วนร่วม</strong><div style="font-size:12.5px;color:var(--ink-muted);">QR โหวตเมนู</div></div>
+                  </div>
 
-                  <ul style="margin:0 0 16px 0;padding-left:22px;font-size:17.5px;line-height:1.65;">
+                  <ul style="margin:0;padding-left:22px;font-size:18px;line-height:1.62;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;">
                     <li><strong>ความรู้เท่าทัน:</strong> ตรวจฉลาก <em>EAC (TR CU 022)</em>, วิธีพก +10…+20°C และกฎ <strong>USDA Two-Hour Rule</strong></li>
                     <li><strong>รับผิดชอบสังคม:</strong> สูตร Low-Odor + ฝา Rim-Lock กันหกใน Metro + ทิ้งลง Metal Drop-Bin</li>
                     <li><strong>Bottom-up Active Citizen:</strong> สแกน QR โหวตเมนูใหม่และจุดวางตู้ใหม่</li>
                   </ul>
-                  <div class="card-stone" style="padding:14px 16px;font-size:16.5px;line-height:1.55;">
+
+                  <div class="card-stone" style="padding:14px 16px;font-size:17px;line-height:1.55;border-left:4px solid var(--burgundy);">
                     <strong>HCD (ISO 9241):</strong> ออกแบบเพื่อมือใส่ถุงมือใน −20°C<br>
                     <strong>CSV (Porter &amp; Kramer):</strong> สร้างงานโรงงานและเกษตรกรรัสเซีย 100%
                   </div>
                 </div>
+
                 <div>
-                  <div class="mono" style="font-size:13px;font-weight:700;color:var(--burgundy);margin-bottom:8px;">ALIGNED UN SDGS</div>
-                  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-family:var(--font-mono);font-weight:700;font-size:15px;">
-                    <div style="background:#4C9F38;color:#FFF;padding:12px 6px;border-radius:12px;">SDG 3<br><span style="font-family:var(--font-sans);font-size:13px;font-weight:600;">สุขภาพ</span></div>
-                    <div style="background:#A21942;color:#FFF;padding:12px 6px;border-radius:12px;">SDG 8<br><span style="font-family:var(--font-sans);font-size:13px;font-weight:600;">จ้างงาน</span></div>
-                    <div style="background:#FD9D24;color:#1A1416;padding:12px 6px;border-radius:12px;">SDG 11<br><span style="font-family:var(--font-sans);font-size:13px;font-weight:600;">เมืองยั่งยืน</span></div>
-                    <div style="background:#BF8B2E;color:#FFF;padding:12px 6px;border-radius:12px;">SDG 12<br><span style="font-family:var(--font-sans);font-size:13px;font-weight:600;">บริโภคยั่งยืน</span></div>
+                  <div class="mono" style="font-size:13px;font-weight:800;color:var(--burgundy);margin-bottom:8px;">ALIGNED UN SDGS</div>
+                  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-family:var(--font-mono);font-weight:800;font-size:15.5px;">
+                    <div style="background:#4C9F38;color:#FFF;padding:12px 6px;border-radius:12px;">SDG 3<br><span style="font-family:var(--font-sans);font-size:13.5px;font-weight:600;">สุขภาพ</span></div>
+                    <div style="background:#A21942;color:#FFF;padding:12px 6px;border-radius:12px;">SDG 8<br><span style="font-family:var(--font-sans);font-size:13.5px;font-weight:600;">จ้างงาน</span></div>
+                    <div style="background:#FD9D24;color:#1A1416;padding:12px 6px;border-radius:12px;">SDG 11<br><span style="font-family:var(--font-sans);font-size:13.5px;font-weight:600;">เมืองยั่งยืน</span></div>
+                    <div style="background:#BF8B2E;color:#FFF;padding:12px 6px;border-radius:12px;">SDG 12<br><span style="font-family:var(--font-sans);font-size:13.5px;font-weight:600;">บริโภคยั่งยืน</span></div>
                   </div>
                 </div>
               </article>
@@ -3063,13 +3280,24 @@
           <div class="slide-body">
             <div class="qa-grid">
               <div class="qa-list reveal d1" id="qaList"></div>
-              <article class="card-burgundy reveal d2" style="display:flex;flex-direction:column;justify-content:space-between;padding:38px 42px;">
-                <div>
-                  <div class="mono" style="font-size:15px;color:var(--gold);font-weight:700;" id="qaTag">Q&amp;A #1 · HIGH EXIT BARRIERS</div>
-                  <h3 style="font-size:32px;line-height:1.32;margin:14px 0 24px 0;color:var(--cream);" id="qaQuestion"></h3>
-                  <div style="font-size:22px;line-height:1.72;color:var(--gold-soft);" id="qaAnswer"></div>
+              <article class="card-burgundy qa-answer-layout reveal d2">
+                <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+                  <div>
+                    <div class="mono" style="font-size:15px;color:var(--gold);font-weight:800;" id="qaTag">Q&amp;A #1 · HIGH EXIT BARRIERS</div>
+                    <h3 style="font-size:30px;line-height:1.3;margin:12px 0 20px 0;color:var(--cream);" id="qaQuestion"></h3>
+                    <div style="font-size:21.5px;line-height:1.68;color:var(--gold-soft);" id="qaAnswer"></div>
+                  </div>
+                  <div style="background:rgba(255,248,239,0.11);border-left:5px solid var(--gold);padding:15px 18px;border-radius:0 12px 12px 0;font-family:var(--font-mono);font-size:14.5px;color:var(--gold);" id="qaProof"></div>
                 </div>
-                <div style="background:rgba(255,248,239,0.1);border-left:5px solid var(--gold);padding:16px 20px;border-radius:0 12px 12px 0;font-family:var(--font-mono);font-size:15px;color:var(--gold);" id="qaProof"></div>
+
+                <div class="qa-3d-stage">
+                  <div class="mono" style="font-size:13px;font-weight:800;color:var(--gold);letter-spacing:0.08em;" id="qaModelBadge">BLENDER 3D PROOF MODEL</div>
+                  <img id="qaModelImg" src="./assets/qa_3d/qa_1.png" alt="โมเดล 3D ประกอบคำตอบอาจารย์" loading="lazy">
+                  <div style="width:100%;background:rgba(255,248,239,0.10);border:1.5px solid rgba(217,167,74,0.45);border-radius:14px;padding:14px 16px;">
+                    <div class="mono" style="font-size:24px;font-weight:800;color:var(--gold);" id="qaModelStat">4.6M → 88M RUB</div>
+                    <div style="font-size:16px;font-weight:700;color:var(--cream);margin-top:4px;" id="qaModelCaption">Phase-In Co-Pack 10 ตู้ (คืนทุน 9.2 ด.) → โรงงาน Modular</div>
+                  </div>
+                </div>
               </article>
             </div>
           </div>
@@ -3518,140 +3746,85 @@
       };
     })();
 
-    /* === 2. SLIDE 2: VISUAL IT CYBER-HUD 7 PILLARS === */
+    /* === 2. SLIDE 2: VISUAL IT CYBER-HUD 7 PILLARS (BACKGROUND PHOTO + BLENDER 3D MODEL) === */
     (() => {
       const PILLARS = [
         {
           id: 1, name: 'Smart Mobility', th: 'การเดินทางอัจฉริยะ (เด่นอันดับ 1)',
+          bg: './assets/moscow/metro.jpg', model: './assets/pillars_3d/pillar_1.png',
           proof: 'Moscow Metro + MCC (รถไฟฟ้าวงแหวนกลางเมือง) + MCD (รถไฟฟ้าชานเมือง) กว่า 18M+ เที่ยว/วัน ความถี่ 80–90 วินาที · บัตร Troika + Face Pay · ศูนย์จราจร TSODD (ЦОДД) + รถเมล์ไฟฟ้า Mosgortrans 3,000+ คัน',
           link: 'เชื่อม TEPLO·GO: ตู้ Vending ของเราเอง 30 ตู้ในสถานี รับ Troika / Face Pay / Mir / SBP จบใน 15 วินาที',
-          svg: `<svg viewBox="0 0 780 190" style="width:100%;height:190px;" aria-label="กราฟิก Smart Mobility Metro & Vending">
-            <rect x="10" y="18" width="215" height="154" rx="14" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="2"/>
-            <text x="117" y="64" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-weight="800" font-size="38">18M+</text>
-            <text x="117" y="96" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="18">เที่ยวโดยสาร/วัน</text>
-            <text x="117" y="128" text-anchor="middle" fill="#F3DFB6" font-family="Sarabun" font-size="15">Metro + MCC + MCD</text>
-            <path d="M 235 95 L 275 95" stroke="#F59E0B" stroke-width="3" marker-end="none"/>
-            <polygon points="275,88 289,95 275,102" fill="#F59E0B"/>
-            <rect x="295" y="18" width="215" height="154" rx="14" fill="rgba(245,158,11,0.12)" stroke="#F59E0B" stroke-width="2"/>
-            <text x="402" y="64" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-weight="800" font-size="38">80-90s</text>
-            <text x="402" y="96" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="18">ความถี่ขบวนรถ</text>
-            <text x="402" y="128" text-anchor="middle" fill="#E2E8F0" font-family="Sarabun" font-size="15">Troika + Face Pay</text>
-            <path d="M 520 95 L 558 95" stroke="#38BDF8" stroke-width="3"/>
-            <polygon points="558,88 572,95 558,102" fill="#38BDF8"/>
-            <rect x="578" y="18" width="192" height="154" rx="14" fill="rgba(217,30,42,0.2)" stroke="#E52222" stroke-width="2"/>
-            <text x="674" y="64" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="38">15 วิ</text>
-            <text x="674" y="96" text-anchor="middle" fill="#F3DFB6" font-family="Sarabun" font-weight="700" font-size="18">ซื้อหน้าตู้ TEPLO·GO</text>
-            <text x="674" y="128" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-size="15">บิดฐาน 90° บนรถไฟ</text>
-          </svg>`
+          kpis: [
+            { v: '18M+', t: 'เที่ยวโดยสาร/วัน (Metro + MCC + MCD)', c: '#38BDF8' },
+            { v: '80–90s', t: 'ความถี่ขบวนรถ · Troika + Face Pay', c: '#F59E0B' },
+            { v: '15 วิ', t: 'ซื้อหน้าตู้ TEPLO·GO แล้วบิดอุ่นบนรถไฟ', c: '#F87171' }
+          ]
         },
         {
           id: 2, name: 'Smart Governance', th: 'รัฐดิจิทัลอัจฉริยะ (เด่นอันดับ 2)',
+          bg: './assets/moscow/kremlin.jpg', model: './assets/pillars_3d/pillar_2.png',
           proof: 'พอร์ทัล Mos.ru (Single Window บริการรัฐออนไลน์ครบวงจร) + Active Citizen (แพลตฟอร์มโหวตโครงการเมืองโดยประชาชน) ตามกรอบมาตรฐานสากล UNECE / ITU (U4SSC)',
           link: 'เชื่อม TEPLO·GO: ผ่านกฎหมายครบ EAC, Rospotrebnadzor (SanPiN), HACCP, FGIS Mercury, MChS และภาษีออนไลน์ KKT 54-FZ',
-          svg: `<svg viewBox="0 0 780 190" style="width:100%;height:190px;" aria-label="กราฟิก Smart Equilibrium Mos.ru และ Active Citizen">
-            <rect x="20" y="20" width="230" height="150" rx="14" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="2"/>
-            <text x="135" y="60" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-weight="800" font-size="28">Mos.ru</text>
-            <text x="135" y="92" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="17">Top-Down Single Window</text>
-            <text x="135" y="124" text-anchor="middle" fill="#CBD5E1" font-family="Sarabun" font-size="14.5">บริการรัฐดิจิทัล 400+ รายการ</text>
-            <circle cx="390" cy="95" r="56" fill="#0F1B2D" stroke="#F59E0B" stroke-width="3"/>
-            <text x="390" y="88" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-weight="800" font-size="16">U4SSC</text>
-            <text x="390" y="114" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="15">สมดุลรัฐ-ประชาชน</text>
-            <path d="M 260 95 L 325 95 M 455 95 L 520 95" stroke="#F59E0B" stroke-width="3"/>
-            <rect x="530" y="20" width="230" height="150" rx="14" fill="rgba(245,158,11,0.12)" stroke="#F59E0B" stroke-width="2"/>
-            <text x="645" y="60" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-weight="800" font-size="24">Active Citizen</text>
-            <text x="645" y="92" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="17">Bottom-Up Voting</text>
-            <text x="645" y="124" text-anchor="middle" fill="#F3DFB6" font-family="Sarabun" font-size="14.5">TEPLO·GO: โหวตเมนูผ่าน QR</text>
-          </svg>`
+          kpis: [
+            { v: 'Mos.ru', t: 'Top-Down Single Window 400+ บริการรัฐ', c: '#38BDF8' },
+            { v: 'U4SSC', t: 'สมดุลรัฐและประชาชน (UNECE / ITU)', c: '#F59E0B' },
+            { v: '5 หน่วย', t: 'TEPLO·GO ผ่าน EAC · SanPiN · KKT 54-FZ', c: '#4ADE80' }
+          ]
         },
         {
           id: 3, name: 'Smart Living', th: 'คุณภาพชีวิตอัจฉริยะ (เด่นอันดับ 3)',
+          bg: './assets/moscow/winter.jpg', model: './assets/pillars_3d/pillar_3.png',
           proof: 'ระบบสาธารณสุขดิจิทัล EMIAS (เวชระเบียน นัดหมอ ใบสั่งยาออนไลน์ทั่วเมือง) + โครงสร้างพื้นฐานรับมือฤดูหนาวจัด −3°C ถึง −20°C นาน 5 เดือน',
           link: 'เชื่อม TEPLO·GO: ซุปร้อน 65–75°C ซดมือเดียวไม่ใช้ช้อน + แถบสี Thermochromic อ่านได้แม้ใส่ถุงมือหนา',
-          svg: `<svg viewBox="0 0 780 190" style="width:100%;height:190px;" aria-label="กราฟิก Smart Living -20°C ถึง +75°C">
-            <rect x="20" y="20" width="210" height="150" rx="14" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="2"/>
-            <text x="125" y="72" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-weight="800" font-size="42">−20°C</text>
-            <text x="125" y="110" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="17">ฤดูหนาวมอสโก 5 เดือน</text>
-            <text x="125" y="138" text-anchor="middle" fill="#94A3B8" font-family="Sarabun" font-size="14.5">+ แพทย์ดิจิทัล EMIAS</text>
-            <path d="M 245 95 L 485 95" stroke="url(#hudRingGrad)" stroke-width="6" stroke-linecap="round"/>
-            <text x="365" y="76" text-anchor="middle" fill="#F59E0B" font-family="Sarabun" font-weight="800" font-size="18">ΔH° = −65.2 kJ/mol</text>
-            <text x="365" y="126" text-anchor="middle" fill="#E2E8F0" font-family="Sarabun" font-size="15">อุ่นไร้ไฟฟ้า 6–10 นาที</text>
-            <rect x="505" y="20" width="255" height="150" rx="14" fill="rgba(229,34,34,0.22)" stroke="#E52222" stroke-width="2"/>
-            <text x="632" y="72" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="38">65–75°C</text>
-            <text x="632" y="110" text-anchor="middle" fill="#F3DFB6" font-family="Sarabun" font-weight="700" font-size="17">ซุปพร้อมซดด้วยมือเดียว</text>
-            <text x="632" y="138" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-size="14.5">อ่านสี Leuco Dye ผ่านถุงมือ</text>
-          </svg>`
+          kpis: [
+            { v: '−20°C', t: 'ฤดูหนาวมอสโกยาวนาน 5 เดือน + EMIAS', c: '#38BDF8' },
+            { v: '6–10m', t: 'คายความร้อน ΔH° = −65.2 kJ/mol ไร้ไฟ', c: '#F59E0B' },
+            { v: '65–75°C', t: 'ซุปพร้อมซดมือเดียว อ่านสีผ่านถุงมือ', c: '#F87171' }
+          ]
         },
         {
           id: 4, name: 'Smart Environment', th: 'สิ่งแวดล้อมอัจฉริยะ',
+          bg: './assets/moscow/msu.jpg', model: './assets/pillars_3d/pillar_4.png',
           proof: 'เครือข่ายเซนเซอร์ Mosecomonitoring (ตรวจวัดมลพิษอากาศ เสียง และน้ำอัตโนมัติ) + เป้าลดคาร์บอน Smart Moscow 2030 สูงสุด 30%',
           link: 'เชื่อม TEPLO·GO: Eco-Defense 3 ชั้น — กระบอก PBS-Kraft + ฝา CPLA, Zero Cold-Chain และถัง Metal Drop-Bin ส่ง EcoLine Group',
-          svg: `<svg viewBox="0 0 780 190" style="width:100%;height:190px;" aria-label="กราฟิก Eco-Defense 3 Layers">
-            <rect x="14" y="24" width="234" height="142" rx="14" fill="rgba(45,122,79,0.22)" stroke="#4ADE80" stroke-width="2"/>
-            <text x="131" y="64" text-anchor="middle" fill="#4ADE80" font-family="JetBrains Mono" font-weight="800" font-size="22">LAYER 1</text>
-            <text x="131" y="98" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="18">PBS-Kraft + ฝา CPLA</text>
-            <text x="131" y="130" text-anchor="middle" fill="#CBD5E1" font-family="Sarabun" font-size="15">ชีวภาพย่อยสลายได้</text>
-            <rect x="273" y="24" width="234" height="142" rx="14" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="2"/>
-            <text x="390" y="64" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-weight="800" font-size="22">LAYER 2</text>
-            <text x="390" y="98" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="18">Zero Cold-Chain</text>
-            <text x="390" y="130" text-anchor="middle" fill="#CBD5E1" font-family="Sarabun" font-size="15">ขนส่งแห้งไม่กินไฟแช่แข็ง</text>
-            <rect x="532" y="24" width="234" height="142" rx="14" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="2"/>
-            <text x="649" y="64" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-weight="800" font-size="22">LAYER 3</text>
-            <text x="649" y="98" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="18">Metal Drop-Bin</text>
-            <text x="649" y="130" text-anchor="middle" fill="#F3DFB6" font-family="Sarabun" font-size="15">ส่ง EcoLine Closed-Loop</text>
-          </svg>`
+          kpis: [
+            { v: 'PBS+CPLA', t: 'ชั้นที่ 1: วัสดุชีวภาพย่อยสลายได้ ทน 100°C', c: '#4ADE80' },
+            { v: '0° Reef', t: 'ชั้นที่ 2: Zero Cold-Chain ไม่ใช้รถห้องเย็น', c: '#38BDF8' },
+            { v: 'EcoLine', t: 'ชั้นที่ 3: Metal Drop-Bin รีไซเคิล Closed-Loop', c: '#F59E0B' }
+          ]
         },
         {
           id: 5, name: 'Smart Energy', th: 'พลังงานอัจฉริยะ',
+          bg: './assets/moscow/moscow_city.jpg', model: './assets/pillars_3d/pillar_5.png',
           proof: 'ระบบท่อส่งความร้อนกลาง District Heating ปรับจ่ายตามพยากรณ์อากาศ + ไฟถนนอัจฉริยะ LED ควบคุมระยะไกลทั่วเมือง',
           link: 'เชื่อม TEPLO·GO: ไร้ไฟฟ้าและไร้แบตเตอรี่ 100% ไม่ดึงไฟโครงข่ายช่วง Peak ฤดูหนาว ใช้ปฏิกิริยา CaO เฉพาะตอนกิน',
-          svg: `<svg viewBox="0 0 780 190" style="width:100%;height:190px;" aria-label="กราฟิก Zero Grid Energy">
-            <rect x="20" y="22" width="340" height="146" rx="14" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="2"/>
-            <text x="190" y="72" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-weight="800" font-size="40">0 WATT</text>
-            <text x="190" y="108" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="18">ไม่ใช้ไมโครเวฟ / ไม่เสียบปลั๊กอุ่น</text>
-            <text x="190" y="138" text-anchor="middle" fill="#CBD5E1" font-family="Sarabun" font-size="14.5">ลดภาระ Peak Load กริดมอสโกหน้าหนาว</text>
-            <rect x="400" y="22" width="360" height="146" rx="14" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="2"/>
-            <text x="580" y="72" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-weight="800" font-size="30">CaO + H₂O</text>
-            <text x="580" y="108" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="18">เคมีสะอาด ΔH° = −65.2 kJ/mol</text>
-            <text x="580" y="138" text-anchor="middle" fill="#F3DFB6" font-family="Sarabun" font-size="14.5">ไร้ผงอะลูมิเนียม ไร้ก๊าซไฮโดรเจนติดไฟ</text>
-          </svg>`
+          kpis: [
+            { v: '0 WATT', t: 'ไม่ใช้ไมโครเวฟ ไม่เสียบปลั๊ก ลด Peak Load', c: '#38BDF8' },
+            { v: 'CaO+H₂O', t: 'เคมีสะอาด ΔH° = −65.2 kJ/mol (ไร้ผง Al)', c: '#F59E0B' },
+            { v: '0 H₂', t: 'ไร้ก๊าซไฮโดรเจนติดไฟ ปลอดภัยในสถานีรถไฟ', c: '#4ADE80' }
+          ]
         },
         {
           id: 6, name: 'Smart Economy', th: 'เศรษฐกิจอัจฉริยะ',
+          bg: './assets/moscow/transit.jpg', model: './assets/pillars_3d/pillar_6.png',
           proof: 'ศูนย์นวัตกรรม Skolkovo Innovation Center + นิคมอุตสาหกรรม Moscow Oblast (PNK / Radius) + สังคมไร้เงินสด (Mir / SBP QR)',
           link: 'เชื่อม TEPLO·GO: สร้างโรงงาน Retort เอง + ซื้อตู้เอง 100% ในรัสเซีย จ้างงานและใช้ซัพพลายเออร์ท้องถิ่นทั้งหมด',
-          svg: `<svg viewBox="0 0 780 190" style="width:100%;height:190px;" aria-label="กราฟิก 100% Russia Economy">
-            <rect x="16" y="22" width="234" height="146" rx="14" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="2"/>
-            <text x="133" y="68" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-weight="800" font-size="34">69M RUB</text>
-            <text x="133" y="104" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="17">โรงงาน Retort MO เอง</text>
-            <text x="133" y="136" text-anchor="middle" fill="#CBD5E1" font-family="Sarabun" font-size="14.5">BOM เหลือ 126 RUB/ชิ้น</text>
-            <rect x="272" y="22" width="234" height="146" rx="14" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="2"/>
-            <text x="389" y="68" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-weight="800" font-size="34">13M RUB</text>
-            <text x="389" y="104" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="17">30 ตู้ Vending เอง</text>
-            <text x="389" y="136" text-anchor="middle" fill="#CBD5E1" font-family="Sarabun" font-size="14.5">รองรับ Mir / SBP QR</text>
-            <rect x="528" y="22" width="236" height="146" rx="14" fill="rgba(45,122,79,0.2)" stroke="#4ADE80" stroke-width="2"/>
-            <text x="646" y="68" text-anchor="middle" fill="#4ADE80" font-family="JetBrains Mono" font-weight="800" font-size="34">46.8%</text>
-            <text x="646" y="104" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="17">Gross Margin จริง</text>
-            <text x="646" y="136" text-anchor="middle" fill="#CBD5E1" font-family="Sarabun" font-size="14.5">คำนวณภาษี CIT 25% แล้ว</text>
-          </svg>`
+          kpis: [
+            { v: '69M RUB', t: 'สร้างโรงงาน Retort MO เอง (BOM 126 RUB)', c: '#F59E0B' },
+            { v: '13M RUB', t: '30 ตู้ Vending เอง รองรับ Mir / SBP QR', c: '#38BDF8' },
+            { v: '46.8%', t: 'Gross Margin จริง คำนวณ CIT 25% แล้ว', c: '#4ADE80' }
+          ]
         },
         {
           id: 7, name: 'Smart People', th: 'พลเมืองอัจฉริยะ',
+          bg: './assets/moscow/hospital.jpg', model: './assets/pillars_3d/pillar_7.png',
           proof: 'ระบบโรงเรียนดิจิทัล MES (Moscow Electronic School) + พลเมืองคุ้นชินบริการ Self-service และการโหวตพัฒนาเมืองผ่าน Active Citizen',
           link: 'เชื่อม TEPLO·GO: คนทำงานเช้า/นศ.คุ้นชินตู้ Self-service สแกน Unique QR ใต้ฝาสะสมแต้มและทิ้งลง Drop-Bin อย่างรับผิดชอบ',
-          svg: `<svg viewBox="0 0 780 190" style="width:100%;height:190px;" aria-label="กราฟิก Smart People">
-            <rect x="20" y="22" width="225" height="146" rx="14" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="2"/>
-            <text x="132" y="66" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-weight="800" font-size="26">65–70%</text>
-            <text x="132" y="102" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="18">คนทำงานเช้า (B2C)</text>
-            <text x="132" y="134" text-anchor="middle" fill="#CBD5E1" font-family="Sarabun" font-size="14.5">พร้อมใช้ตู้ Self-Service</text>
-            <rect x="275" y="22" width="225" height="146" rx="14" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="2"/>
-            <text x="387" y="66" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-weight="800" font-size="26">8 ฟรี 1</text>
-            <text x="387" y="102" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="18">Unique QR ใต้ฝา</text>
-            <text x="387" y="134" text-anchor="middle" fill="#F3DFB6" font-family="Sarabun" font-size="14.5">โหวตพัฒนาเมนูใหม่</text>
-            <rect x="530" y="22" width="230" height="146" rx="14" fill="rgba(45,122,79,0.22)" stroke="#4ADE80" stroke-width="2"/>
-            <text x="645" y="66" text-anchor="middle" fill="#4ADE80" font-family="JetBrains Mono" font-weight="800" font-size="26">ISO 9241</text>
-            <text x="645" y="102" text-anchor="middle" fill="#FFF8EF" font-family="Sarabun" font-weight="700" font-size="18">Smart Citizen Ethics</text>
-            <text x="645" y="134" text-anchor="middle" fill="#CBD5E1" font-family="Sarabun" font-size="14.5">Low-Odor + ทิ้งถูกจุด</text>
-          </svg>`
+          kpis: [
+            { v: '65–70%', t: 'คนทำงานเช้า B2C คุ้นชินตู้ Self-Service', c: '#38BDF8' },
+            { v: '8 ฟรี 1', t: 'Unique QR ใต้ฝาฟอยล์ + โหวตเมนูใหม่', c: '#F59E0B' },
+            { v: 'ISO 9241', t: 'Smart Citizen Ethics · Low-Odor · Drop-Bin', c: '#4ADE80' }
+          ]
         }
       ];
 
@@ -3672,11 +3845,19 @@
         const p = PILLARS[idx];
         if (!p) return;
         window.teploActivePillarIdx = idx;
+        const box = document.getElementById('pillarDetailBox');
+        if (box) box.style.backgroundImage = `url('${p.bg}')`;
         document.getElementById('pDetailTag').textContent = `0${p.id} · ${p.name.toUpperCase()}`;
         document.getElementById('pDetailTitle').textContent = p.th;
         document.getElementById('pDetailProof').textContent = p.proof;
         document.getElementById('pDetailLink').textContent = p.link;
-        document.getElementById('pDetailGraphic').innerHTML = p.svg;
+        document.getElementById('pDetailGraphic').innerHTML = `
+          <div class="s2-visual-grid">
+            <div class="s2-3d-frame"><img src="${p.model}" alt="โมเดล 3D ${p.name}" loading="lazy"></div>
+            <div class="s2-kpi-stack">
+              ${p.kpis.map(k => `<div class="s2-kpi-pill" style="border-color:${k.c};"><span class="mono" style="font-size:23px;font-weight:800;color:${k.c};min-width:118px;">${k.v}</span><span style="font-size:17px;font-weight:700;color:#FFF8EF;flex:1;line-height:1.3;">${k.t}</span></div>`).join('')}
+            </div>
+          </div>`;
         pillButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
         if (typeof window.teploS2Sync3D === 'function') window.teploS2Sync3D(idx);
       };
@@ -3812,6 +3993,11 @@
 
       const renderLoyalty = (customMode) => {
         document.getElementById('loyaltyCountBadge').textContent = `${stamps} / 8 แต้ม`;
+        const pct = Math.round((stamps / 8) * 100);
+        const pFill = document.getElementById('loyaltyProgressFill');
+        const pBadge = document.getElementById('loyaltyPctBadge');
+        if (pFill) pFill.style.width = `${pct}%`;
+        if (pBadge) pBadge.textContent = `${pct}%`;
         slots.forEach((el, i) => el.classList.toggle('filled', i < stamps));
 
         const vTitle = document.getElementById('voucherTitle');
@@ -3825,7 +4011,7 @@
           vSub.textContent = 'สร้าง Morning Habit ซื้อซ้ำทุกเช้าวันทำงานที่ตู้ของเรา';
           vCode.innerHTML = 'QR PASS<br>−15%';
           if (miniQrMount) {
-            miniQrMount.innerHTML = generateQrSvg('https://t.me/TeploGoMoscowBot?start=MORNING15', 68);
+            miniQrMount.innerHTML = generateQrSvg('https://t.me/TeploGoMoscowBot?start=MORNING15', 80);
             miniQrMount.style.opacity = '1';
           }
           return;
@@ -3836,7 +4022,7 @@
           vSub.textContent = 'หากบิด 90° แล้วไม่ร้อนใน 3 นาที ระบบออกคูปองกดกระบอกใหม่ทันที';
           vCode.innerHTML = 'CLAIM OK<br>0 RUB';
           if (miniQrMount) {
-            miniQrMount.innerHTML = generateQrSvg('https://t.me/TeploGoMoscowBot?start=CLAIM_FREE', 68);
+            miniQrMount.innerHTML = generateQrSvg('https://t.me/TeploGoMoscowBot?start=CLAIM_FREE', 80);
             miniQrMount.style.opacity = '1';
           }
           return;
@@ -3850,7 +4036,7 @@
           vSub.textContent = 'สแกนคิวอาร์ที่ตู้ Unicum / VendShop ของ TEPLO·GO ทุกทำเล';
           vCode.innerHTML = 'FREE-8842<br>0 RUB';
           if (miniQrMount) {
-            miniQrMount.innerHTML = generateQrSvg('https://t.me/TeploGoMoscowBot?start=FREE8842', 68);
+            miniQrMount.innerHTML = generateQrSvg('https://t.me/TeploGoMoscowBot?start=FREE8842', 80);
             miniQrMount.style.opacity = '1';
           }
         } else {
@@ -3861,7 +4047,7 @@
           vSub.textContent = 'ต้นทุนสิทธิ์ QR เฉลี่ย ~12 RUB (≈5 บ./กระบอก · ~5% ของราคาขาย)';
           vCode.innerHTML = `PROGRESS<br>${stamps} / 8`;
           if (miniQrMount) {
-            miniQrMount.innerHTML = generateQrSvg(`https://t.me/TeploGoMoscowBot?pts=${stamps}`, 68);
+            miniQrMount.innerHTML = generateQrSvg(`https://t.me/TeploGoMoscowBot?pts=${stamps}`, 80);
             miniQrMount.style.opacity = '0.28';
           }
         }
@@ -3968,29 +4154,22 @@
       }
     })();
 
-    /* === 8. SLIDE 9: FINANCIAL MODE TOGGLE & ANIMATED PAYBACK CURVE === */
+    /* === 8. SLIDE 9: FINANCIAL MODE TOGGLE & 3D CASHFLOW TRIGGER === */
     (() => {
       const btnFull = document.getElementById('finModeFull');
       const btnCo = document.getElementById('finModeCopack');
+      window.teploFinFullMode = true;
 
       window.triggerPaybackAnimation = () => {
-        const path = document.getElementById('finCurvePath');
-        if (!path) return;
-        path.classList.remove('curve-animate');
-        void path.getBoundingClientRect();
-        path.classList.add('curve-animate');
+        if (typeof window.teploUpdatePayback3D === 'function') {
+          window.teploUpdatePayback3D(window.teploFinFullMode, true);
+        }
       };
 
       const setFinMode = (full) => {
+        window.teploFinFullMode = full;
         btnFull.classList.toggle('active', full);
         btnCo.classList.toggle('active', !full);
-        const curve = document.getElementById('finCurvePath');
-        const dot = document.getElementById('finBreakDot');
-        const halo = document.getElementById('finBreakHalo');
-        const lbl = document.getElementById('finBreakLabel');
-        const lossArea = document.getElementById('finLossArea');
-        const profitArea = document.getElementById('finProfitArea');
-
         if (full) {
           document.getElementById('finTitle').textContent = '📊 แผนเต็มรูปแบบ (โรงงานเอง + 30 ตู้ · หลัง CIT 25%)';
           document.getElementById('finPaybackTag').textContent = '~4.18 ปี (50.1 ด.)';
@@ -3999,13 +4178,6 @@
           document.getElementById('finNetMo').textContent = '1.76M RUB';
           document.getElementById('finNetThb').textContent = '(≈728.5k บ.)';
           document.getElementById('finBomNote').textContent = 'ROI 5Y 19.7% · 7Y 67.6% · BOM 126 RUB';
-          curve.setAttribute('d', 'M 68 190 L 146 174 L 230 156 L 315 138 L 412 118 L 495 98 L 575 80 L 650 62');
-          lossArea.setAttribute('points', '68,190 412,118 68,118');
-          profitArea.setAttribute('points', '412,118 650,62 650,118');
-          dot.setAttribute('cx', '412'); dot.setAttribute('cy', '118');
-          halo.setAttribute('cx', '412'); halo.setAttribute('cy', '118');
-          lbl.setAttribute('x', '412'); lbl.setAttribute('y', '96');
-          lbl.textContent = 'คุ้มทุน 4.18 ปี (50.1 ด.)';
         } else {
           document.getElementById('finTitle').textContent = '🚀 Phase 1 Reference (จ้าง Co-Pack + 10 ตู้เอง — ลดความเสี่ยงเริ่มต้น)';
           document.getElementById('finPaybackTag').textContent = '~9.2 เดือน (0.77 ปี)';
@@ -4014,15 +4186,10 @@
           document.getElementById('finNetMo').textContent = '~500k RUB';
           document.getElementById('finNetThb').textContent = '(≈208k บ./ด.)';
           document.getElementById('finBomNote').textContent = 'Co-Pack 134 RUB (≈56 บ.)';
-          curve.setAttribute('d', 'M 68 138 L 128 118 L 230 92 L 412 58 L 650 26');
-          lossArea.setAttribute('points', '68,138 128,118 68,118');
-          profitArea.setAttribute('points', '128,118 650,26 650,118');
-          dot.setAttribute('cx', '128'); dot.setAttribute('cy', '118');
-          halo.setAttribute('cx', '128'); halo.setAttribute('cy', '118');
-          lbl.setAttribute('x', '166'); lbl.setAttribute('y', '96');
-          lbl.textContent = 'คุ้มทุนไว 9.2 เดือน';
         }
-        window.triggerPaybackAnimation();
+        if (typeof window.teploUpdatePayback3D === 'function') {
+          window.teploUpdatePayback3D(full, true);
+        }
       };
       btnFull.addEventListener('click', () => setFinMode(true));
       btnCo.addEventListener('click', () => setFinMode(false));
@@ -4044,38 +4211,48 @@
       });
     })();
 
-    /* === 10. SLIDE 12: 5 HARD PROFESSOR Q&A MASTER CARDS === */
+    /* === 10. SLIDE 12: 5 HARD PROFESSOR Q&A MASTER CARDS + BLENDER 3D PROOF === */
     (() => {
       const QAS = [
         {
           tag: 'Q&A #1 · HIGH EXIT BARRIERS & 88M CAPEX',
           q: '1. สร้างโรงงานเอง + 30 ตู้ใช้เงินตั้ง 88M RUB (≈36.52 ลบ.) คืนทุน 4.18 ปี ถ้าตลาดไม่ดีจะถอนตัวยังไง?',
           a: 'นี่ยอมรับตรงๆ ว่าเป็น <strong>Weakness หลัก (High Exit Barriers)</strong> เพราะจมทุนในที่ดิน/โรงงาน/ตู้ และหากต่างชาติถอนทุนในรัสเซียอาจเจอส่วนลดบังคับขายสูงสุด <strong>60% + Exit Tax 35%</strong> ดังนั้นแผนลดความเสี่ยงจริง (Risk Reduction) คือ <strong>Phase-In</strong> ทดสอบตลาดด้วย Co-Pack 10 ตู้ก่อน (ใช้ทุนแค่ 4.6M RUB ≈ 1.91 ลบ. คืนทุน 9.2 เดือน) และเลือกอาคาร Modular ในนิคม <em>PNK / Radius</em> ที่ขายต่อเป็นโกดังทั่วไปได้ง่ายครับ',
-          proof: 'อ้างอิง: โมเดลการเงิน & เมทริกซ์ความเสี่ยง (Phase-In Strategy · กฎหมายรัสเซีย 176-FZ)'
+          proof: 'อ้างอิง: โมเดลการเงิน & เมทริกซ์ความเสี่ยง (Phase-In Strategy · กฎหมายรัสเซีย 176-FZ)',
+          img: './assets/qa_3d/qa_1.png', badge: '3D MODEL · PHASE-IN MODULAR STRATEGY',
+          stat: '4.6M → 88M RUB', caption: 'เริ่มทดสอบตลาด Co-Pack 10 ตู้ (9.2 ด.) ก่อนขยายโรงงาน Modular'
         },
         {
           tag: 'Q&A #2 · DISPOSABLE LOYALTY & QUEUE FRICTION',
           q: '2. สินค้ากินแล้วทิ้งจะสร้าง Loyalty ยังไง และการสแกน QR จะทำให้หน้าตู้ Vending คิวยาวไหม?',
           a: 'หน้าตู้ยังคงกดซื้อและจ่ายผ่าน <em>Troika / Face Pay / Mir</em> จบใน <strong>15 วินาที</strong> ไม่บังคับล็อกอินก่อนซื้อครับ แต่เราพิมพ์ <strong>Unique QR Code ใช้ครั้งเดียวไว้ใต้ฝาฟอยล์</strong> (กันคนเดินผ่านแอบสแกนฟรี) ลูกค้าจะสแกนระหว่าง <strong>รออุ่น 6–10 นาที</strong> เพื่อสะสม 8 แต้มฟรี 1 กระบอก (249 RUB ≈ 103 บ. → 0 RUB) + ลดเช้า 10–15% และใช้เคลมซองด้านฟรี 1 แตะครับ',
-          proof: 'อ้างอิง: ระบบ Unique QR Value→Loyalty ใต้ฝาฟอยล์ & Telegram Mini App'
+          proof: 'อ้างอิง: ระบบ Unique QR Value→Loyalty ใต้ฝาฟอยล์ & Telegram Mini App',
+          img: './assets/qa_3d/qa_2.png', badge: '3D MODEL · UNIQUE QR UNDER FOIL',
+          stat: '15 วิ · 8 ฟรี 1', caption: 'ไม่เพิ่มคิวหน้าตู้ สแกน QR ใต้ฝาระหว่างรออุ่น 6–10 นาที'
         },
         {
           tag: 'Q&A #3 · EVOH RETORT SHOCK, LEUCO DYE & TWO-HOUR RULE',
           q: '3. ทำไมต้องพักตั้ง 10–14 วันหลัง Retort, แถบสี Thermochromic ใช้สารอะไร และเปิดแล้วเก็บได้กี่ชม.?',
           a: '(1) ฆ่าเชื้อ <strong>121.1°C</strong> ทำลายสปอร์ <em>C. botulinum</em> เก็บได้ 12–24 เดือน แต่ไอน้ำจะซึมเข้าชั้น EVOH ชั่วคราว (<strong>EVOH Retort Shock</strong>) จึงต้องพักแห้ง <strong>10–14 วัน</strong> ให้ชั้นกั้นออกซิเจนคืนตัว; (2) แถบสีใช้ไมโครแคปซูล <strong>Leuco Dye + Non-BPA Developer + Phase-Change Solvent (40°C / 65°C)</strong> พิมพ์นอกกระบอก Zero Migration; (3) เปิดแล้วต้องยึด <strong>USDA Two-Hour Rule</strong> กินใน ≤2 ชม. (Danger Zone 4–60°C) หรือแช่เย็น ≤4°C ได้ 3–4 วันครับ',
-          proof: 'อ้างอิง: NIST WebBook · Foodsafety.gov (USDA) · Georg Polymer EVOH 5-Layer Spec'
+          proof: 'อ้างอิง: NIST WebBook · Foodsafety.gov (USDA) · Georg Polymer EVOH 5-Layer Spec',
+          img: './assets/qa_3d/qa_3.png', badge: '3D MODEL · RETORT 121.1°C & LEUCO DYE',
+          stat: '121.1°C · 14 วัน · ≤2 ชม.', caption: 'ฆ่าเชื้อ Commercial Sterility + พัก EVOH คืนตัว + แถบไร้ BPA'
         },
         {
           tag: 'Q&A #4 · RUSSIA LABOR SHORTAGE (<3%) & CIT 25%',
           q: '4. รัสเซียขาดแคลนแรงงานรุนแรง (ว่างงาน <3%) แถมภาษีนิติบุคคลเพิ่มเป็น 25% จะรับมือยังไง?',
           a: 'รับมือ 2 ชั้นครับ: (1) <strong>ด้านแรงงาน</strong> ลงทุนเครื่องบรรจุ-ซีลอัตโนมัติ (1,000–3,000 ถ้วย/ชม.) + หม้อ Retort PLC ใช้คนกะละ 10 คน และติด <strong>IoT Telemetry</strong> ทุกตู้ลดช่างเดินตรวจ พร้อมเผื่อเงินเดือนเฟ้อแล้ว ~800k RUB (≈332k บ.)/ด.; (2) <strong>ด้านภาษี</strong> หัก <strong>CIT 25%</strong> (176-FZ) ไว้ในโมเดลการเงินตั้งแต่ต้นแล้ว ยังเหลือกำไรสุทธิ <strong>1,755,375 RUB (≈728.5k บ.)/ด.</strong> ครับ',
-          proof: 'อ้างอิง: กรมสรรพากรรัสเซีย (nalog.gov.ru · Federal Law 176-FZ) & Unicum Telemetry'
+          proof: 'อ้างอิง: กรมสรรพากรรัสเซีย (nalog.gov.ru · Federal Law 176-FZ) & Unicum Telemetry',
+          img: './assets/qa_3d/qa_4.png', badge: '3D MODEL · AUTO LINE & CIT 25% VAULT',
+          stat: '10 คน/กะ · CIT 25%', caption: 'เครื่องบรรจุอัตโนมัติ + IoT และหักภาษีนิติบุคคล 25% ครบแล้ว'
         },
         {
           tag: 'Q&A #5 · DOMESTIC CONTAINER LOGISTICS & 5 PERMITS',
           q: '5. ขนส่ง Container ในประเทศคิดต้นทุนยังไง และขอใบอนุญาตโรงงานอาหารรัสเซียต้องผ่านอะไรบ้าง?',
           a: 'เพราะซุป Retort ไม่ต้องแช่เย็น เราจึงใช้รถคอนเทนเนอร์แห้ง <strong>Контейнеровоз 20ft/40ft</strong> (<em>Delovye Linii / TransContainer / FESCO</em>) จากโรงงาน MO เข้าคลังมอสโก 25k–40k RUB/เที่ยว (≈10.4k–16.6k บ. เฉลี่ยแค่ <strong>1.3 RUB/ชิ้น</strong>) ต่อรถตู้เรา 2 คันเติม 30 ตู้ + เก็บ Drop-Bin ส่ง <em>EcoLine Group</em> รวมปลายน้ำ ~6.5 RUB (≈2.7 บ.)/ชิ้น (<strong>ROP = 16,200 ชิ้น</strong> พอดี 1 ตู้ 20ft) ส่วนใบอนุญาตครบ 5 หน่วยงาน (6–18 เดือน): <strong>MChS, Rospotrebnadzor/SanPiN, HACCP, FGIS Mercury และ EAC (Rostest/Sercons)</strong> ครับ',
-          proof: 'อ้างอิง: FGIS Mercury (fsvps.gov.ru) · TR CU 021/022/005 · Delovye Linii & FESCO'
+          proof: 'อ้างอิง: FGIS Mercury (fsvps.gov.ru) · TR CU 021/022/005 · Delovye Linii & FESCO',
+          img: './assets/qa_3d/qa_5.png', badge: '3D MODEL · 20ft DRY CONTAINER & 5 PERMITS',
+          stat: '1.3 RUB/ชิ้น · 5 ใบอนุญาต', caption: 'Zero Cold-Chain ROP 16,200 ชิ้น + ผ่าน MChS / SanPiN / EAC'
         }
       ];
 
@@ -4086,6 +4263,14 @@
         document.getElementById('qaQuestion').textContent = d.q;
         document.getElementById('qaAnswer').innerHTML = d.a;
         document.getElementById('qaProof').textContent = d.proof;
+        const mImg = document.getElementById('qaModelImg');
+        if (mImg) { mImg.src = d.img; mImg.alt = d.badge; }
+        const mBadge = document.getElementById('qaModelBadge');
+        if (mBadge) mBadge.textContent = d.badge;
+        const mStat = document.getElementById('qaModelStat');
+        if (mStat) mStat.textContent = d.stat;
+        const mCap = document.getElementById('qaModelCaption');
+        if (mCap) mCap.textContent = d.caption;
         list.querySelectorAll('.qa-q-btn').forEach((b, j) => b.classList.toggle('active', j === i));
       };
       QAS.forEach((d, i) => {
@@ -4205,6 +4390,8 @@
       document.getElementById('bomItemTitle').textContent = `#${cur.id} · ${cur.title}`;
       document.getElementById('bomItemDesc').textContent = cur.desc;
       document.getElementById('bomItemCost').textContent = `ต้นทุนโรงงานเอง: ${cur.c30} RUB (${cur.thb30}) · รวม BOM ทั้งชุด 126 RUB (≈52 บ.)`;
+      const bImg = document.getElementById('bomPartImg');
+      if (bImg) { bImg.src = `./assets/bom_3d/bom_${cur.id}.png`; bImg.alt = cur.title; }
     };
     renderBomUI();
 
@@ -4803,10 +4990,244 @@
       };
     }
 
+    /* === SLIDE 9: LOCKED-CAMERA THREE.JS 3D CASHFLOW & BREAK-EVEN ANIMATION === */
+    function createPayback3D() {
+      const canvas = document.getElementById('s9PaybackCanvas');
+      const labelsWrap = document.getElementById('s9ChartLabels');
+      if (!canvas) return { setActive() {} };
+      let inited = false, active = false, raf = null;
+      let renderer, scene, camera;
+      const bars = [];
+      const barCaps = [];
+      let beacon, beaconRing, curveLine;
+      let labelEls = [];
+      let breakBadgeEl, startValEl, endValEl;
+
+      const FULL_VALS = [-88, -66.9, -45.9, -24.8, -3.7, 17.3, 38.4, 59.5];
+      const COPACK_VALS = [-4.6, 1.4, 7.4, 13.4, 19.4, 25.4, 31.4, 37.4];
+      const BAR_X = [-3.15, -2.25, -1.35, -0.45, 0.45, 1.35, 2.25, 3.15];
+      let targetVals = [...FULL_VALS];
+      let curVals = new Array(8).fill(0);
+      let maxScale = 90;
+      let curMaxScale = 90;
+      let breakX = 0.61; // Year 4.18 mapped to BAR_X
+      let curBreakX = 0.61;
+      let isFull = true;
+
+      const C_LOSS = new THREE.Color('#E11D48');
+      const C_PROFIT = new THREE.Color('#22C55E');
+      const C_GOLD = new THREE.Color('#F59E0B');
+
+      function syncSize() {
+        const w = canvas.parentElement.clientWidth || 680;
+        const h = canvas.parentElement.clientHeight || 310;
+        if (renderer && camera && w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+      }
+
+      function setMode(full, replay = false) {
+        isFull = full;
+        targetVals = full ? [...FULL_VALS] : [...COPACK_VALS];
+        maxScale = full ? 92 : 42;
+        breakX = full ? (BAR_X[4] + 0.18 * 0.9) : (BAR_X[0] + 0.77 * 0.9);
+        if (replay) curVals = new Array(8).fill(0);
+        if (breakBadgeEl) {
+          breakBadgeEl.textContent = full ? 'คุ้มทุน 4.18 ปี (50.1 ด.)' : 'คุ้มทุนไว 9.2 เดือน (0.77 ปี)';
+          breakBadgeEl.style.background = full ? 'rgba(217,30,42,0.94)' : 'rgba(22,163,74,0.94)';
+        }
+        if (startValEl) startValEl.textContent = full ? '−88M' : '−4.6M';
+        if (endValEl) endValEl.textContent = full ? '+59.5M' : '+37.4M';
+      }
+      window.teploUpdatePayback3D = setMode;
+
+      function init() {
+        if (inited) return;
+        inited = true;
+        const w = canvas.parentElement.clientWidth || 680;
+        const h = canvas.parentElement.clientHeight || 310;
+
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        scene = new THREE.Scene();
+        // Locked easy-to-read isometric-style 3D financial angle (NO drag rotation)
+        camera = new THREE.PerspectiveCamera(32, w / h, 0.1, 100);
+        camera.position.set(0.85, 2.75, 8.6);
+        camera.lookAt(0, -0.08, 0);
+
+        scene.add(new THREE.AmbientLight(0xFFF0D8, 0.72));
+        const key = new THREE.DirectionalLight(0xFFF6E8, 1.5);
+        key.position.set(4, 7, 6);
+        scene.add(key);
+        const ptG = new THREE.PointLight(0xF59E0B, 2.2, 16);
+        ptG.position.set(2.5, 2.2, 3.0);
+        scene.add(ptG);
+        const ptR = new THREE.PointLight(0xE11D48, 1.6, 14);
+        ptR.position.set(-3.5, -2.0, 2.5);
+        scene.add(ptR);
+
+        // Translucent Break-Even Zero Plane (Y = 0)
+        const planeGeo = new THREE.PlaneGeometry(7.9, 1.85);
+        const planeMat = new THREE.MeshStandardMaterial({
+          color: 0xD9A74A, emissive: 0xD9A74A, emissiveIntensity: 0.15,
+          transparent: true, opacity: 0.16, side: THREE.DoubleSide, roughness: 0.3
+        });
+        const zeroPlane = new THREE.Mesh(planeGeo, planeMat);
+        zeroPlane.rotation.x = -Math.PI / 2;
+        scene.add(zeroPlane);
+
+        const borderEdges = new THREE.EdgesGeometry(planeGeo);
+        const borderLine = new THREE.LineSegments(borderEdges, new THREE.LineBasicMaterial({ color: 0xF3DFB6, transparent: true, opacity: 0.55 }));
+        borderLine.rotation.x = -Math.PI / 2;
+        scene.add(borderLine);
+
+        // 8 Extruded 3D Cashflow Bars
+        const boxGeo = new THREE.BoxGeometry(0.56, 1.0, 0.56);
+        const capGeo = new THREE.BoxGeometry(0.60, 0.055, 0.60);
+        for (let i = 0; i < 8; i++) {
+          const mat = new THREE.MeshStandardMaterial({
+            color: C_LOSS.clone(), emissive: C_LOSS.clone(), emissiveIntensity: 0.28,
+            roughness: 0.24, metalness: 0.35
+          });
+          const bar = new THREE.Mesh(boxGeo, mat);
+          bar.position.set(BAR_X[i], 0, 0);
+          scene.add(bar);
+          bars.push(bar);
+
+          const cap = new THREE.Mesh(capGeo, new THREE.MeshStandardMaterial({ color: 0xF3DFB6, emissive: 0xF59E0B, emissiveIntensity: 0.45, roughness: 0.2, metalness: 0.8 }));
+          cap.position.set(BAR_X[i], 0, 0);
+          scene.add(cap);
+          barCaps.push(cap);
+        }
+
+        // Glowing 3D Trajectory Ribbon connecting bar tips
+        const pts = BAR_X.map(x => new THREE.Vector3(x, 0, 0.36));
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        curveLine = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.95 }));
+        scene.add(curveLine);
+
+        // Pulsing Break-Even Beacon at Y = 0
+        beacon = new THREE.Mesh(
+          new THREE.SphereGeometry(0.17, 24, 24),
+          new THREE.MeshStandardMaterial({ color: 0xFFF8EF, emissive: 0xF59E0B, emissiveIntensity: 1.4, roughness: 0.1 })
+        );
+        beacon.position.set(curBreakX, 0.02, 0.48);
+        scene.add(beacon);
+
+        beaconRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.28, 0.026, 12, 40),
+          new THREE.MeshBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.85 })
+        );
+        beaconRing.rotation.x = Math.PI / 2;
+        beaconRing.position.set(curBreakX, 0.02, 0.48);
+        scene.add(beaconRing);
+
+        // Create crisp projected HTML labels
+        if (labelsWrap) {
+          labelsWrap.innerHTML = '';
+          labelEls = BAR_X.map((_, i) => {
+            const el = document.createElement('div');
+            el.className = 's9-lbl';
+            el.textContent = `Yr ${i}`;
+            labelsWrap.appendChild(el);
+            return el;
+          });
+          startValEl = document.createElement('div');
+          startValEl.className = 's9-lbl';
+          startValEl.style.color = '#FDA4AF';
+          startValEl.style.fontSize = '13.5px';
+          labelsWrap.appendChild(startValEl);
+
+          endValEl = document.createElement('div');
+          endValEl.className = 's9-lbl';
+          endValEl.style.color = '#86EFAC';
+          endValEl.style.fontSize = '13.5px';
+          labelsWrap.appendChild(endValEl);
+
+          breakBadgeEl = document.createElement('div');
+          breakBadgeEl.className = 's9-lbl s9-lbl-badge';
+          labelsWrap.appendChild(breakBadgeEl);
+        }
+        setMode(window.teploFinFullMode !== false, true);
+      }
+
+      const pv = new THREE.Vector3();
+      function projectEl(el, x, y, z, w, h) {
+        if (!el) return;
+        pv.set(x, y, z).project(camera);
+        el.style.left = `${(pv.x * 0.5 + 0.5) * w}px`;
+        el.style.top = `${(-pv.y * 0.5 + 0.5) * h}px`;
+      }
+
+      function tick(now) {
+        if (!active) { raf = null; return; }
+        raf = requestAnimationFrame(tick);
+        const t = now * 0.001;
+        curMaxScale += (maxScale - curMaxScale) * 0.1;
+        curBreakX += (breakX - curBreakX) * 0.12;
+
+        const posAttr = curveLine.geometry.attributes.position;
+        const w = canvas.parentElement.clientWidth || 680;
+        const h = canvas.parentElement.clientHeight || 310;
+
+        for (let i = 0; i < 8; i++) {
+          curVals[i] += (targetVals[i] - curVals[i]) * 0.11;
+          const normH = (curVals[i] / curMaxScale) * 1.72;
+          const absH = Math.max(0.04, Math.abs(normH));
+          bars[i].scale.y = absH;
+          bars[i].position.y = normH >= 0 ? absH * 0.5 : -absH * 0.5;
+          const isPos = curVals[i] >= 0;
+          bars[i].material.color.lerp(isPos ? C_PROFIT : C_LOSS, 0.16);
+          bars[i].material.emissive.lerp(isPos ? C_PROFIT : C_LOSS, 0.16);
+          barCaps[i].position.y = normH + (normH >= 0 ? 0.03 : -0.03);
+          posAttr.setXYZ(i, BAR_X[i], normH, 0.36);
+
+          projectEl(labelEls[i], BAR_X[i], -1.98, 0.55, w, h);
+        }
+        posAttr.needsUpdate = true;
+
+        beacon.position.x = curBreakX;
+        beaconRing.position.x = curBreakX;
+        const pulse = 1.0 + Math.sin(t * 4.2) * 0.16;
+        beaconRing.scale.setScalar(pulse);
+
+        const y0 = (curVals[0] / curMaxScale) * 1.72;
+        const y7 = (curVals[7] / curMaxScale) * 1.72;
+        projectEl(startValEl, BAR_X[0], y0 - 0.28, 0.35, w, h);
+        projectEl(endValEl, BAR_X[7], y7 + 0.32, 0.35, w, h);
+        projectEl(breakBadgeEl, Math.max(-1.8, Math.min(2.0, curBreakX)), 0.72, 0.52, w, h);
+
+        renderer.render(scene, camera);
+      }
+
+      return {
+        setActive(run) {
+          active = run;
+          if (run) {
+            init();
+            syncSize();
+            setMode(window.teploFinFullMode !== false, true);
+            if (!raf) raf = requestAnimationFrame(tick);
+          } else if (raf) {
+            cancelAnimationFrame(raf);
+            raf = null;
+          }
+        }
+      };
+    }
+
     const slide1Hero3D = createSpinShowcase('s1HeroCanvas', 0.34, 2.0, 34, 760, 880);
     const slide2Orbital3D = createSmartCity3D();
     const slide6Cutaway3D = createCutaway3D();
     const slide8Spin3D = createSpinShowcase('s8SpinCanvas', 0.33, 2.6, 33, 1120, 810);
+    const slide9Payback3D = createPayback3D();
 
     /* === SLIDE 5 INTERACTIVE 3D EXPLODED VIEWER & BOM CAMERA FOCUS === */
     const wrap = document.getElementById('s5CanvasWrap');
@@ -5082,6 +5503,7 @@
       slide2Orbital3D.setActive(slideIndex === 1);
       slide6Cutaway3D.setActive(slideIndex === 5);
       slide8Spin3D.setActive(slideIndex === 7);
+      slide9Payback3D.setActive(slideIndex === 8);
 
       const shouldRun5 = (slideIndex === 4);
       isActiveSlide = shouldRun5;
