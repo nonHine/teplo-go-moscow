@@ -1,0 +1,18 @@
+# Local working & heavy source assets (kept out of GitHub Pages repo)
+*.blend
+*.blend1
+*.pdf
+*.zip
+*.py
+*.ps1
+*.log
+*.tmp
+*.md
+!README.md
+handoff_gmail_package/
+blender_3d/scripts/
+blender_3d/textures/
+blender_3d/renders/preview_*
+__pycache__/
+.DS_Store
+Thumbs.db
