@@ -1682,18 +1682,18 @@
       position: relative;
       flex: 1;
       min-height: 0;
-      background: linear-gradient(180deg, #8B0F13 0%, #720A0D 100%);
+      background: #EDE1CB;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      cursor: pointer;
     }
 
     .member-photo-slot img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
@@ -3435,11 +3435,10 @@
           <div class="slide-body">
             <div class="roster-grid reveal d1">
               <article class="member-card">
-                <label class="member-photo-slot" title="คลิกเพื่ออัปโหลด/เปลี่ยนรูปสมาชิก (./assets/team/11_kim.jpg)">
+                <div class="member-photo-slot">
                   <img src="./assets/team/11_kim.jpg" alt="11 คิม นายธนชาติ แสงแสน" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
                   <div class="member-photo-placeholder" style="display:none;">รูปภาพ</div>
-                  <input type="file" accept="image/*" hidden class="team-file-input">
-                </label>
+                </div>
                 <div class="member-info-foot">
                   <div class="member-no">11</div>
                   <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">คิม</div>
@@ -3449,11 +3448,10 @@
               </article>
 
               <article class="member-card">
-                <label class="member-photo-slot" title="คลิกเพื่ออัปโหลด/เปลี่ยนรูปสมาชิก (./assets/team/20_hi.jpg)">
+                <div class="member-photo-slot">
                   <img src="./assets/team/20_hi.jpg" alt="20 ฮาย นายรามณรงค์ชัย จันต๊ะภา" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
                   <div class="member-photo-placeholder" style="display:none;">รูปภาพ</div>
-                  <input type="file" accept="image/*" hidden class="team-file-input">
-                </label>
+                </div>
                 <div class="member-info-foot">
                   <div class="member-no">20</div>
                   <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">ฮาย</div>
@@ -3463,11 +3461,10 @@
               </article>
 
               <article class="member-card">
-                <label class="member-photo-slot" title="คลิกเพื่ออัปโหลด/เปลี่ยนรูปสมาชิก (./assets/team/24_boat.jpg)">
+                <div class="member-photo-slot">
                   <img src="./assets/team/24_boat.jpg" alt="24 โบ้ท นายสิทธิเทพ สุธี" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
                   <div class="member-photo-placeholder" style="display:none;">รูปภาพ</div>
-                  <input type="file" accept="image/*" hidden class="team-file-input">
-                </label>
+                </div>
                 <div class="member-info-foot">
                   <div class="member-no">24</div>
                   <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">โบ้ท</div>
@@ -3477,11 +3474,10 @@
               </article>
 
               <article class="member-card">
-                <label class="member-photo-slot" title="คลิกเพื่ออัปโหลด/เปลี่ยนรูปสมาชิก (./assets/team/32_phum.jpg)">
+                <div class="member-photo-slot">
                   <img src="./assets/team/32_phum.jpg" alt="32 ภูมิ นายกิติภูมิ ชุ่มใจ" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
                   <div class="member-photo-placeholder" style="display:none;">รูปภาพ</div>
-                  <input type="file" accept="image/*" hidden class="team-file-input">
-                </label>
+                </div>
                 <div class="member-info-foot">
                   <div class="member-no">32</div>
                   <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">ภูมิ</div>
@@ -3491,14 +3487,13 @@
               </article>
 
               <article class="member-card">
-                <label class="member-photo-slot" title="คลิกเพื่ออัปโหลด/เปลี่ยนรูปสมาชิก (./assets/team/44_fah.jpg)">
-                  <img src="./assets/team/44_fah.jpg" alt="44 ฟา นางสาวศุมินท์ตา บำรุง" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                <div class="member-photo-slot">
+                  <img src="./assets/team/44_fah.jpg" alt="44 ฟ้า นางสาวศุมินท์ตา บำรุง" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
                   <div class="member-photo-placeholder" style="display:none;">รูปภาพ</div>
-                  <input type="file" accept="image/*" hidden class="team-file-input">
-                </label>
+                </div>
                 <div class="member-info-foot">
                   <div class="member-no">44</div>
-                  <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">ฟา</div>
+                  <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">ฟ้า</div>
                   <div style="font-size:19px;font-weight:700;color:var(--cream);">นางสาวศุมินท์ตา บำรุง</div>
                   <div class="mono" style="font-size:12.5px;color:var(--gold-soft);word-break:break-all;">suminta.b@kkumail.com</div>
                 </div>
@@ -4640,22 +4635,6 @@
       };
       btnFull.addEventListener('click', () => setFinMode(true));
       btnCo.addEventListener('click', () => setFinMode(false));
-    })();
-
-    /* === 9. SLIDE 11: TEAM MEMBER PHOTO UPLOAD PREVIEW === */
-    (() => {
-      document.querySelectorAll('.team-file-input').forEach(inp => {
-        inp.addEventListener('change', (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const slot = inp.closest('.member-photo-slot');
-          const img = slot.querySelector('img');
-          const ph = slot.querySelector('.member-photo-placeholder');
-          img.src = URL.createObjectURL(file);
-          img.style.display = 'block';
-          if (ph) ph.style.display = 'none';
-        });
-      });
     })();
 
     /* === 10. SLIDE 12: 5 HARD PROFESSOR Q&A MASTER CARDS + BLENDER 3D PROOF === */
