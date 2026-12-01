@@ -203,9 +203,16 @@
     }
 
     @media (max-width: 979px) {
+      body {
+        height: 100dvh;
+        overflow: hidden;
+      }
       .app-shell {
-        grid-template-columns: 1fr;
-        min-height: auto;
+        display: block;
+        position: relative;
+        height: calc(100dvh - var(--header-h));
+        min-height: 0;
+        overflow: hidden;
       }
     }
 
@@ -221,10 +228,15 @@
 
     @media (max-width: 979px) {
       .stage-pane {
-        height: 54dvh;
-        min-height: 340px;
-        max-height: 490px;
-        border-bottom: 3px solid var(--gold);
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        border-bottom: 0;
+      }
+      .stage-hud-bottom {
+        bottom: 72px;
       }
     }
 
@@ -413,22 +425,91 @@
       font-size: 0.88rem;
     }
 
-    /* Right Editorial Inspector & Control Drawer */
+    /* Right Editorial Inspector & Mobile Collapsible Bottom Sheet */
     .inspector-pane {
       background-color: var(--cream);
       border-left: 3px solid var(--gold);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding: 16px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .sheet-handle-bar {
+      display: none;
+    }
+
+    .inspector-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px;
     }
 
     @media (max-width: 979px) {
       .inspector-pane {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 35;
+        height: 54dvh;
+        max-height: calc(100dvh - var(--header-h) - 10px);
         border-left: 0;
-        padding: 14px 14px 32px;
+        border-top: 3px solid var(--gold);
+        border-radius: 22px 22px 0 0;
+        box-shadow: 0 -14px 36px rgba(26, 20, 22, 0.30);
+        transform: translateY(calc(100% - 62px));
+        transition: transform 0.34s var(--ease-spring);
+      }
+      .inspector-pane.is-open {
+        transform: translateY(0);
+      }
+      .sheet-handle-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
+        min-height: 62px;
+        padding: 6px 16px;
+        background-color: var(--burgundy);
+        color: var(--cream);
+        border: 0;
+        border-bottom: 1.5px solid rgba(217, 167, 74, 0.35);
+        flex-shrink: 0;
+        touch-action: none;
+      }
+      .sheet-pill-grip {
+        width: 44px;
+        height: 5px;
+        border-radius: 9999px;
+        background-color: var(--gold);
+      }
+      .sheet-handle-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .sheet-handle-part {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--gold);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .inspector-scroll {
+        padding: 14px 14px 28px;
       }
     }
 
@@ -793,7 +874,7 @@
       .cam-presets { width: 100%; justify-content: center; gap: 4px; flex-wrap: nowrap; }
       .cam-btn { padding: 4px 7px; font-size: 0.67rem; min-block-size: 34px; white-space: nowrap; }
       .stage-hud-top { top: 8px; left: 8px; right: 8px; }
-      .stage-hud-bottom { bottom: 8px; left: 6px; right: 6px; }
+      .stage-hud-bottom { bottom: 70px; left: 6px; right: 6px; }
       .spec-tag, .active-part-toast { font-size: 0.66rem; padding: 4px 8px; }
     }
 
@@ -850,8 +931,17 @@
       </div>
     </section>
 
-    <!-- Right / Bottom Editorial Controls & 9-Part Inspector -->
-    <aside class="inspector-pane" aria-label="แผงควบคุมการแยกชิ้นส่วนและข้อมูลสเปก">
+    <!-- Right / Mobile Bottom Sheet Editorial Controls & 9-Part Inspector -->
+    <aside class="inspector-pane" id="inspector-pane" aria-label="แผงควบคุมการแยกชิ้นส่วนและข้อมูลสเปก">
+      <button type="button" class="sheet-handle-bar" id="sheet-toggle-btn" aria-expanded="false" aria-controls="inspector-scroll">
+        <span class="sheet-pill-grip" aria-hidden="true"></span>
+        <span class="sheet-handle-row">
+          <span class="sheet-handle-part" id="sheet-handle-part">06 · กระบอก &amp; สติกเกอร์</span>
+          <span id="sheet-toggle-label">เปิดแผงเลือกชิ้นส่วน ▲</span>
+        </span>
+      </button>
+
+      <div class="inspector-scroll" id="inspector-scroll">
       <!-- 1. Explode Control Card -->
       <div class="panel-card">
         <div class="card-kicker">
@@ -933,6 +1023,7 @@
       <div class="bom-footer-strip">
         <span>BOM โรงงานเอง: <strong>126 RUB</strong> <small class="thb">(≈52 บ.)</small></span>
         <span>ปลีกเฉลี่ย: <strong>249 RUB</strong> <small class="thb">(≈103 บ.)</small></span>
+      </div>
       </div>
     </aside>
   </main>
@@ -1162,12 +1253,40 @@
     const chipsContainer = document.getElementById('parts-chips');
     const camBtns = Array.from(document.querySelectorAll('.cam-btn'));
     const thermoBtns = Array.from(document.querySelectorAll('.thermo-btn'));
+    const inspectorPane = document.getElementById('inspector-pane');
+    const sheetToggleBtn = document.getElementById('sheet-toggle-btn');
+    const sheetToggleLabel = document.getElementById('sheet-toggle-label');
+    const sheetHandlePart = document.getElementById('sheet-handle-part');
 
-    // Build 8-Part Chips
+    function setBottomSheetOpen(open) {
+      if (!inspectorPane || !sheetToggleBtn) return;
+      inspectorPane.classList.toggle('is-open', open);
+      sheetToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (sheetToggleLabel) {
+        sheetToggleLabel.textContent = open ? 'พับลงดูโมเดล ▼' : 'เปิดแผงเลือกชิ้นส่วน ▲';
+      }
+    }
+
+    if (sheetToggleBtn) {
+      sheetToggleBtn.addEventListener('click', () => {
+        setBottomSheetOpen(!inspectorPane.classList.contains('is-open'));
+      });
+      let sheetTouchY = 0;
+      sheetToggleBtn.addEventListener('touchstart', (e) => {
+        sheetTouchY = e.touches[0].clientY;
+      }, { passive: true });
+      sheetToggleBtn.addEventListener('touchend', (e) => {
+        const dy = e.changedTouches[0].clientY - sheetTouchY;
+        if (dy < -24) setBottomSheetOpen(true);
+        else if (dy > 24) setBottomSheetOpen(false);
+      }, { passive: true });
+    }
+
+    // Build 9-Part Chips
     PARTS.forEach((p) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'part-chip' + (p.idx === 4 ? ' is-selected' : '');
+      btn.className = 'part-chip' + (p.idx === 5 ? ' is-selected' : '');
       btn.dataset.partIdx = String(p.idx);
       btn.innerHTML = `<span class="chip-num">${p.num}</span><span class="chip-label">${p.shortLabel}</span>`;
       btn.addEventListener('click', () => selectPart(p.idx, true));
@@ -1184,7 +1303,7 @@
     const originalEmissive = new Map();
     let thermoMaterial = null;
 
-    let selectedPartIdx = 4;
+    let selectedPartIdx = 5;
     let targetExplode = 0;
     let currentExplode = 0;
 
@@ -1469,6 +1588,7 @@
       } else {
         setCameraPreset('front');
       }
+      if (window.innerWidth <= 979) setBottomSheetOpen(false);
     });
 
     btnResetView.addEventListener('click', () => {
@@ -1556,6 +1676,7 @@
 
     function startTwistToHeat() {
       // Reset explode to 0% & smoothly zoom onto the lower heating chamber with translucent X-Ray outer shell
+      if (window.innerWidth <= 979) setBottomSheetOpen(false);
       setExplodeTarget(0);
       setShellXray(!reducedMotion);
       if (camera && controls) {
@@ -1636,6 +1757,7 @@
 
       partChips.forEach((c, i) => c.classList.toggle('is-selected', i === idx));
       hudPartToast.textContent = `${p.num} · ${p.shortLabel}`;
+      if (sheetHandlePart) sheetHandlePart.textContent = `${p.num} · ${p.shortLabel}`;
       document.getElementById('detail-badge').textContent = `PART ${p.num} / 09`;
       document.getElementById('detail-cost').innerHTML = p.costHtml;
       document.getElementById('detail-title').textContent = p.title;

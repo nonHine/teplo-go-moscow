@@ -253,7 +253,7 @@
       position: relative;
       width: 1920px;
       height: 1080px;
-      padding: 40px 72px 92px 72px;
+      padding: 40px 72px 70px 72px;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -379,7 +379,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      max-width: 620px;
+      max-width: 1120px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -406,6 +406,20 @@
       font-weight: 700;
       font-size: 13px;
       letter-spacing: 0.08em;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .slide-num-tag:hover {
+      background: rgba(90, 20, 34, 0.1);
+      color: var(--burgundy);
+    }
+
+    .slide-burgundy .slide-num-tag:hover {
+      background: rgba(217, 167, 74, 0.2);
+      color: var(--gold);
     }
 
     /* Staggered Entry Reveals */
@@ -514,15 +528,24 @@
 
     .s1-h1 {
       font-family: var(--font-serif);
-      font-size: 92px;
+      font-size: 74px;
       font-weight: 900;
-      line-height: 1.02;
+      line-height: 1.06;
       margin: 0 0 24px 0;
       color: var(--cream);
       letter-spacing: -0.01em;
     }
 
-    .s1-h1 span {
+    .s1-h1 .s1-h1-top {
+      display: block;
+      white-space: nowrap;
+      color: var(--cream);
+      font-style: normal;
+    }
+
+    .s1-h1 .s1-h1-brand {
+      display: block;
+      font-size: 86px;
       color: var(--gold);
       font-style: italic;
     }
@@ -1791,55 +1814,6 @@
     }
 
     /* ===========================================
-       FLOATING BOTTOM PILL NAVIGATION CHROME
-       =========================================== */
-    .deck-controls {
-      bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(26, 20, 22, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(217, 167, 74, 0.55);
-      border-radius: 999px;
-      padding: 4px 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    }
-
-    .ctrl-btn {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--cream);
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 5px 11px;
-      cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-
-    .ctrl-btn:hover {
-      background: rgba(217, 167, 74, 0.2);
-      color: var(--gold);
-    }
-
-    .ctrl-counter {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold);
-      padding: 0 8px;
-      white-space: nowrap;
-    }
-
-    .ctrl-sep {
-      width: 1px;
-      height: 18px;
-      background: rgba(255, 248, 239, 0.22);
-    }
-
-    /* ===========================================
        NATIVE DIALOG MODALS (DEEP-DIVE & GRID)
        =========================================== */
     dialog.deck-dialog {
@@ -1880,6 +1854,13 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .overview-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
     }
 
     .overview-tile {
@@ -2161,7 +2142,7 @@
           <div class="s1-grid">
             <div class="reveal d1">
               <div class="s1-eyebrow">HS 001-004 SMART CITIZEN · MOSCOW SMART CITY 2030</div>
-              <h1 class="s1-h1">MOSCOW SMART CITY<br><span>× TEPLO·GO</span></h1>
+              <h1 class="s1-h1"><span class="s1-h1-top">MOSCOW SMART CITY</span><span class="s1-h1-brand">× TEPLO·GO</span></h1>
               <p class="s1-sub">
                 ซุปกระบอกอุ่นร้อนในตัว <strong>400 ml</strong> ไร้ไฟฟ้า หยุดร้อนพอดีที่ <strong>65–75°C</strong> ใน 6–10 นาที (ไม่ลวกปาก)<br>
                 สร้าง<strong>โรงงาน Retort เอง + ตู้ Vending เอง 100% ในรัสเซีย</strong> เพื่อคนทำงานเช้ากลางหนาว<strong>เฉลี่ย −6°C</strong>
@@ -2907,26 +2888,31 @@
                     <h3 style="margin:4px 0 0 0;font-size:32px;color:var(--burgundy);">69,000,000 RUB <span class="thb" style="font-size:20px;">(≈28.64 ลบ.)</span></h3>
                   </div>
 
-                  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1;font-size:18px;">
-                    <div style="display:flex;flex-direction:column;gap:6px;">
-                      <div style="display:flex;justify-content:space-between;"><span><strong>2. อาคารโรงงานอาหาร 800 m²</strong></span><strong class="mono" style="color:var(--burgundy);">44M <span class="thb">(63.8% · ≈18.26 ลบ.)</span></strong></div>
-                      <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:63.8%;height:100%;background:var(--burgundy);border-radius:999px;"></div></div>
+                  <div style="display:flex;flex-direction:column;gap:0;flex:1;border-radius:14px;overflow:hidden;border:1.5px solid var(--stone-line);background:#FAF4EB;font-size:16.8px;">
+                    <div style="position:relative;flex:1;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(90,20,34,0.14);">
+                      <div style="position:absolute;inset:0 auto 0 0;width:63.8%;background:rgba(90,20,34,0.16);border-left:5px solid #5A1422;z-index:0;"></div>
+                      <span style="position:relative;z-index:1;font-weight:800;color:#1A1416;">2. อาคารโรงงานอาหาร 800 m²</span>
+                      <strong class="mono" style="position:relative;z-index:1;color:#5A1422;white-space:nowrap;">44M <span class="thb">(63.8% · ≈18.26 ลบ.)</span></strong>
                     </div>
-                    <div style="display:flex;flex-direction:column;gap:6px;">
-                      <div style="display:flex;justify-content:space-between;"><span><strong>4. หม้อ Retort PLC + Filler + QR</strong></span><strong class="mono" style="color:var(--red);">10M <span class="thb">(14.5% · ≈4.15 ลบ.)</span></strong></div>
-                      <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:14.5%;height:100%;background:var(--red);border-radius:999px;"></div></div>
+                    <div style="position:relative;flex:1;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(90,20,34,0.14);">
+                      <div style="position:absolute;inset:0 auto 0 0;width:14.5%;background:rgba(217,30,42,0.15);border-left:5px solid #D91E2A;z-index:0;"></div>
+                      <span style="position:relative;z-index:1;font-weight:800;color:#1A1416;">4. หม้อ Retort PLC + Filler + QR</span>
+                      <strong class="mono" style="position:relative;z-index:1;color:#B91C1C;white-space:nowrap;">10M <span class="thb">(14.5% · ≈4.15 ลบ.)</span></strong>
                     </div>
-                    <div style="display:flex;flex-direction:column;gap:6px;">
-                      <div style="display:flex;justify-content:space-between;"><span><strong>3. ระบบ SanPiN / ดับเพลิง MChS</strong></span><strong class="mono">8M <span class="thb">(11.6% · ≈3.32 ลบ.)</span></strong></div>
-                      <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:11.6%;height:100%;background:var(--gold);border-radius:999px;"></div></div>
+                    <div style="position:relative;flex:1;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(90,20,34,0.14);">
+                      <div style="position:absolute;inset:0 auto 0 0;width:11.6%;background:rgba(217,167,74,0.26);border-left:5px solid #C68B1C;z-index:0;"></div>
+                      <span style="position:relative;z-index:1;font-weight:800;color:#1A1416;">3. ระบบ SanPiN / ดับเพลิง MChS</span>
+                      <strong class="mono" style="position:relative;z-index:1;color:#7A4E00;white-space:nowrap;">8M <span class="thb">(11.6% · ≈3.32 ลบ.)</span></strong>
                     </div>
-                    <div style="display:flex;flex-direction:column;gap:6px;">
-                      <div style="display:flex;justify-content:space-between;"><span><strong>1. ที่ดินนิคม MO</strong> (<em>PNK/Radius</em>)</span><strong class="mono">5M <span class="thb">(7.2% · ≈2.08 ลบ.)</span></strong></div>
-                      <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:7.2%;height:100%;background:#2D7A4F;border-radius:999px;"></div></div>
+                    <div style="position:relative;flex:1;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(90,20,34,0.14);">
+                      <div style="position:absolute;inset:0 auto 0 0;width:7.2%;background:rgba(45,122,79,0.18);border-left:5px solid #2D7A4F;z-index:0;"></div>
+                      <span style="position:relative;z-index:1;font-weight:800;color:#1A1416;">1. ที่ดินนิคม MO (<em>PNK/Radius</em>)</span>
+                      <strong class="mono" style="position:relative;z-index:1;color:#1E5F3A;white-space:nowrap;">5M <span class="thb">(7.2% · ≈2.08 ลบ.)</span></strong>
                     </div>
-                    <div style="display:flex;flex-direction:column;gap:6px;">
-                      <div style="display:flex;justify-content:space-between;"><span><strong>5. ใบอนุญาต + พัฒนาเว็บ QR &amp; IT</strong></span><strong class="mono">2M <span class="thb">(2.9% · ≈0.83 ลบ.)</span></strong></div>
-                      <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:4%;height:100%;background:#0284C7;border-radius:999px;"></div></div>
+                    <div style="position:relative;flex:1;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;">
+                      <div style="position:absolute;inset:0 auto 0 0;width:4%;background:rgba(2,132,199,0.18);border-left:5px solid #0284C7;z-index:0;"></div>
+                      <span style="position:relative;z-index:1;font-weight:800;color:#1A1416;">5. ใบอนุญาต + พัฒนาเว็บ QR &amp; IT</span>
+                      <strong class="mono" style="position:relative;z-index:1;color:#0369A1;white-space:nowrap;">2M <span class="thb">(2.9% · ≈0.83 ลบ.)</span></strong>
                     </div>
                   </div>
 
@@ -3715,17 +3701,6 @@
     </main>
   </div>
 
-  <!-- Minimal Bottom Floating Navigation Pill Bar (No Timer, No Speaker Notes) -->
-  <nav class="deck-controls" aria-label="ควบคุมสไลด์">
-    <button type="button" class="ctrl-btn" id="prevSlideBtn" title="ก่อนหน้า (←)">←</button>
-    <span class="ctrl-counter" id="slideCounter">Slide 1 / 14</span>
-    <button type="button" class="ctrl-btn" id="nextSlideBtn" title="ถัดไป (→ / Space)">→</button>
-    <span class="ctrl-sep" aria-hidden="true"></span>
-    <button type="button" class="ctrl-btn" id="gridBtn" title="ดูภาพรวมทุกสไลด์ (G)">Grid (G)</button>
-    <button type="button" class="ctrl-btn" id="fsBtn" title="เต็มหน้าจอ (F)">Fullscreen (F)</button>
-    <button type="button" class="ctrl-btn" id="printBtn" title="พิมพ์เป็น PDF">Print PDF</button>
-  </nav>
-
   <!-- Native Deep-Dive Modal: Interactive Cutaway Engineering Web Page & Shelf-Life -->
   <dialog class="deck-dialog" id="cutawayDialog" closedby="any" aria-labelledby="cutawayDialogTitle">
     <div class="dialog-head">
@@ -3901,7 +3876,6 @@
       constructor() {
         this.stage = document.getElementById('deckStage');
         this.slides = Array.from(document.querySelectorAll('.slide'));
-        this.counter = document.getElementById('slideCounter');
         this.current = 0;
         this.onSlideChangeCallbacks = [];
 
@@ -3924,17 +3898,13 @@
       }
 
       bindNav() {
-        document.getElementById('prevSlideBtn').addEventListener('click', () => this.prev());
-        document.getElementById('nextSlideBtn').addEventListener('click', () => this.next());
-        document.getElementById('printBtn').addEventListener('click', () => window.print());
-        document.getElementById('fsBtn').addEventListener('click', () => {
-          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-          else document.exitFullscreen?.();
-        });
-        document.getElementById('gridBtn').addEventListener('click', () => this.openGrid());
-
         document.querySelectorAll('[data-jump]').forEach(btn => {
           btn.addEventListener('click', () => this.showSlide(Number(btn.dataset.jump)));
+        });
+
+        document.querySelectorAll('.slide-num-tag').forEach(tag => {
+          tag.setAttribute('title', 'แตะ/คลิกเพื่อดูภาพรวมทุกสไลด์ (G)');
+          tag.addEventListener('click', () => this.openGrid());
         });
 
         document.addEventListener('keydown', (e) => {
@@ -3955,16 +3925,26 @@
             e.preventDefault();
             if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
             else document.exitFullscreen?.();
+          } else if (e.key === 'p' || e.key === 'P') {
+            e.preventDefault(); window.print();
           }
         });
 
-        // Touch swipe support
-        let tx = 0;
-        document.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        // Single-finger horizontal touch swipe gesture (mobile) — skips 3D canvases, sliders & open dialogs
+        let tx = 0, ty = 0, swipeIgnore = false;
+        document.addEventListener('touchstart', (e) => {
+          swipeIgnore = e.touches.length !== 1 ||
+            !!e.target.closest('#s1HeroCanvas, #s5CanvasWrap, #s6CutawayCanvas, #vending3dWrap, dialog[open], .s5-slider, input');
+          tx = e.touches[0].screenX;
+          ty = e.touches[0].screenY;
+        }, { passive: true });
         document.addEventListener('touchend', (e) => {
-          if (e.target.closest('#s5CanvasWrap') || e.target.tagName === 'INPUT') return;
+          if (swipeIgnore) return;
           const dx = e.changedTouches[0].screenX - tx;
-          if (Math.abs(dx) > 60) { dx < 0 ? this.next() : this.prev(); }
+          const dy = e.changedTouches[0].screenY - ty;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            dx < 0 ? this.next() : this.prev();
+          }
         }, { passive: true });
 
         // Native <dialog> close buttons + backdrop click fallback
@@ -4064,7 +4044,6 @@
           s.classList.toggle('active', active);
           s.classList.toggle('visible', active);
         });
-        this.counter.textContent = `Slide ${target + 1} / ${this.slides.length}`;
         this.onSlideChangeCallbacks.forEach(fn => fn(target));
         if (target === 8 && typeof window.triggerPaybackAnimation === 'function') {
           window.triggerPaybackAnimation();
