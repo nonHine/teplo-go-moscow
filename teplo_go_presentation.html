@@ -1885,6 +1885,253 @@
       color: var(--cream);
       border-color: var(--gold);
     }
+
+    /* ===========================================
+       SLIDE 4 VENDING 3D SPLIT-STAGE MODAL
+       =========================================== */
+    .vending-modal-grid {
+      display: grid;
+      grid-template-columns: 1.24fr 1fr;
+      gap: 20px;
+      height: min(740px, calc(88vh - 88px));
+      min-height: 540px;
+      align-items: stretch;
+    }
+
+    .vending-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .vending-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #FFFDF8 0%, #ECE3D2 100%);
+      border: 1.5px solid var(--stone-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vending-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #E8E3DA;
+      display: block;
+    }
+
+    .vending-viewport img[hidden],
+    .vending-3d-wrap[hidden],
+    .vending-pane[hidden] {
+      display: none !important;
+    }
+
+    .vending-3d-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .vending-3d-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+    }
+
+    .vending-3d-hud {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .vending-3d-hint {
+      background: rgba(30, 12, 16, 0.78);
+      color: #FFF8EF;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    .vending-3d-reset {
+      pointer-events: auto;
+      background: var(--burgundy);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vending-stage-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .vending-mode-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--stone-line);
+      background: #FFF;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .vending-mode-btn:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+
+    .vending-mode-btn.active {
+      background: var(--burgundy);
+      color: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(90, 19, 34, 0.22);
+    }
+
+    .vending-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .vending-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .vending-kpi {
+      background: #FFF;
+      border: 1.5px solid var(--stone-line);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .vending-kpi.primary {
+      background: var(--burgundy);
+      color: var(--cream);
+      border-color: var(--gold);
+    }
+
+    .vending-kpi-val {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--burgundy);
+    }
+
+    .vending-kpi.primary .vending-kpi-val {
+      color: var(--gold);
+    }
+
+    .vending-kpi-lbl {
+      font-size: 12.5px;
+      color: var(--ink);
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .vending-kpi.primary .vending-kpi-lbl {
+      color: var(--cream);
+      opacity: 0.92;
+    }
+
+    .vending-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #EFE7D8;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--stone-line);
+      flex-shrink: 0;
+    }
+
+    .vending-tab-btn {
+      padding: 9px 10px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .vending-tab-btn.active {
+      background: #FFF;
+      color: var(--burgundy);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .vending-pane {
+      flex: 1;
+      min-height: 0;
+      background: #FFF;
+      border: 1.5px solid var(--stone-line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.48;
+    }
+
+    .vending-step-row {
+      background: #FAF6EE;
+      border-left: 4px solid var(--burgundy);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+
+    .vending-flavor-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #FAF6EE;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--stone-line);
+    }
+
+    .vending-bar-track {
+      height: 10px;
+      background: #E6DDD0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
   </style>
 </head>
 <body>
@@ -2149,7 +2396,7 @@
                 <div class="card-burgundy" style="padding:14px 20px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
                     <span class="mono" style="font-size:13px;color:var(--gold);font-weight:700;">OWNED SMART VENDING FLEET (13M RUB ≈ 5.40 ลบ.)</span>
-                    <button type="button" id="openVendingSpecBtn" class="btn btn-gold" style="padding:5px 12px;font-size:12.5px;font-weight:800;border-radius:999px;white-space:nowrap;cursor:pointer;">🔍 ภาพรวมตู้ · ความจุ · ลิฟต์ · สแกนแลก QR ↗</button>
+                    <button type="button" id="openVendingSpecBtn" class="btn btn-gold" style="padding:5px 13px;font-size:12.8px;font-weight:800;border-radius:999px;white-space:nowrap;cursor:pointer;">🔍 ดูตู้ Smart Vending 3D ↗</button>
                   </div>
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14.2px;">
                     <div style="background:rgba(255,248,239,0.1);border-radius:12px;padding:9px 12px;">
@@ -2324,7 +2571,7 @@
                       <div class="s6-step-num" style="background:#D9A74A;color:#1A1416;">1</div>
                       <div>
                         <div style="font-size:18.5px;font-weight:800;color:#FFF8EF;line-height:1.25;">บิดฐาน 90° ยก 5 มม. ฉีกฟอยล์ 360° (0–30 วิ)</div>
-                        <div style="font-size:14.5px;color:#F3DFB6;margin-top:3px;">เขี้ยว PP ฉีกฟอยล์ขึงตึงใต้น้ำ → น้ำ 45 ml ไหลท่วมซอง OEM Bare CaO ทันที</div>
+                        <div style="font-size:14.5px;color:#F3DFB6;margin-top:3px;">เขี้ยว PP ฉีกฟอยล์ขึงตึงใต้น้ำ → น้ำ 45 ml ไหลท่วมซอง OEM Bare CaO + เปิดร่อง Side-Helix Steam Vent [EST.]</div>
                       </div>
                     </div>
 
@@ -2370,7 +2617,7 @@
                       <text x="196" y="182" font-size="13.5" font-family="JetBrains Mono" font-weight="800">3–4m</text>
                       <text x="352" y="182" font-size="13.5" font-family="JetBrains Mono" font-weight="800">6–10m</text>
                     </svg>
-                    <div class="mono" style="font-size:13.5px;font-weight:700;color:var(--burgundy);background:var(--stone);padding:8px 12px;border-radius:10px;text-align:center;">CaO + H₂O → Ca(OH)₂ + 65.2 kJ/mol · ไร้ก๊าซ H₂ ไร้ CO₂</div>
+                    <div class="mono" style="font-size:13.5px;font-weight:700;color:var(--burgundy);background:var(--stone);padding:8px 12px;border-radius:10px;text-align:center;">CaO + H₂O → Ca(OH)₂ + 65.2 kJ/mol · ไร้ก๊าซ H₂/CO₂ · ร่อง Side-Helix Vent [EST.] (รอ Pressure Test จริง)</div>
                   </div>
 
                   <div class="card-stone" style="padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
@@ -3480,234 +3727,141 @@
     </div>
   </dialog>
 
-  <!-- Native Smart Vending Overview Modal (Capacity · Lift · 2D QR Scanner) -->
+  <!-- Native Smart Vending 3D Split-Stage Showcase Modal -->
   <dialog class="deck-dialog" id="vendingSpecDialog" closedby="any" aria-labelledby="vendingSpecDialogTitle">
     <div class="dialog-head">
-      <h3 id="vendingSpecDialogTitle" style="margin:0;font-size:20px;font-family:var(--font-sans);">🤖 ภาพรวมตู้ Smart Vending ของ TEPLO·GO 100% — ใส่ได้เท่าไหร่ · กลไกลิฟต์ทำงานยังไง · สแกนแลก 2D QR ยังไง</h3>
+      <h3 id="vendingSpecDialogTitle" style="margin:0;font-size:21px;font-weight:800;font-family:var(--font-sans);">ตู้ Smart Vending ของ TEPLO·GO</h3>
       <button type="button" class="btn btn-gold" data-close-dialog="vendingSpecDialog" style="padding:6px 14px;font-size:14px;">✕ ปิด (Esc)</button>
     </div>
-    <div class="dialog-body" style="display:flex;flex-direction:column;gap:16px;font-family:var(--font-sans);">
-      <!-- Top 4 KPI Summary Strip -->
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
-        <div style="background:var(--burgundy);color:var(--cream);border:1.5px solid var(--gold);border-radius:14px;padding:12px 15px;">
-          <div class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">1. ความจุต่อ 1 ตู้ [ประมาณการสเกล]</div>
-          <div style="font-size:22px;font-weight:800;margin:2px 0;">~180–240 กระบอก</div>
-          <div style="font-size:13px;opacity:0.9;">5–6 ชั้น × 6–8 ช่อง × ลึก 5–6 · เติมทุก 2–4 วัน</div>
-        </div>
-        <div style="background:#FFF;border:1.5px solid var(--stone-line);border-radius:14px;padding:12px 15px;">
-          <div class="mono" style="font-size:11.5px;color:var(--red);font-weight:700;">2. กลไกจ่ายนุ่มนวล [สเปกผู้ผลิตจริง]</div>
-          <div style="font-size:20px;font-weight:800;color:var(--burgundy);margin:2px 0;">Motorized Lift + IR</div>
-          <div style="font-size:13px;color:var(--ink);">ลิฟต์เลื่อนรับลงไม่ปล่อยตก กันฟอยล์ฐาน 38mm แตก</div>
-        </div>
-        <div style="background:#FFF;border:1.5px solid var(--stone-line);border-radius:14px;padding:12px 15px;">
-          <div class="mono" style="font-size:11.5px;color:#1D5B8B;font-weight:700;">3. คุมอุณหภูมิ + ฮีตเตอร์หน้าหนาว</div>
-          <div style="font-size:20px;font-weight:800;color:var(--burgundy);margin:2px 0;">+10°C ถึง +20°C</div>
-          <div style="font-size:13px;color:var(--ink);">ไม่แช่เย็น (กัน CaO Cold-Soak) · Outdoor ทน −20°C</div>
-        </div>
-        <div style="background:#FFF;border:1.5px solid var(--stone-line);border-radius:14px;padding:12px 15px;">
-          <div class="mono" style="font-size:11.5px;color:#2E7D32;font-weight:700;">4. สแกนแลกคูปองหน้าตู้</div>
-          <div style="font-size:20px;font-weight:800;color:var(--burgundy);margin:2px 0;">2D Optical QR</div>
-          <div style="font-size:13px;color:var(--ink);">ยื่นส่องข้างจอ POS ไม่ต้องถอดถุงมือ → 0 RUB + 54-FZ</div>
-        </div>
-      </div>
-
-      <!-- Main 2-Column Visual Blueprint -->
-      <div style="display:grid;grid-template-columns:1.02fr 1.18fr;gap:16px;align-items:stretch;">
-        <!-- Left: Crisp SVG Cutaway Diagram of Smart Vending Machine + Metal Drop-Bin -->
-        <div style="background:#FFF;border:1.5px solid var(--stone-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:16px;color:var(--burgundy);">📐 ภาพผ่าโครงสร้างตู้ Smart Vending + ถัง Drop-Bin</strong>
-            <span class="mono" style="font-size:11.5px;color:var(--red);font-weight:700;">Unicum FoodBox Lift / VendShop LIFT</span>
-          </div>
-          <svg viewBox="0 0 600 415" style="width:100%;height:auto;display:block;border-radius:12px;background:#FAF5EB;border:1px solid #E2D6C0;" role="img" aria-label="แผนภาพผ่าโครงสร้างตู้ Smart Vending TEPLO·GO พร้อมลิฟต์รับกระบอก หัวอ่าน 2D QR และถัง Metal Drop-Bin">
-            <!-- Vending Machine Outer Shell -->
-            <rect x="24" y="18" width="380" height="378" rx="14" fill="#5A1322" stroke="#2D0911" stroke-width="3"/>
-            <rect x="34" y="26" width="360" height="24" rx="6" fill="#D4AF37"/>
-            <text x="214" y="42" font-size="11.5" font-weight="800" fill="#2D0911" text-anchor="middle" font-family="Sarabun, sans-serif">TEPLO·GO SMART VENDING (W 960–1100 × H 1830–1920 mm)</text>
-
-            <!-- Glass Display Chamber (Left 242px) -->
-            <rect x="36" y="58" width="240" height="244" rx="8" fill="#FFFBF3" stroke="#D4AF37" stroke-width="2"/>
-            <!-- 5 Visible Shelves with Color-Coded Cylinders -->
-            <!-- Shelf 1 & 2: Beef Borscht (40%) -->
-            <line x1="42" y1="104" x2="270" y2="104" stroke="#B8A992" stroke-width="3"/>
-            <line x1="42" y1="148" x2="270" y2="148" stroke="#B8A992" stroke-width="3"/>
-            <!-- Shelf 3 & 4: Buckwheat Mushroom (30%) -->
-            <line x1="42" y1="192" x2="270" y2="192" stroke="#B8A992" stroke-width="3"/>
-            <line x1="42" y1="236" x2="270" y2="236" stroke="#B8A992" stroke-width="3"/>
-            <!-- Shelf 5: Herbal Chicken (30%) -->
-            <line x1="42" y1="280" x2="270" y2="280" stroke="#B8A992" stroke-width="3"/>
-
-            <!-- Cylinders Row 1 (Borscht - Burgundy) -->
-            <g fill="#9E2130" stroke="#5A1322" stroke-width="1">
-              <rect x="48" y="68" width="22" height="34" rx="3"/><rect x="76" y="68" width="22" height="34" rx="3"/>
-              <rect x="104" y="68" width="22" height="34" rx="3"/><rect x="132" y="68" width="22" height="34" rx="3"/>
-              <rect x="160" y="68" width="22" height="34" rx="3"/><rect x="188" y="68" width="22" height="34" rx="3"/>
-            </g>
-            <text x="242" y="88" font-size="9.5" font-weight="700" fill="#9E2130" text-anchor="middle" font-family="Sarabun, sans-serif">Borscht</text>
-            <text x="242" y="99" font-size="9" font-weight="700" fill="#5A1322" text-anchor="middle" font-family="JetBrains Mono, monospace">~40%</text>
-
-            <!-- Cylinders Row 2 (Borscht) -->
-            <g fill="#9E2130" stroke="#5A1322" stroke-width="1">
-              <rect x="48" y="112" width="22" height="34" rx="3"/><rect x="76" y="112" width="22" height="34" rx="3"/>
-              <rect x="104" y="112" width="22" height="34" rx="3"/><rect x="132" y="112" width="22" height="34" rx="3"/>
-              <rect x="160" y="112" width="22" height="34" rx="3"/><rect x="188" y="112" width="22" height="34" rx="3"/>
-            </g>
-
-            <!-- Cylinders Row 3 (Buckwheat - Amber/Brown) -->
-            <g fill="#B86B20" stroke="#6E3B08" stroke-width="1">
-              <rect x="48" y="156" width="22" height="34" rx="3"/><rect x="76" y="156" width="22" height="34" rx="3"/>
-              <rect x="104" y="156" width="22" height="34" rx="3"/><rect x="132" y="156" width="22" height="34" rx="3"/>
-              <rect x="160" y="156" width="22" height="34" rx="3"/><rect x="188" y="156" width="22" height="34" rx="3"/>
-            </g>
-            <text x="242" y="176" font-size="9.2" font-weight="700" fill="#8C4A0C" text-anchor="middle" font-family="Sarabun, sans-serif">Buckwheat</text>
-            <text x="242" y="187" font-size="9" font-weight="700" fill="#5A1322" text-anchor="middle" font-family="JetBrains Mono, monospace">~30%</text>
-
-            <!-- Cylinders Row 4 (Chicken - Gold/Olive) -->
-            <g fill="#C98D26" stroke="#7A520B" stroke-width="1">
-              <rect x="48" y="200" width="22" height="34" rx="3"/><rect x="76" y="200" width="22" height="34" rx="3"/>
-              <rect x="104" y="200" width="22" height="34" rx="3"/><rect x="132" y="200" width="22" height="34" rx="3"/>
-              <rect x="160" y="200" width="22" height="34" rx="3"/><rect x="188" y="200" width="22" height="34" rx="3"/>
-            </g>
-            <text x="242" y="220" font-size="9.5" font-weight="700" fill="#7A520B" text-anchor="middle" font-family="Sarabun, sans-serif">Chicken</text>
-            <text x="242" y="231" font-size="9" font-weight="700" fill="#5A1322" text-anchor="middle" font-family="JetBrains Mono, monospace">~30%</text>
-
-            <!-- Cylinders Row 5 + Motorized Lift Platform Overlay -->
-            <g fill="#C98D26" stroke="#7A520B" stroke-width="1" opacity="0.55">
-              <rect x="48" y="244" width="22" height="34" rx="3"/><rect x="76" y="244" width="22" height="34" rx="3"/>
-              <rect x="104" y="244" width="22" height="34" rx="3"/><rect x="132" y="244" width="22" height="34" rx="3"/>
-            </g>
-            <!-- Motorized Elevator / Lift Platform (Highlighted) -->
-            <rect x="40" y="252" width="232" height="22" rx="5" fill="#1D5B8B" stroke="#0F3554" stroke-width="2"/>
-            <text x="156" y="266.5" font-size="9.4" font-weight="800" fill="#FFF" text-anchor="middle" font-family="Sarabun, sans-serif">▲▼ แท่นลิฟต์ Motorized LIFT (รับนุ่มนวล กันฟอยล์แตก)</text>
-            <text x="156" y="295" font-size="9.5" font-weight="700" fill="#1D5B8B" text-anchor="middle" font-family="Sarabun, sans-serif">5–6 ชั้น × 6–8 ช่อง × ลึก 5–6 ใบ = ~180–240 กระบอก</text>
-
-            <!-- Anti-Fishing Delivery Chute & IR Sensor -->
-            <rect x="36" y="310" width="240" height="58" rx="8" fill="#1F171A" stroke="#D4AF37" stroke-width="1.8"/>
-            <text x="156" y="334" font-size="11.5" font-weight="800" fill="#F3D185" text-anchor="middle" font-family="Sarabun, sans-serif">ช่องรับซุปกันล้วง (Anti-Fishing Chute)</text>
-            <text x="156" y="352" font-size="10" fill="#A6E3B4" text-anchor="middle" font-family="Sarabun, sans-serif">● เซนเซอร์ IR Drop-Control + ฮีตเตอร์คุม +10–+20°C</text>
-
-            <!-- Right Control Bezel (Screen, POS, 2D QR Scanner, KKT) -->
-            <rect x="286" y="58" width="108" height="310" rx="8" fill="#2A0B12" stroke="#D4AF37" stroke-width="1.5"/>
-            <!-- Touchscreen -->
-            <rect x="294" y="68" width="92" height="72" rx="6" fill="#FFF8EF" stroke="#D4AF37" stroke-width="1.5"/>
-            <text x="340" y="88" font-size="10" font-weight="800" fill="#5A1322" text-anchor="middle" font-family="Sarabun, sans-serif">จอสัมผัส 15"</text>
-            <text x="340" y="104" font-size="9" fill="#333" text-anchor="middle" font-family="Sarabun, sans-serif">เลือกรส / กดปุ่ม</text>
-            <rect x="302" y="112" width="76" height="20" rx="4" fill="#2E7D32"/>
-            <text x="340" y="125" font-size="9" font-weight="800" fill="#FFF" text-anchor="middle" font-family="Sarabun, sans-serif">ใช้คูปอง / QR</text>
-
-            <!-- POS Contactless Terminal -->
-            <rect x="294" y="150" width="92" height="54" rx="6" fill="#162A3E" stroke="#64B5F6" stroke-width="1.5"/>
-            <text x="340" y="168" font-size="9.5" font-weight="800" fill="#90CAF9" text-anchor="middle" font-family="Sarabun, sans-serif">POS ไร้เงินสด</text>
-            <text x="340" y="182" font-size="8.6" fill="#FFF" text-anchor="middle" font-family="Sarabun, sans-serif">Troika · Face Pay</text>
-            <text x="340" y="195" font-size="8.6" fill="#FFF" text-anchor="middle" font-family="Sarabun, sans-serif">Mir · SBP (15 วิ)</text>
-
-            <!-- 2D Optical QR Scanner (Highlighted Green!) -->
-            <rect x="294" y="214" width="92" height="62" rx="6" fill="#1B4332" stroke="#52B788" stroke-width="2"/>
-            <text x="340" y="232" font-size="9.5" font-weight="800" fill="#95D5B2" text-anchor="middle" font-family="Sarabun, sans-serif">หัวอ่าน 2D QR</text>
-            <rect x="318" y="238" width="44" height="18" rx="3" fill="#0B1F17" stroke="#52B788" stroke-width="1"/>
-            <line x1="322" y1="247" x2="358" y2="247" stroke="#FF5252" stroke-width="1.6"/>
-            <text x="340" y="269" font-size="8.5" font-weight="700" fill="#FFF" text-anchor="middle" font-family="Sarabun, sans-serif">ยื่นส่องคูปองมือถือ</text>
-
-            <!-- KKT 54-FZ + IoT Telemetry -->
-            <rect x="294" y="286" width="92" height="72" rx="6" fill="#3D1A22" stroke="#D4AF37" stroke-width="1"/>
-            <text x="340" y="305" font-size="9.2" font-weight="800" fill="#F3D185" text-anchor="middle" font-family="Sarabun, sans-serif">KKT/OFD 54-FZ</text>
-            <text x="340" y="319" font-size="8.4" fill="#FFF" text-anchor="middle" font-family="Sarabun, sans-serif">ATOL · ใบเสร็จภาษี</text>
-            <text x="340" y="336" font-size="9.2" font-weight="800" fill="#90CAF9" text-anchor="middle" font-family="Sarabun, sans-serif">IoT Telemetry</text>
-            <text x="340" y="350" font-size="8.4" fill="#FFF" text-anchor="middle" font-family="Sarabun, sans-serif">เตือนเติมสต็อก &lt;35%</text>
-
-            <!-- Adjacent Metal Thermal Drop-Bin (Right side) -->
-            <rect x="424" y="186" width="154" height="210" rx="12" fill="#3E4650" stroke="#1E242B" stroke-width="2.5"/>
-            <rect x="434" y="196" width="134" height="32" rx="6" fill="#C62828"/>
-            <text x="501" y="216" font-size="10.5" font-weight="800" fill="#FFF" text-anchor="middle" font-family="Sarabun, sans-serif">🔥 METAL DROP-BIN</text>
-            <ellipse cx="501" cy="252" rx="34" ry="12" fill="#181C20" stroke="#D4AF37" stroke-width="1.8"/>
-            <text x="501" y="286" font-size="10.2" font-weight="800" fill="#FFF8EF" text-anchor="middle" font-family="Sarabun, sans-serif">ถังเหล็กทิ้งกระบอกร้อน</text>
-            <text x="501" y="304" font-size="9.4" fill="#D5DCE4" text-anchor="middle" font-family="Sarabun, sans-serif">รองรับกระบอก 60–90°C</text>
-            <text x="501" y="320" font-size="9.4" fill="#D5DCE4" text-anchor="middle" font-family="Sarabun, sans-serif">คู่ตัวตู้ Vending ทุกจุด</text>
-            <rect x="438" y="336" width="126" height="46" rx="7" fill="#1B4332" stroke="#52B788" stroke-width="1.2"/>
-            <text x="501" y="355" font-size="9.5" font-weight="800" fill="#95D5B2" text-anchor="middle" font-family="Sarabun, sans-serif">♻️ Closed-Loop</text>
-            <text x="501" y="371" font-size="9" fill="#FFF" text-anchor="middle" font-family="Sarabun, sans-serif">ส่ง EcoLine Group รีไซเคิล</text>
-
-            <!-- Callout Banner Above Drop-Bin -->
-            <rect x="424" y="34" width="154" height="134" rx="12" fill="#FFF" stroke="#D4AF37" stroke-width="1.6"/>
-            <text x="501" y="56" font-size="11" font-weight="800" fill="#5A1322" text-anchor="middle" font-family="Sarabun, sans-serif">📦 รอบเติมสต็อกจริง</text>
-            <text x="501" y="76" font-size="10" fill="#222" text-anchor="middle" font-family="Sarabun, sans-serif">เป้ายอดขาย: 45 ใบ/ตู้/วัน</text>
-            <text x="501" y="94" font-size="10" fill="#222" text-anchor="middle" font-family="Sarabun, sans-serif">จุเต็มตู้: ~180–240 ใบ</text>
-            <text x="501" y="112" font-size="10" font-weight="800" fill="#1D5B8B" text-anchor="middle" font-family="Sarabun, sans-serif">ขายได้ ~4–5 วัน/รอบ</text>
-            <line x1="438" y1="122" x2="564" y2="122" stroke="#E2D6C0"/>
-            <text x="501" y="140" font-size="9.6" font-weight="700" fill="#9E2130" text-anchor="middle" font-family="Sarabun, sans-serif">รถตู้ 2 คันวิ่งเติมทุก 2–4 วัน</text>
-            <text x="501" y="156" font-size="9.2" fill="#444" text-anchor="middle" font-family="Sarabun, sans-serif">พร้อมเก็บ Drop-Bin ขากลับ</text>
-          </svg>
-        </div>
-
-        <!-- Right: 2-Stage QR Redemption Flow + Real Manufacturer Spec Table -->
-        <div style="display:flex;flex-direction:column;gap:14px;">
-          <!-- 2-Stage End-to-End QR Scan & Redeem Flow -->
-          <div style="background:#FFF;border:1.5px solid var(--gold);border-radius:16px;padding:14px 16px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <strong style="font-size:16px;color:var(--burgundy);">📲 ขั้นตอนสแกนสะสมแต้ม &amp; สแกนแลกฟรีหน้าตู้ (2 จังหวะครบวงจร)</strong>
-              <span class="mono" style="font-size:11.5px;color:#2E7D32;font-weight:700;">@TeploGoMoscowBot · 2D QR</span>
-            </div>
-
-            <!-- Stage A -->
-            <div style="background:#FAF5EB;border:1px solid #E2D6C0;border-radius:12px;padding:10px 12px;margin-bottom:10px;">
-              <div style="font-size:12.5px;font-weight:800;color:var(--burgundy);margin-bottom:6px;">จังหวะที่ 1 — ซื้อหน้าตู้ 15 วิ &amp; สแกนเก็บแต้มใต้ฝาฟอยล์ (ไม่บังคับล็อกอินก่อนซื้อ)</div>
-              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12.8px;line-height:1.35;">
-                <div style="background:#FFF;border-radius:8px;padding:8px;border-left:3px solid var(--burgundy);"><strong>1. ซื้อจบ 15 วิ</strong><br>แตะ Troika / Face Pay / Mir / SBP</div>
-                <div style="background:#FFF;border-radius:8px;padding:8px;border-left:3px solid #1D5B8B;"><strong>2. ลิฟต์รับนุ่มนวล</strong><br>เลื่อนลงช่องรับ + IR เช็กของครบ</div>
-                <div style="background:#FFF;border-radius:8px;padding:8px;border-left:3px solid #B86B20;"><strong>3. บิด 90° → ลอกฝา</strong><br>รออุ่น 6–10 น. เจอ Unique QR ใต้ฟอยล์</div>
-                <div style="background:#FFF;border-radius:8px;padding:8px;border-left:3px solid #2E7D32;"><strong>4. สแกนรับ +1 แต้ม</strong><br>เข้า Telegram Mini App (ใช้ครั้งเดียว)</div>
-              </div>
-            </div>
-
-            <!-- Stage B -->
-            <div style="background:#EDF7F0;border:1.5px solid #52B788;border-radius:12px;padding:10px 12px;">
-              <div style="font-size:12.5px;font-weight:800;color:#1B4332;margin-bottom:6px;">จังหวะที่ 2 — สแกนแลกฟรี (8 ฟรี 1) / ส่วนลด 15% / เคลมซองด้านที่หน้าตู้ Vending</div>
-              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12.8px;line-height:1.35;">
-                <div style="background:#FFF;border-radius:8px;padding:8px;border-left:3px solid #2E7D32;"><strong>5. แอปออก Voucher</strong><br>ครบ 8 แต้มได้ QR ใช้ครั้งเดียว (FREE-8842)</div>
-                <div style="background:#FFF;border-radius:8px;padding:8px;border-left:3px solid #1B4332;"><strong>6. ยื่นส่อง 2D QR</strong><br>กด “ใช้คูปอง” ส่องหัวอ่านข้าง POS</div>
-                <div style="background:#FFF;border-radius:8px;padding:8px;border-left:3px solid #1D5B8B;"><strong>7. เช็ก Cloud &lt;1 วิ</strong><br>ยืนยันและตัดสิทธิ์อัตโนมัติ กันใช้ซ้ำ</div>
-                <div style="background:#FFF;border-radius:8px;padding:8px;border-left:3px solid var(--red);"><strong>8. จ่ายซุป 0 RUB</strong><br>ลิฟต์จ่ายรสที่เลือก + ใบเสร็จ KKT 54-FZ</div>
+    <div class="dialog-body" style="padding:20px 24px;font-family:var(--font-sans);">
+      <div class="vending-modal-grid">
+        <!-- Left 56%: Blender Cycles Renders + Live 360° Three.js GLB Stage -->
+        <div class="vending-stage">
+          <div class="vending-viewport">
+            <img id="vendingStageImg" src="./assets/vending_3d/vending_hero_34.png" alt="โมเดล 3D ตู้ Smart Vending และถัง Metal Drop-Bin ของ TEPLO·GO">
+            <div id="vending3dWrap" class="vending-3d-wrap" hidden>
+              <canvas id="vending3dCanvas"></canvas>
+              <div class="vending-3d-hud">
+                <span class="vending-3d-hint" id="vending3dStatus">ลากเพื่อหมุน 360° · เลื่อนลูกกลิ้งเพื่อซูม</span>
+                <button type="button" id="vending3dResetBtn" class="vending-3d-reset">รีเซ็ตมุมกล้อง</button>
               </div>
             </div>
           </div>
+          <div class="vending-stage-bar" role="group" aria-label="สลับมุมมอง 3D ตู้ Vending">
+            <button type="button" class="vending-mode-btn active" data-vending-view="hero">ภาพรวมตู้ 3/4</button>
+            <button type="button" class="vending-mode-btn" data-vending-view="cutaway">กลไกลิฟต์ &amp; ชั้นวาง</button>
+            <button type="button" class="vending-mode-btn" data-vending-view="closeup">จอ POS &amp; สแกน 2D QR</button>
+            <button type="button" class="vending-mode-btn" data-vending-view="glb">หมุนดู 3D 360°</button>
+          </div>
+        </div>
 
-          <!-- Real Russian Manufacturer Spec Comparison Table -->
-          <div style="background:#FFF;border:1.5px solid var(--stone-line);border-radius:16px;padding:14px 16px;flex:1;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong style="font-size:15.5px;color:var(--burgundy);">🏭 เทียบสเปกผู้ผลิตตู้รัสเซียจริงกับขนาดกระบอก Ø 86 × H 178 mm (~610 g)</strong>
-              <span class="mono" style="font-size:11px;color:#666;">unicum.ru · vend-shop.com</span>
+        <!-- Right 44%: 3 Summary KPIs + 3 Pure-Content Interactive Tabs -->
+        <div class="vending-content">
+          <div class="vending-kpi-strip">
+            <div class="vending-kpi primary">
+              <div class="vending-kpi-val">180–240 กระบอก</div>
+              <div class="vending-kpi-lbl">ความจุต่อ 1 ตู้</div>
             </div>
-            <table style="width:100%;border-collapse:collapse;font-size:13.2px;line-height:1.42;">
-              <thead>
-                <tr style="background:var(--burgundy);color:var(--cream);text-align:left;">
-                  <th style="padding:7px 10px;border-radius:8px 0 0 0;">สเปกสำคัญ</th>
-                  <th style="padding:7px 10px;">Indoor: Unicum Lift / VendShop SM 6367</th>
-                  <th style="padding:7px 10px;border-radius:0 8px 0 0;">Outdoor: Unicum FoodBox Street</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom:1px solid #EAE0CE;">
-                  <td style="padding:7px 10px;font-weight:700;">ขนาดตู้จริง [ผู้ผลิต]</td>
-                  <td style="padding:7px 10px;">W 960–1100 × D 800–870 × H 1830–1920 mm (~320–340 kg)</td>
-                  <td style="padding:7px 10px;">โครงกันหนาวจัด/กันทุบ Vandal-Resistant (−20°C)</td>
-                </tr>
-                <tr style="border-bottom:1px solid #EAE0CE;background:#FAF7F0;">
-                  <td style="padding:7px 10px;font-weight:700;">ชั้น &amp; การรับน้ำหนัก</td>
-                  <td style="padding:7px 10px;">ปรับได้ 6–8 ชั้น × 8 ช่อง · รับหนักสูงสุด <strong>1.5 kg/ช่อง</strong></td>
-                  <td style="padding:7px 10px;">ปรับชั้นได้เหมือนกัน + ฮีตเตอร์คุม +10–+20°C</td>
-                </tr>
-                <tr style="border-bottom:1px solid #EAE0CE;">
-                  <td style="padding:7px 10px;font-weight:700;">ความจุ TEPLO·GO [EST.]</td>
-                  <td style="padding:7px 10px;"><strong>~180–240 กระบอก</strong> (5–6 ชั้น × 6–8 ช่อง × ลึก 5–6)</td>
-                  <td style="padding:7px 10px;"><strong>~180–220 กระบอก</strong> (เผื่อฉนวนและฮีตเตอร์)</td>
-                </tr>
-                <tr style="background:#FAF7F0;">
-                  <td style="padding:7px 10px;font-weight:700;">ราคาซื้อขาด / งบครบชุด</td>
-                  <td style="padding:7px 10px;">290k–370k RUB → งบครบชุด <strong>~400k RUB × 25 ตู้</strong></td>
-                  <td style="padding:7px 10px;">500k–650k+ RUB → งบครบชุด <strong>~600k RUB × 5 ตู้</strong></td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="vending-kpi">
+              <div class="vending-kpi-val">ลิฟต์ Lift + IR</div>
+              <div class="vending-kpi-lbl">รับกระบอกนุ่มนวล</div>
+            </div>
+            <div class="vending-kpi">
+              <div class="vending-kpi-val">+10°C ถึง +20°C</div>
+              <div class="vending-kpi-lbl">ไม่แช่เย็น · ทน −20°C</div>
+            </div>
+          </div>
+
+          <div class="vending-tabs" role="tablist" aria-label="รายละเอียดตู้ Smart Vending">
+            <button type="button" class="vending-tab-btn active" role="tab" aria-selected="true" data-vending-tab="cap">ใส่ได้เท่าไหร่</button>
+            <button type="button" class="vending-tab-btn" role="tab" aria-selected="false" data-vending-tab="mech">ทำงานยังไง</button>
+            <button type="button" class="vending-tab-btn" role="tab" aria-selected="false" data-vending-tab="qr">สแกนแลก 2D QR</button>
+          </div>
+
+          <!-- Tab 1: Capacity -->
+          <div class="vending-pane" data-vending-pane="cap">
+            <div class="vending-step-row">
+              <strong>ความจุและขนาดการจัดวางภายในตู้</strong><br>
+              จัดเรียง <strong>5–6 ชั้น × 6–8 ช่อง × ลึก 5–6 กระบอก</strong> รองรับกระบอกซุปขนาด 400 ml (เส้นผ่านศูนย์กลาง 86 mm · สูง 178 mm · น้ำหนัก ~600 g)
+            </div>
+
+            <div class="vending-flavor-bar">
+              <strong style="color:var(--burgundy);">สัดส่วนการจัดเรียง 3 รสชาติในตู้</strong>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13.8px;"><span><strong>1. Classic Beef Borscht</strong> (ชั้นบน 1–2)</span><strong>40% (~75–95 ใบ)</strong></div>
+                <div class="vending-bar-track"><div style="width:40%;height:100%;background:var(--burgundy);"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13.8px;"><span><strong>2. Buckwheat &amp; Mushroom</strong> (ชั้นกลาง)</span><strong>30% (~55–70 ใบ)</strong></div>
+                <div class="vending-bar-track"><div style="width:30%;height:100%;background:#B86B20;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13.8px;"><span><strong>3. Herbal Chicken Broth</strong> (ชั้นล่าง)</span><strong>30% (~55–70 ใบ)</strong></div>
+                <div class="vending-bar-track"><div style="width:30%;height:100%;background:#C98D26;"></div></div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div style="background:#FAF6EE;border-radius:10px;padding:10px 12px;border:1px solid var(--stone-line);">
+                <strong style="color:var(--burgundy);">ตู้ภายในอาคาร (25 ตู้)</strong><br>
+                จุ <strong>180–240 กระบอก</strong><br>
+                ตั้งในสถานีรถไฟฟ้า, ออฟฟิศ, มหาวิทยาลัย, โรงเรียน, โรงพยาบาล
+              </div>
+              <div style="background:#FAF6EE;border-radius:10px;padding:10px 12px;border:1px solid var(--stone-line);">
+                <strong style="color:var(--burgundy);">ตู้ภายนอกอาคาร (5 ตู้)</strong><br>
+                จุ <strong>180–220 กระบอก</strong><br>
+                เสริมฉนวนกันหนาวและชุดฮีตเตอร์สู้ลมหนาว −20°C
+              </div>
+            </div>
+
+            <div class="vending-step-row" style="border-left-color:#1D5B8B;background:#EDF5FB;">
+              <strong>รอบเติมสต็อกอัตโนมัติ:</strong> เป้ายอดขายเฉลี่ย 45 กระบอก/ตู้/วัน ทำให้สต็อกเต็มตู้ขายได้นาน 4–5 วัน และรถตู้ 2 คันจะวิ่งเติมทุก 2–4 วันเมื่อระบบแจ้งเตือนสต็อกต่ำกว่า 35%
+            </div>
+          </div>
+
+          <!-- Tab 2: Mechanism -->
+          <div class="vending-pane" data-vending-pane="mech" hidden>
+            <div class="vending-step-row" style="border-left-color:#1D5B8B;">
+              <strong>1. ลิฟต์รับกระบอกนุ่มนวล (Motorized Lift + IR Drop-Control)</strong><br>
+              แท่นลิฟต์เลื่อนขึ้นไปรับกระบอกตรงชั้นที่เลือกแล้วค่อยๆ ลดระดับลงสู่ช่องรับแบบกันล้วง ไม่ปล่อยตกกระแทกเพื่อป้องกันแผ่นฟอยล์ใต้ฐานแตกก่อนลูกค้าบิดอุ่น พร้อมเซนเซอร์อินฟราเรดตรวจจับการจ่ายของทุกครั้ง
+            </div>
+            <div class="vending-step-row" style="border-left-color:#B86B20;">
+              <strong>2. คุมอุณหภูมิภายใน +10°C ถึง +20°C ตลอดปี</strong><br>
+              ไม่เปิดคอมเพรสเซอร์แช่เย็นเพื่อป้องกันน้ำ 45 ml แข็งตัวและรักษาความพร้อมของซองอุ่น CaO ส่วนตู้ภายนอกอาคารมีฮีตเตอร์รักษาความอบอุ่นอัตโนมัติแม้อุณหภูมิภายนอกติดลบ −20°C
+            </div>
+            <div class="vending-step-row" style="border-left-color:var(--burgundy);">
+              <strong>3. แตะจ่ายไร้เงินสดจบใน 15 วินาที + ใบเสร็จภาษี 54-FZ</strong><br>
+              รองรับบัตร Troika, สแกนหน้า Face Pay, บัตร Mir และ SBP โดยไม่บังคับล็อกอินก่อนซื้อ พร้อมออกใบเสร็จภาษีอิเล็กทรอนิกส์ผ่าน KKT/OFD อัตโนมัติทุกใบ
+            </div>
+            <div class="vending-step-row" style="border-left-color:#2E7D32;">
+              <strong>4. ติดตามสต็อกและสถานะตู้แบบเรียลไทม์ผ่าน IoT</strong><br>
+              ส่งข้อมูลยอดขายแยกรสชาติ อุณหภูมิภายในตู้ และแจ้งเตือนสถานะขัดข้องกลับศูนย์ควบคุมมอสโก เพื่อวางแผนเติมสินค้าให้ทันช่วงเช้า
+            </div>
+            <div class="vending-step-row" style="border-left-color:#3E4650;">
+              <strong>5. ถังทิ้งขยะร้อน Metal Thermal Drop-Bin คู่ตัวทุกจุด</strong><br>
+              รองรับการทิ้งกระบอกร้อนหลังทานเสร็จ (60–90°C) ได้ทันทีอย่างปลอดภัย และนำส่ง EcoLine Group เพื่อคัดแยกรีไซเคิลแบบครบวงจร
+            </div>
+          </div>
+
+          <!-- Tab 3: QR Scan & Redeem -->
+          <div class="vending-pane" data-vending-pane="qr" hidden>
+            <div class="vending-step-row" style="border-left-color:var(--burgundy);">
+              <strong>จังหวะที่ 1 — ซื้อหน้าตู้ 15 วิ &amp; สแกนเก็บแต้มใต้ฝาฟอยล์</strong>
+              <ul style="margin:6px 0 0;padding-left:20px;">
+                <li>เลือกรสชาติและแตะจ่ายผ่าน Troika / Face Pay / Mir / SBP จบใน 15 วินาที</li>
+                <li>บิดฐาน 90° รออุ่น 6–10 นาที แล้วลอกฟอยล์เปิดซด — พบ <strong>Unique QR ใช้ครั้งเดียว</strong> ใต้ฝา (กันคนเดินผ่านแอบสแกนฟรี)</li>
+                <li>สแกนเข้า Telegram Mini App (<strong>@TeploGoMoscowBot</strong>) รับทันที <strong>+1 แต้ม/กระบอก</strong></li>
+              </ul>
+            </div>
+
+            <div class="vending-step-row" style="border-left-color:#2E7D32;background:#ECF7EE;">
+              <strong>จังหวะที่ 2 — สแกนแลกฟรีหน้าตู้ (ไม่ต้องถอดถุงมือพิมพ์รหัส)</strong>
+              <ul style="margin:6px 0 0;padding-left:20px;">
+                <li>สะสมครบ <strong>8 แต้ม</strong> รับคูปองกดฟรี 1 กระบอก (หรือใช้สิทธิ์ลด 15% ช่วงเช้า / เคลมซองไม่ร้อนฟรีทันที)</li>
+                <li>กดปุ่ม <strong>“ใช้คูปอง / สแกน 2D QR”</strong> บนหน้าจอตู้ แล้วหันหน้าจอมือถือส่องที่ <strong>หัวอ่าน 2D Optical QR Scanner</strong> ข้างเครื่อง POS</li>
+                <li>ระบบตรวจสอบผ่าน Cloud ภายใน &lt; 1 วินาที ตัดสิทธิ์คูปองอัตโนมัติ แล้วให้ลิฟต์จ่ายซุปรสที่เลือกในราคา <strong>0 RUB</strong> พร้อมใบเสร็จ 54-FZ</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -3800,9 +3954,55 @@
           document.getElementById('cutawayDialog').showModal();
         });
         const openVendingBtn = document.getElementById('openVendingSpecBtn');
-        if (openVendingBtn) {
+        const vendingDlg = document.getElementById('vendingSpecDialog');
+        if (openVendingBtn && vendingDlg) {
+          const VENDING_IMGS = {
+            hero: './assets/vending_3d/vending_hero_34.png',
+            cutaway: './assets/vending_3d/vending_cutaway_lift.png',
+            closeup: './assets/vending_3d/vending_closeup_qr_pos.png',
+          };
+          const stageImg = document.getElementById('vendingStageImg');
+          const wrap3d = document.getElementById('vending3dWrap');
+          const viewBtns = Array.from(vendingDlg.querySelectorAll('[data-vending-view]'));
+          const tabBtns = Array.from(vendingDlg.querySelectorAll('[data-vending-tab]'));
+          const panes = Array.from(vendingDlg.querySelectorAll('[data-vending-pane]'));
+
+          const setVendingView = (mode) => {
+            viewBtns.forEach(b => b.classList.toggle('active', b.dataset.vendingView === mode));
+            if (mode === 'glb') {
+              if (stageImg) stageImg.hidden = true;
+              if (wrap3d) wrap3d.hidden = false;
+              if (window.initVending3DViewer) window.initVending3DViewer(true);
+            } else {
+              if (window.initVending3DViewer) window.initVending3DViewer(false);
+              if (wrap3d) wrap3d.hidden = true;
+              if (stageImg) {
+                stageImg.hidden = false;
+                if (VENDING_IMGS[mode]) stageImg.src = VENDING_IMGS[mode];
+              }
+            }
+          };
+
+          const setVendingTab = (tabKey) => {
+            tabBtns.forEach(b => {
+              const on = b.dataset.vendingTab === tabKey;
+              b.classList.toggle('active', on);
+              b.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            panes.forEach(p => { p.hidden = p.dataset.vendingPane !== tabKey; });
+            const viewMap = { cap: 'hero', mech: 'cutaway', qr: 'closeup' };
+            if (viewMap[tabKey]) setVendingView(viewMap[tabKey]);
+          };
+
+          viewBtns.forEach(b => b.addEventListener('click', () => setVendingView(b.dataset.vendingView)));
+          tabBtns.forEach(b => b.addEventListener('click', () => setVendingTab(b.dataset.vendingTab)));
+
           openVendingBtn.addEventListener('click', () => {
-            document.getElementById('vendingSpecDialog').showModal();
+            setVendingTab('cap');
+            vendingDlg.showModal();
+          });
+          vendingDlg.addEventListener('close', () => {
+            if (window.initVending3DViewer) window.initVending3DViewer(false);
           });
         }
       }
@@ -4475,10 +4675,10 @@
           stat: '15 วิ · 8 ฟรี 1', caption: 'ไม่เพิ่มคิวหน้าตู้ สแกน QR ใต้ฝาระหว่างรออุ่น 6–10 นาที'
         },
         {
-          tag: 'Q&A #3 · EVOH RETORT SHOCK, LEUCO DYE & TWO-HOUR RULE',
-          q: '3. ทำไมต้องพักตั้ง 10–14 วันหลัง Retort, แถบสี Thermochromic ใช้สารอะไร และเปิดแล้วเก็บได้กี่ชม.?',
-          a: '(1) ฆ่าเชื้อ <strong>121.1°C</strong> ทำลายสปอร์ <em>C. botulinum</em> เก็บได้ 12–24 เดือน แต่ไอน้ำจะซึมเข้าชั้น EVOH ชั่วคราว (<strong>EVOH Retort Shock</strong>) จึงต้องพักแห้ง <strong>10–14 วัน</strong> ให้ชั้นกั้นออกซิเจนคืนตัว; (2) แถบสีใช้ไมโครแคปซูล <strong>Leuco Dye + Non-BPA Developer + Phase-Change Solvent (40°C / 65°C)</strong> พิมพ์นอกกระบอก Zero Migration; (3) เปิดแล้วต้องยึด <strong>USDA Two-Hour Rule</strong> กินใน ≤2 ชม. (Danger Zone 4–60°C) หรือแช่เย็น ≤4°C ได้ 3–4 วันครับ',
-          proof: 'อ้างอิง: NIST WebBook · Foodsafety.gov (USDA) · Georg Polymer EVOH 5-Layer Spec',
+          tag: 'Q&A #3 · EVOH, LEUCO DYE, STEAM VENT & TWO-HOUR RULE',
+          q: '3. ทำไมต้องพัก 10–14 วัน, ซองอุ่นจะระเบิดไหม, แถบสีใช้สารอะไร และเปิดแล้วเก็บได้กี่ชม.?',
+          a: '(1) ฆ่าเชื้อ <strong>121.1°C</strong> เก็บได้ 12–24 เดือน แต่ต้องพักแห้ง <strong>10–14 วัน</strong> ให้ชั้น EVOH คืนตัว; (2) <strong>ความปลอดภัยปฏิกิริยา:</strong> ใช้ <strong>CaO ไร้ผง Al</strong> จึงไม่เกิดก๊าซ H₂ และออกแบบ <strong>Side-Helix Steam Vent [EST.]</strong> เปิดร่องเกลียวข้างระบายไอน้ำเมื่อบิด 90° (มีแผ่นกั้นความชื้นก่อนใช้) <em>โดยยังต้องผ่าน Pressure/Steam Test ต้นแบบจริงก่อนผลิต</em>; (3) แถบสี <strong>Leuco Dye ไร้ BPA</strong> พิมพ์นอกกระบอก; (4) เปิดแล้วกินใน ≤2 ชม. (<strong>USDA Two-Hour Rule</strong>) หรือแช่ ≤4°C ได้ 3–4 วันครับ',
+          proof: 'อ้างอิง: NIST WebBook · Foodsafety.gov (USDA) · Georg Polymer EVOH 5-Layer · [EST.] Prototype Steam/Pressure Test Required',
           img: './assets/qa_3d/qa_3.png', badge: '3D MODEL · RETORT 121.1°C & LEUCO DYE',
           stat: '121.1°C · 14 วัน · ≤2 ชม.', caption: 'ฆ่าเชื้อ Commercial Sterility + พัก EVOH คืนตัว + แถบไร้ BPA'
         },
@@ -4555,7 +4755,7 @@
         id: 1, title: 'ไส้ซอง OEM Bare CaO ไร้ Al + ถ้วยน้ำ 45 ml',
         c30: 38, thb30: '≈15.8 บ.',
         partner: 'Greltek / NPK SOTA / Kronidov',
-        desc: 'ตัดถุงซิปล็อกใหญ่ภายนอกออก (OEM Bare Insert) ลดต้นทุนเหลือ 30.2% ของ BOM และทำให้โรงงานอาหารปลอดผงเคมีแห้ง',
+        desc: 'ตัดถุงซิปล็อกใหญ่ภายนอกออก (OEM Bare Insert) ลดต้นทุนเหลือ 30.2% ของ BOM · สูตร CaO ไร้ผง Al (ไร้ก๊าซ H₂) พร้อมแผ่นกั้นความชื้นก่อนบิด',
         nodes: ['Part_06_CaO_Heater_Pouch', 'Part_07_Sawtooth_Cutter', 'Part_08_Water_And_Twist_Base'],
         camPos: [0.16, 0.01, 0.30], camTarget: [0, 0.015, 0]
       },
@@ -4571,7 +4771,7 @@
         id: 3, title: 'กระบอก PBS-Kraft + ปลอก Metro + ฐาน Twist-to-Cut',
         c30: 11, thb30: '≈5.0 บ.',
         partner: 'Formacia / PolyKap / DoEco',
-        desc: 'ทรงกระบอกตรง Ø 86×178 mm พร้อมปลอกลาย Moscow Metro และวงแหวนฟัน PP 360° ไร้เข็มโลหะ',
+        desc: 'ทรงกระบอกตรง Ø 86×178 mm พร้อมปลอก Metro, วงแหวนฟัน PP 360° ไร้เข็มโลหะ และร่องระบายไอน้ำ Side-Helix Steam Vent เมื่อบิด 90° [EST. รอ Pressure Test จริง]',
         nodes: ['Part_05_Shell_And_Sleeve', 'Part_07_Sawtooth_Cutter', 'Part_08_Water_And_Twist_Base'],
         camPos: [0.18, 0.08, 0.38], camTarget: [0, 0.08, 0]
       },
@@ -5763,6 +5963,119 @@
 
     window.teploDeck.onSlideChangeCallbacks.push(handleSlideThree);
     handleSlideThree(window.teploDeck.current || 0);
+
+    /* === SMART VENDING 360° THREE.JS GLB ORBIT VIEWER (MODAL LAZY-INIT) === */
+    (() => {
+      const wrap = document.getElementById('vending3dWrap');
+      const canvas = document.getElementById('vending3dCanvas');
+      const statusEl = document.getElementById('vending3dStatus');
+      const resetBtn = document.getElementById('vending3dResetBtn');
+      if (!wrap || !canvas) return;
+
+      let inited = false, active = false, raf = null;
+      let renderer = null, scene = null, camera = null, controls = null;
+      let defaultCamPos = new THREE.Vector3(-1.85, 1.38, 2.75);
+      let defaultTarget = new THREE.Vector3(0.0, 0.94, 0.0);
+
+      function resizeVending() {
+        if (!renderer || !camera) return;
+        const w = wrap.clientWidth || 780;
+        const h = wrap.clientHeight || 560;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+
+      function init() {
+        if (inited) return;
+        inited = true;
+        const w = wrap.clientWidth || 780;
+        const h = wrap.clientHeight || 560;
+
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        scene = new THREE.Scene();
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        pmrem.dispose();
+
+        camera = new THREE.PerspectiveCamera(40, w / h, 0.05, 30);
+        camera.position.copy(defaultCamPos);
+
+        controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.07;
+        controls.enablePan = false;
+        controls.minDistance = 1.5;
+        controls.maxDistance = 5.4;
+        controls.maxPolarAngle = Math.PI * 0.495;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.75;
+        controls.target.copy(defaultTarget);
+
+        const key = new THREE.DirectionalLight(0xFFF6E8, 1.5);
+        key.position.set(-2.5, 3.5, 3.0);
+        scene.add(key);
+        const fill = new THREE.DirectionalLight(0xE8F1FF, 0.85);
+        fill.position.set(3.0, 2.2, 2.2);
+        scene.add(fill);
+        const rim = new THREE.DirectionalLight(0xFFE0A3, 0.75);
+        rim.position.set(0.4, 2.8, -3.0);
+        scene.add(rim);
+
+        if (statusEl) statusEl.textContent = 'กำลังโหลดโมเดล 3D...';
+        new GLTFLoader().load('./assets/vending_3d/teplo_go_vending.glb', (gltf) => {
+          const root = gltf.scene;
+          scene.add(root);
+          const box = new THREE.Box3().setFromObject(root);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z);
+          defaultTarget.copy(center);
+          defaultCamPos.set(center.x - maxDim * 0.92, center.y + maxDim * 0.24, center.z + maxDim * 1.48);
+          camera.position.copy(defaultCamPos);
+          controls.target.copy(defaultTarget);
+          controls.update();
+          if (statusEl) statusEl.textContent = 'ลากเพื่อหมุน 360° · เลื่อนลูกกลิ้งเพื่อซูม';
+        }, undefined, (err) => {
+          if (statusEl) statusEl.textContent = 'โหลดโมเดล 3D ไม่สำเร็จ';
+          console.error('Vending GLB load error:', err);
+        });
+
+        window.addEventListener('resize', resizeVending);
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            camera.position.copy(defaultCamPos);
+            controls.target.copy(defaultTarget);
+            controls.update();
+          });
+        }
+      }
+
+      function tick() {
+        if (!active) { raf = null; return; }
+        raf = requestAnimationFrame(tick);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      window.initVending3DViewer = (shouldActivate) => {
+        active = !!shouldActivate;
+        if (active) {
+          init();
+          requestAnimationFrame(() => resizeVending());
+          if (!raf) raf = requestAnimationFrame(tick);
+        } else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = null;
+        }
+      };
+    })();
   </script>
 </body>
 </html>
