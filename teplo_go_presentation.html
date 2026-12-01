@@ -195,6 +195,20 @@
       outline-offset: 2px;
     }
 
+    ::selection {
+      background: rgba(217, 167, 74, 0.34);
+      color: var(--ink);
+    }
+
+    .mono, .price-tag-main, .data-table td, .vending-kpi-val, .bmc-kpi-foot {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dialog-body {
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) rgba(26, 20, 22, 0.08);
+    }
+
     /* ===========================================
        SLIDE CHROME, HEADERS, FOOTERS & REVEALS
        =========================================== */
@@ -2149,14 +2163,14 @@
               <div class="s1-eyebrow">HS 001-004 SMART CITIZEN · MOSCOW SMART CITY 2030</div>
               <h1 class="s1-h1">MOSCOW SMART CITY<br><span>× TEPLO·GO</span></h1>
               <p class="s1-sub">
-                ซุปกระบอกอุ่นร้อนในตัว <strong>400 ml</strong> ไร้ไฟฟ้า <strong>65–75°C</strong> ใน 6–10 นาที<br>
-                สร้าง<strong>โรงงาน Retort เอง + ตู้ Vending เอง 100% ในรัสเซีย</strong> เพื่อคนทำงานเช้ากลางหนาว −20°C
+                ซุปกระบอกอุ่นร้อนในตัว <strong>400 ml</strong> ไร้ไฟฟ้า หยุดร้อนพอดีที่ <strong>65–75°C</strong> ใน 6–10 นาที (ไม่ลวกปาก)<br>
+                สร้าง<strong>โรงงาน Retort เอง + ตู้ Vending เอง 100% ในรัสเซีย</strong> เพื่อคนทำงานเช้ากลางหนาว<strong>เฉลี่ย −6°C</strong>
               </p>
 
               <div class="s1-highlights reveal d2">
-                <div><strong>Twist-to-Cut 90°:</strong> บิดฐานฉีกฟอยล์เปิดห้องน้ำ ทำปฏิกิริยา CaO + H₂O ร้อนพร้อมดื่มกลางแจ้ง −20°C</div>
-                <div><strong>ซดมือเดียวบน Metro/MCD:</strong> กินแล้วทิ้ง 400 ml · ซีล Rim-Lock 360° · แถบ Leuco Dye อ่านง่ายแม้ใส่ถุงมือ</div>
-                <div><strong>Made in Russia 100%:</strong> โรงงาน MO (69M RUB) + ตู้กรรมสิทธิ์เอง 30 ตู้ทั่วกรุงมอสโก</div>
+                <div><strong>Twist-to-Cut 90°:</strong> บิดฐานฉีกฟอยล์เปิดห้องน้ำ ทำปฏิกิริยา CaO + H₂O ร้อนพร้อมดื่ม (ถึงอากาศติดลบ −20°C)</div>
+                <div><strong>ซดมือเดียวหรือใช้ช้อนพับใต้ฝา:</strong> กินแล้วทิ้งถังขยะทั่วไปได้เลย · ซีล 360° · แถบ Thermochromic อ่านง่ายแม้ใส่ถุงมือ</div>
+                <div><strong>Made in Russia 100%:</strong> โรงงาน MO (69M RUB) + ตู้กรรมสิทธิ์เอง 30 ตู้ทั่วกรุงมอสโก (229–259 RUB)</div>
               </div>
             </div>
 
@@ -2328,19 +2342,19 @@
                 <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:15px 20px;">
                   <div style="border-right:1.5px solid var(--stone-line);padding-right:16px;">
                     <div class="mono" style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:5px;">PAIN POINT (07:00–10:00 น.)</div>
-                    <ul style="margin:0;padding-left:18px;font-size:15.8px;line-height:1.48;">
-                      <li>ใส่ถุงมือหนา รีบเปลี่ยนสาย Metro/MCD ใน −20°C</li>
+                    <ul style="margin:0;padding-left:18px;font-size:15.5px;line-height:1.46;">
+                      <li>ใส่ถุงมือหนา รีบเปลี่ยนสาย Metro/MCD ในหนาวเฉลี่ย <strong>−6°C</strong> (จัดสุด −20°C)</li>
                       <li>ซุปซูเปอร์ (<em>Pyaterochka/VkusVill</em>) ต้องหิ้วไปอุ่นเอง</li>
-                      <li>ร้านซุป (<em>Teremok/Stolovaya</em>) ต้องต่อคิว ใช้ช้อน</li>
+                      <li>ร้านซุป (<em>Teremok/Stolovaya</em>) ต้องต่อคิวยาว ใช้ช้อนโต๊ะ</li>
                       <li>ไม่อยากพกกระบอกเปล่ากลับไปล้างที่ออฟฟิศ</li>
                     </ul>
                   </div>
                   <div>
                     <div class="mono" style="font-size:13px;font-weight:700;color:var(--burgundy);margin-bottom:5px;">TEPLO·GO SOLUTION (15 วิจบ!)</div>
-                    <ul style="margin:0;padding-left:18px;font-size:15.8px;line-height:1.48;">
-                      <li><strong>รุ่นเดียวจบ “กินแล้วทิ้งทั้งใบ”</strong> 400 ml เต็มอิ่ม</li>
-                      <li>กดจ่ายไร้เงินสดจบใน <strong>15 วิ</strong> · บิด 90° อุ่นระหว่างเดิน</li>
-                      <li>ชิ้นเนื้อ/ผักหั่นเต๋า <strong>≤ 6 mm</strong> ซดมือเดียวไม่ใช้ช้อน</li>
+                    <ul style="margin:0;padding-left:18px;font-size:15.5px;line-height:1.46;">
+                      <li><strong>กินแล้วทิ้งถังทั่วไปได้เลย</strong> (ไม่ต้องรอเย็น · หรือหย่อน Drop-Bin)</li>
+                      <li>กดจ่ายไร้เงินสดจบใน <strong>15 วิ</strong> · หยุดร้อนที่ <strong>65–75°C</strong> ไม่ลวกปาก</li>
+                      <li>เนื้อ/ผักหั่น <strong>6×6×6 mm</strong> ซดมือเดียว หรือเปิดใช้<strong>ช้อนพับใต้ฝา</strong></li>
                       <li>สูตร <strong>Low-Odor Metro Safe</strong> + ซีล Rim-Lock 360°</li>
                     </ul>
                   </div>
@@ -2351,22 +2365,22 @@
                     <button type="button" class="flavor-btn active" data-flavor="0">
                       <img src="./assets/soups/borscht.png" alt="Classic Beef Borscht" loading="lazy">
                       <div>
-                        <div style="font-weight:800;font-size:14.5px;line-height:1.2;">1. Beef Borscht</div>
-                        <div class="mono" style="font-size:12px;opacity:0.85;margin-top:2px;">250–300 kcal</div>
+                        <div style="font-weight:800;font-size:14.2px;line-height:1.2;">1. Beef Borscht</div>
+                        <div class="mono" style="font-size:11.8px;color:var(--gold);font-weight:700;margin-top:2px;">259 RUB · 250–300 kcal</div>
                       </div>
                     </button>
                     <button type="button" class="flavor-btn" data-flavor="1">
                       <img src="./assets/soups/buckwheat_mushroom.png" alt="Buckwheat Mushroom Soup" loading="lazy">
                       <div>
-                        <div style="font-weight:800;font-size:14.5px;line-height:1.2;">2. Buckwheat</div>
-                        <div class="mono" style="font-size:12px;opacity:0.85;margin-top:2px;">310–355 kcal</div>
+                        <div style="font-weight:800;font-size:14.2px;line-height:1.2;">2. Buckwheat</div>
+                        <div class="mono" style="font-size:11.8px;color:var(--red);font-weight:700;margin-top:2px;">249 RUB · 310–355 kcal</div>
                       </div>
                     </button>
                     <button type="button" class="flavor-btn" data-flavor="2">
                       <img src="./assets/soups/herbal_chicken.png" alt="Herbal Chicken Broth" loading="lazy">
                       <div>
-                        <div style="font-weight:800;font-size:14.5px;line-height:1.2;">3. Herbal Chicken</div>
-                        <div class="mono" style="font-size:12px;opacity:0.85;margin-top:2px;">160–195 kcal</div>
+                        <div style="font-weight:800;font-size:14.2px;line-height:1.2;">3. Herbal Chicken</div>
+                        <div class="mono" style="font-size:11.8px;color:var(--red);font-weight:700;margin-top:2px;">229 RUB · 160–195 kcal</div>
                       </div>
                     </button>
                   </div>
@@ -2375,7 +2389,7 @@
                     <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;">
                       <div>
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-                          <span style="font-size:18px;font-weight:800;color:var(--burgundy);">3 เมนูซุปรัสเซียแท้ (400 ml · หั่นเต๋า ≤ 6 mm)</span>
+                          <span style="font-size:18px;font-weight:800;color:var(--burgundy);">3 เมนูซุปรัสเซียแท้ (400 ml · หั่นเต๋า 6×6×6 mm + ช้อนพับ)</span>
                         </div>
                         <div class="mono" style="font-size:13px;color:var(--red);font-weight:700;" id="flRu">Борщ классический · เนื้อวัว FGIS Mercury</div>
                         <div style="font-size:24px;font-weight:800;color:var(--burgundy);margin:4px 0 6px;line-height:1.2;" id="flTitle">Classic Beef Borscht (บอร์ชต์เนื้อวัวรัสเซีย)</div>
@@ -2404,8 +2418,8 @@
                       <span class="mono">~400k RUB</span> = 10M RUB <span class="thb">(≈4.15 ลบ.)</span> · <strong>~180–240 ใบ/ตู้</strong>
                     </div>
                     <div style="background:rgba(255,248,239,0.1);border-radius:12px;padding:9px 12px;">
-                      <strong style="color:var(--gold);">Outdoor 5 ตู้</strong> (<em>Unicum Street + Heater</em>)<br>
-                      <span class="mono">~600k RUB</span> = 3M RUB <span class="thb">(≈1.25 ลบ.)</span> · <strong>2D QR + Lift</strong>
+                      <strong style="color:var(--gold);">Outdoor 5 ตู้</strong> (<em>Own Kiosk + Heater</em>)<br>
+                      <span class="mono">~600k RUB</span> = 3M RUB <span class="thb">(≈1.25 ลบ.)</span> · <strong>+10…+20°C 24 ชม.</strong>
                     </div>
                   </div>
                 </div>
@@ -2474,7 +2488,7 @@
                   </div>
                 </div>
 
-                <div id="s5CanvasWrap" aria-label="โมเดล 3 มิติ TEPLO·GO แยกชิ้น 8 ส่วน">
+                <div id="s5CanvasWrap" aria-label="โมเดล 3 มิติ TEPLO·GO แยกชิ้น 9 ส่วน">
                   <div id="s5LoadingMsg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:15px;color:var(--burgundy);pointer-events:none;">
                     กำลังโหลดโมเดล 3D (teplo_go.glb)…
                   </div>
@@ -2486,7 +2500,7 @@
                       Explode: <span id="s5ExplodePct">0%</span>
                     </label>
                     <input type="range" id="s5ExplodeSlider" class="s5-slider" min="0" max="100" value="0" aria-label="ปรับระยะแยกชิ้นส่วน 3D">
-                    <button type="button" class="btn btn-red" id="s5TwistBtn" style="padding:7px 16px;font-size:14px;">🔥 ลองบิดฐาน 90°</button>
+                    <button type="button" class="btn btn-red" id="s5TwistBtn" style="padding:7px 16px;font-size:14px;">🔥 บิดฐาน 90° (X-Ray)</button>
                   </div>
                   <div class="s5-ctrl-row" style="justify-content:space-between;">
                     <div style="display:flex;gap:8px;align-items:center;">
@@ -2495,7 +2509,7 @@
                       <button type="button" class="btn" id="s5ThermoWarm" style="padding:5px 12px;font-size:13px;">🔥 อุ่น (40–60°C)</button>
                       <button type="button" class="btn btn-gold" id="s5ThermoHot" style="padding:5px 12px;font-size:13px;">♨️ ร้อน (65–75°C)</button>
                     </div>
-                    <span class="mono" style="font-size:12px;color:var(--gold-soft);">คลิกรายการ BOM เพื่อซูมเจาะชิ้นส่วน 3D</span>
+                    <span class="mono" style="font-size:12px;color:var(--gold-soft);">คลิก 7 หมวด BOM ด้านขวาเพื่อซูมเจาะ 9 ชิ้น 3D</span>
                   </div>
                 </div>
               </div>
@@ -2586,8 +2600,8 @@
                     <div class="s6-step-card" id="s6Step3">
                       <div class="s6-step-num" style="background:#E52222;color:#FFF8EF;">3</div>
                       <div>
-                        <div style="font-size:18.5px;font-weight:800;color:#FFF8EF;line-height:1.25;">พร้อมดื่ม 65–75°C ซดมือเดียวบนรถไฟ (6–10 นาที)</div>
-                        <div style="font-size:14.5px;color:#F3DFB6;margin-top:3px;">แถบสีเปลี่ยนเป็นสีแดงสด · เก็บความร้อนซดได้นาน 25–30 นาทีท่ามกลางหิมะ</div>
+                        <div style="font-size:18.5px;font-weight:800;color:#FFF8EF;line-height:1.25;">หยุดความร้อนเอง 65–75°C (ไม่ลวกปาก · 6–10 นาที)</div>
+                        <div style="font-size:14.5px;color:#F3DFB6;margin-top:3px;">คุมสัดส่วน CaO พอดีน้ำ 45 ml จึงหยุดอุ่นเองที่ 65–75°C (ไม่เดือด) คนลิ้นแมวซดได้หรือใช้ช้อนพับใต้ฝาตักเป่า</div>
                       </div>
                     </div>
                   </div>
@@ -2617,7 +2631,7 @@
                       <text x="196" y="182" font-size="13.5" font-family="JetBrains Mono" font-weight="800">3–4m</text>
                       <text x="352" y="182" font-size="13.5" font-family="JetBrains Mono" font-weight="800">6–10m</text>
                     </svg>
-                    <div class="mono" style="font-size:13.5px;font-weight:700;color:var(--burgundy);background:var(--stone);padding:8px 12px;border-radius:10px;text-align:center;">CaO + H₂O → Ca(OH)₂ + 65.2 kJ/mol · ไร้ก๊าซ H₂/CO₂ · ร่อง Side-Helix Vent [EST.] (รอ Pressure Test จริง)</div>
+                    <div class="mono" style="font-size:13px;font-weight:700;color:var(--burgundy);background:var(--stone);padding:8px 12px;border-radius:10px;text-align:center;">CaO (70–80g) + H₂O (45 ml) → Self-Limiting 65–75°C ไม่เดือดเกิน · ไร้ก๊าซ H₂ [EST.]</div>
                   </div>
 
                   <div class="card-stone" style="padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
@@ -2693,12 +2707,12 @@
                   </div>
                 </div>
 
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px;color:var(--gold-soft);">
-                  <div style="background:rgba(255,248,239,0.07);border:1px solid rgba(217,167,74,0.32);border-radius:12px;padding:9px 12px;">
-                    <strong style="color:var(--gold);">⚡ Morning Rush 07:00–09:30:</strong> ลดทันที −15% (212 RUB ≈ 88 บ.)
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:var(--gold-soft);">
+                  <div style="background:rgba(255,248,239,0.07);border:1px solid rgba(217,167,74,0.32);border-radius:12px;padding:9px 11px;">
+                    <strong style="color:var(--gold);">⚡ Morning Rush 07:00–09:30:</strong> ลด −15% (195–220 RUB)<br><span style="opacity:0.85;">งบพัฒนาเว็บ/API 30 ตู้ ~600–800k (ใน 2M) + Cloud 152-FZ ~45–65k/ด.</span>
                   </div>
-                  <div style="background:rgba(255,248,239,0.07);border:1px solid rgba(217,167,74,0.32);border-radius:12px;padding:9px 12px;">
-                    <strong style="color:#4ADE80;">🛡️ เคลมซองด้าน 1 แตะ:</strong> บิดแล้วไม่ร้อนใน 3 นาที ออกคูปองกดใหม่ 0 RUB
+                  <div style="background:rgba(255,248,239,0.07);border:1px solid rgba(217,167,74,0.32);border-radius:12px;padding:9px 11px;">
+                    <strong style="color:#4ADE80;">💬 Official Customer Service:</strong> พบซองปัญหาติดต่อ <strong>@TeploGoSupport</strong> / <strong>VK</strong> แอดมินตรวจ Lot ดูแล (กันทุจริต)
                   </div>
                 </div>
 
@@ -2709,7 +2723,7 @@
                   </div>
                   <div style="display:grid;grid-template-columns:1fr 1fr 96px;gap:10px;">
                     <button type="button" class="btn" id="loyaltyMorningBtn" style="font-size:14px;padding:9px 10px;">⚡ Morning −15%</button>
-                    <button type="button" class="btn" id="loyaltyClaimBtn" style="font-size:14px;padding:9px 10px;">🛡️ เคลมซองด้านฟรี</button>
+                    <button type="button" class="btn" id="loyaltySupportBtn" style="font-size:13.5px;padding:9px 10px;">💬 ศูนย์ดูแลลูกค้า</button>
                     <button type="button" class="btn" id="loyaltyResetBtn" style="font-size:14px;padding:9px 10px;">รีเซ็ต</button>
                   </div>
                 </div>
@@ -2771,8 +2785,8 @@
                     <circle cx="26" cy="26" r="15" fill="#5A1422"/>
                     <text x="26" y="31.5" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="15">1</text>
                     <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#5A1422">ขั้นตอนที่ 1 · 90 m²</text>
-                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">รับวัตถุดิบ FGIS Mercury</text>
-                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">Miratorg / Cherkizovo (≤4°C)</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16" font-weight="800" fill="#1A1416">รับเข้า &amp; ใบตรวจ 4 ชนิด</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13" fill="#524347">FGIS Mercury · EAC · Lab Lot</text>
                   </g>
 
                   <g class="cad-zone" data-zone="1" transform="translate(288,54)">
@@ -2781,8 +2795,8 @@
                     <circle cx="26" cy="26" r="15" fill="#5A1422"/>
                     <text x="26" y="31.5" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="15">2</text>
                     <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#5A1422">ขั้นตอนที่ 2 · 100 m²</text>
-                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ล้าง &amp; หั่นเต๋า ≤ 6 mm</text>
-                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">แยกโซนดิบ SanPiN ชัดเจน</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16" font-weight="800" fill="#1A1416">3D Dicer เต๋า 6×6×6 mm</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13" fill="#524347">500–1,200 kg/ชม. (จบใน ~1 ชม.)</text>
                   </g>
 
                   <g class="cad-zone" data-zone="2" transform="translate(548,54)">
@@ -2791,8 +2805,8 @@
                     <circle cx="26" cy="26" r="15" fill="#5A1422"/>
                     <text x="26" y="31.5" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="15">3</text>
                     <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#5A1422">ขั้นตอนที่ 3 · 100 m²</text>
-                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ต้มซุป 3 สูตร Low-Odor</text>
-                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">หม้อต้มไอน้ำ 400 ml / ถ้วย</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16" font-weight="800" fill="#1A1416">Pre-Cook 70–80% + Metal</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13" fill="#524347">กันเนื้อเละก่อนนึ่ง Retort</text>
                   </g>
 
                   <g class="cad-zone" data-zone="3" transform="translate(808,54)">
@@ -2801,8 +2815,8 @@
                     <circle cx="26" cy="26" r="15" fill="#5A1422"/>
                     <text x="26" y="31.5" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="15">4</text>
                     <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#5A1422">ขั้นตอนที่ 4 · 95 m²</text>
-                    <text x="121" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">บรรจุ &amp; พิมพ์ Unique QR</text>
-                    <text x="121" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">1,000–3,000 ถ้วย/ชม. อัตโนมัติ</text>
+                    <text x="121" y="188" text-anchor="middle" font-family="Sarabun" font-size="16" font-weight="800" fill="#1A1416">Hot-Fill + เลเซอร์ QR บนฟอยล์</text>
+                    <text x="121" y="208" text-anchor="middle" font-family="Sarabun" font-size="13" fill="#524347">ไล่อากาศ N₂ · ทนนึ่ง 121.1°C</text>
                   </g>
 
                   <!-- Bottom Row (Serpentine S-Curve Right -> Left: 5 -> 6 -> 7 -> 8) -->
@@ -2812,8 +2826,8 @@
                     <circle cx="26" cy="26" r="15" fill="#D91E2A"/>
                     <text x="26" y="31.5" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="15">5</text>
                     <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#D91E2A">ขั้นตอนที่ 5 · 110 m²</text>
-                    <text x="121" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ฆ่าเชื้อ PLC Retort 121.1°C</text>
-                    <text x="121" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">อยู่ได้ 12–24 เดือน ไร้สารกันบูด</text>
+                    <text x="121" y="188" text-anchor="middle" font-family="Sarabun" font-size="16" font-weight="800" fill="#1A1416">PLC Overpressure Retort</text>
+                    <text x="121" y="208" text-anchor="middle" font-family="Sarabun" font-size="13" fill="#524347">121.1°C (45–60m) + ตรวจเชื้อ 7d</text>
                   </g>
 
                   <g class="cad-zone" data-zone="5" transform="translate(548,306)">
@@ -2822,8 +2836,8 @@
                     <circle cx="26" cy="26" r="15" fill="#D97706"/>
                     <text x="26" y="31.5" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="15">6</text>
                     <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#92400E">ขั้นตอนที่ 6 · 120 m²</text>
-                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">พัก EVOH Retort Shock 14 วัน</text>
-                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">คายไอน้ำ กั้นออกซิเจนคืนตัว 100%</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16" font-weight="800" fill="#1A1416">พัก EVOH 14d + Quarantine</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13" fill="#524347">กักตรวจผลแล็บ Lot Release</text>
                   </g>
 
                   <g class="cad-zone" data-zone="6" transform="translate(288,306)">
@@ -2832,8 +2846,8 @@
                     <circle cx="26" cy="26" r="15" fill="#5A1422"/>
                     <text x="26" y="31.5" text-anchor="middle" fill="#D9A74A" font-family="JetBrains Mono" font-weight="800" font-size="15">7</text>
                     <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#5A1422">ขั้นตอนที่ 7 · 95 m²</text>
-                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">ประกอบ OEM БНП &amp; ฐานบิด</text>
-                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">โซนแห้ง 100% (โรงงานปลอดผง)</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16" font-weight="800" fill="#1A1416">Dry &lt;40% RH + ช้อนพับ</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13" fill="#524347">ประกอบ CaO + Checkweigher</text>
                   </g>
 
                   <g class="cad-zone" data-zone="7" transform="translate(28,306)">
@@ -2842,8 +2856,8 @@
                     <circle cx="26" cy="26" r="15" fill="#2D7A4F"/>
                     <text x="26" y="31.5" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-weight="800" font-size="15">8</text>
                     <text x="48" y="31" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1E5F3A">ขั้นตอนที่ 8 · 90 m²</text>
-                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16.5" font-weight="800" fill="#1A1416">แพ็กลัง 24 ชิ้น &amp; ขึ้นตู้ Dock</text>
-                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13.5" fill="#524347">Zero Cold-Chain เข้า Hub มอสโก</text>
+                    <text x="118" y="188" text-anchor="middle" font-family="Sarabun" font-size="16" font-weight="800" fill="#1A1416">Final QC &amp; Container Dock</text>
+                    <text x="118" y="208" text-anchor="middle" font-family="Sarabun" font-size="13" fill="#524347">แพ็กลัง 24 · ROP 16,200 ชิ้น</text>
                   </g>
 
                   <!-- Layer 1: SanPiN One-Way S-Curve Process Arrows -->
@@ -2911,31 +2925,34 @@
                       <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:7.2%;height:100%;background:#2D7A4F;border-radius:999px;"></div></div>
                     </div>
                     <div style="display:flex;flex-direction:column;gap:6px;">
-                      <div style="display:flex;justify-content:space-between;"><span><strong>5. ใบอนุญาต 5 หน่วยงาน &amp; IT</strong></span><strong class="mono">2M <span class="thb">(2.9% · ≈0.83 ลบ.)</span></strong></div>
+                      <div style="display:flex;justify-content:space-between;"><span><strong>5. ใบอนุญาต + พัฒนาเว็บ QR &amp; IT</strong></span><strong class="mono">2M <span class="thb">(2.9% · ≈0.83 ลบ.)</span></strong></div>
                       <div style="height:10px;border-radius:999px;background:var(--stone);overflow:hidden;"><div style="width:4%;height:100%;background:#0284C7;border-radius:999px;"></div></div>
                     </div>
                   </div>
 
-                  <div class="card-stone" style="padding:13px 16px;font-size:16px;line-height:1.48;border-left:4px solid var(--gold);">
-                    <strong style="color:var(--burgundy);">ต้นทุนผลิตตรง (BOM):</strong> <strong>126 RUB (≈52 บ.)/กระบอก</strong> ประหยัดกว่าจ้าง Co-Pack (134 RUB) เดือนละ ~324,000 RUB ที่ยอด 40,500 ชิ้น/ด.
+                  <div class="card-stone" style="padding:13px 16px;font-size:15.5px;line-height:1.48;border-left:4px solid var(--gold);">
+                    <strong style="color:var(--burgundy);">BOM โรงงานเอง: 126 RUB (≈52 บ.)/ใบ</strong> (ถูกกว่า Co-Pack 8 RUB) · งบ IT 2M รวมพัฒนาเว็บ/API 30 ตู้ ~600–800k + Cloud รัสเซีย 152-FZ (~45–65k/ด. ใน OpEx)
                   </div>
 
                   <div class="card-burgundy" style="padding:18px 20px;font-size:17px;line-height:1.55;">
-                    <strong style="color:var(--gold);">กำลังผลิต:</strong> 30,000–50,000 กระบอก/เดือน · พนักงานกะละเพียง <strong>10 คน</strong> ด้วยเครื่องบรรจุอัตโนมัติ (แก้ปัญหาขาดแคลนแรงงานรัสเซีย &lt;3%)
+                    <strong style="color:var(--gold);">กำลังผลิต:</strong> 30,000–50,000 กระบอก/เดือน · พนักงานกะละเพียง <strong>10 คน</strong> ด้วยเครื่องบรรจุอัตโนมัติ + เครื่องหั่น 3D Dicer (แก้ปัญหาแรงงาน &lt;3%)
                   </div>
                 </div>
 
-                <div class="card" id="s7SidePermits" style="flex:1;display:none;flex-direction:column;justify-content:space-between;padding:20px 22px;gap:10px;">
+                <div class="card" id="s7SidePermits" style="flex:1;display:none;flex-direction:column;justify-content:space-between;padding:18px 22px;gap:8px;">
                   <div>
-                    <div class="mono" style="font-size:13.5px;color:var(--red);font-weight:800;">RUSSIAN PERMITS · 6–18 MONTHS</div>
-                    <h3 style="margin:4px 0 0 0;font-size:25px;color:var(--burgundy);">ใบอนุญาตบังคับ 5 หน่วยงานรัสเซีย</h3>
+                    <div class="mono" style="font-size:13px;color:var(--red);font-weight:800;">RUSSIAN PERMITS · 6–18 MONTHS (3 PARALLEL PHASES)</div>
+                    <h3 style="margin:3px 0 0 0;font-size:23px;color:var(--burgundy);">ไทม์ไลน์ขอใบอนุญาต 6–18 เดือน (ทำคู่ขนาน 3 เฟส)</h3>
                   </div>
-                  <div style="display:flex;flex-direction:column;gap:10px;flex:1;font-size:16px;line-height:1.48;">
-                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:12px 15px;border-left:4px solid var(--red);"><div><strong>1. MChS (ดับเพลิง):</strong> ตรวจสปริงเกลอร์/ทางหนีไฟ/หม้อไอน้ำ · ฝ่าฝืนปรับ 300k–400k RUB <span class="thb">(≈125k–166k บ.)</span> หรือปิด 90 วัน</div></div>
-                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:12px 15px;border-left:4px solid var(--burgundy);"><div><strong>2. Rospotrebnadzor (SanPiN):</strong> แยกโซนดิบ-สุกทางเดียว 100% &amp; สุ่มตรวจแล็บจุลชีววิทยา</div></div>
-                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:12px 15px;border-left:4px solid var(--gold);"><div><strong>3. HACCP (TR CU 021):</strong> คุมจุดวิกฤต CCP-2 Retort 121.1°C &amp; พัก EVOH 14 วัน</div></div>
-                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:12px 15px;border-left:4px solid #2D7A4F;"><div><strong>4. Rosselkhoznadzor (FGIS Mercury):</strong> บังคับใบสัตวแพทย์อิเล็กทรอนิกส์เนื้อวัว/ไก่ทุกกะ</div></div>
-                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:12px 15px;border-left:4px solid #0284C7;"><div><strong>5. แล็บ EAC (Rostest / Sercons):</strong> ตรวจ 3 รสชาติ ออกตรา EAC ≥ 5 มม. ตาม TR CU 022/2011</div></div>
+                  <div style="background:rgba(90,20,34,0.08);border:1.5px solid var(--gold);border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.45;color:var(--ink);">
+                    <strong>ด. 1–6:</strong> ออกแบบผัง SanPiN/MChS + ก่อสร้าง · <strong>ด. 6–12:</strong> ตรวจอาคารจริง MChS/Rospotrebnadzor + ขึ้นทะเบียน FGIS &amp; HACCP · <strong>ด. 12–18:</strong> ทดลองผลิตส่งแล็บ <em>Rostest/Sercons</em> ออกตรา EAC
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;flex:1;font-size:15px;line-height:1.42;">
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:9px 13px;border-left:4px solid var(--red);"><div><strong>1. MChS (ดับเพลิง):</strong> ตรวจสปริงเกลอร์/ทางหนีไฟ/หม้อไอน้ำ · ฝ่าฝืนปรับ 300k–400k RUB หรือปิด 90 วัน</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:9px 13px;border-left:4px solid var(--burgundy);"><div><strong>2. Rospotrebnadzor (SanPiN):</strong> ตรวจแยกโซนดิบ-สุกทางเดียว &amp; สุ่มตรวจแล็บจุลชีววิทยา</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:9px 13px;border-left:4px solid var(--gold);"><div><strong>3. HACCP (TR CU 021):</strong> คุมจุดวิกฤต CCP-2 Retort 121.1°C &amp; Quarantine EVOH 14 วัน</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:9px 13px;border-left:4px solid #2D7A4F;"><div><strong>4. Rosselkhoznadzor (FGIS Mercury):</strong> ยืนยันใบสัตวแพทย์อิเล็กทรอนิกส์เนื้อ/ไก่ทุก Lot</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:9px 13px;border-left:4px solid #0284C7;"><div><strong>5. แล็บ EAC (Rostest / Sercons):</strong> ทดสอบสูตรจริง 3 รสชาติ ออกตรา EAC ≥ 5 มม. (TR CU 022)</div></div>
                   </div>
                 </div>
               </div>
@@ -3146,41 +3163,41 @@
                   <article class="bmc-cell" style="grid-column:3;grid-row:1 / span 2;">
                     <span class="bmc-cell-title">2. VALUE PROPOSITIONS</span>
                     <div class="bmc-cell-body">
-                      <div><strong>ร้อนเอง 65–75°C ใน 6–10 นาที</strong> แค่บิดฐาน Twist-to-Cut 90°<br><br>• <strong>400 ml</strong> กินแล้วทิ้งทั้งใบ ซดมือเดียวไม่ใช้ช้อน<br>• ซีล Rim-Lock 360° + สูตร Low-Odor Metro Safe<br>• แถบ Leuco Dye อ่านง่ายแม้ใส่ถุงมือหนา<br>• สะสม QR ใต้ฝา 8 ฟรี 1 + เคลมซองด้านฟรี</div>
-                      <div class="bmc-kpi-foot">ΔH° = −65.2 kJ/mol · ZERO PLUG</div>
+                      <div><strong>หยุดร้อนเองที่ 65–75°C (ไม่ลวกปาก)</strong> ใน 6–10 นาที แค่บิด 90°<br><br>• <strong>400 ml</strong> ทิ้งถังขยะทั่วไปได้เลย · ซดมือเดียวหรือใช้<strong>ช้อนพับใต้ฝา</strong><br>• ซีล Rim-Lock 360° + สูตร Low-Odor Metro Safe<br>• แถบ Leuco Dye อ่านง่ายแม้ใส่ถุงมือหนา<br>• สะสม QR ใต้ฝา 8 ฟรี 1 + ลดเช้า −15%</div>
+                      <div class="bmc-kpi-foot">SELF-LIMITING 65–75°C · ZERO PLUG</div>
                     </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:4;grid-row:1;">
                     <span class="bmc-cell-title">4. RELATIONSHIPS</span>
                     <div class="bmc-cell-body">
-                      <div>Unique QR ใต้ฝาฟอยล์ (8 ฟรี 1 + ลดเช้า 10–15%) · ซื้อหน้าตู้จบ 15 วิ ไม่ต้องล็อกอิน · เคลมซองด้านฟรี 1 แตะ</div>
-                      <div class="bmc-kpi-foot">TELEGRAM MINI APP · 15s CHECKOUT</div>
+                      <div>Unique QR ใต้ฝาฟอยล์ (8 ฟรี 1 + ลดเช้า 10–15%) · ซื้อจบ 15 วิ · <strong>Official Customer Service (@TeploGoSupport / VK)</strong> แอดมินตรวจ Lot ช่วยเหลือทันที</div>
+                      <div class="bmc-kpi-foot">TELEGRAM MINI APP · HUMAN LOT CHECK</div>
                     </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:4;grid-row:2;">
                     <span class="bmc-cell-title">3. CHANNELS</span>
                     <div class="bmc-cell-body">
-                      <div>ตู้ Vending ของเรา 100% (30 ตู้ ใน 6 ทำเลมอสโก + Outdoor Street Kiosk) + Telegram Mini App</div>
-                      <div class="bmc-kpi-foot">INDOOR 25 + OUTDOOR 5 · IOT</div>
+                      <div>ตู้ Vending ของเรา 100% (30 ตู้ ใน 6 ทำเลมอสโก + ซุ้ม <strong>Own Kiosks</strong> กันหนาว) + Telegram Mini App / Web 152-FZ</div>
+                      <div class="bmc-kpi-foot">INDOOR 25 + OUTDOOR KIOSK 5</div>
                     </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:5;grid-row:1 / span 2;">
                     <span class="bmc-cell-title">1. SEGMENTS</span>
                     <div class="bmc-cell-body">
-                      <div><strong>กลุ่มหลัก (65–70%):</strong> พนักงานออฟฟิศช่วงเช้า (07:00–10:00 น.) ในอากาศ −20°C<br><br><strong>กลุ่มรอง (30–35%):</strong> นศ.มหาวิทยาลัย, นร.มัธยม, บุคลากร/ญาติใน รพ. 24 ชม., ผู้โดยสารสถานีขนส่ง</div>
+                      <div><strong>กลุ่มหลัก (65–70%):</strong> พนักงานออฟฟิศช่วงเช้า (07:00–10:00 น.) ในอากาศเฉลี่ย −6°C (จัดสุด −20°C)<br><br><strong>กลุ่มรอง (30–35%):</strong> นศ.มหาวิทยาลัย, นร.มัธยม, บุคลากร/ญาติใน รพ. 24 ชม., ผู้โดยสารสถานีขนส่ง</div>
                       <div class="bmc-kpi-foot">TARGET: 40,500 CUPS / MONTH</div>
                     </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:1 / span 2;grid-row:3;">
                     <span class="bmc-cell-title">9. COST STRUCTURE</span>
                     <div class="bmc-cell-body">
-                      <div>CapEx <strong>88M RUB (≈36.52 ลบ.)</strong> · BOM โรงงานเอง <strong>126 RUB (≈52 บ.)</strong> · OpEx 2.155M RUB/ด. (≈894.3k บ.) · <strong>CIT 25%</strong></div>
+                      <div>CapEx <strong>88M RUB (≈36.52 ลบ.)</strong> รวมเว็บ QR ~600–800k ในงบ IT 2M · BOM <strong>126 RUB</strong> · OpEx 2.155M/ด. รวม Cloud 152-FZ ~45–65k/ด. · <strong>CIT 25%</strong></div>
                     </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:3 / span 3;grid-row:3;">
                     <span class="bmc-cell-title">5. REVENUE STREAMS</span>
                     <div class="bmc-cell-body">
-                      <div>ปลีกหน้าตู้ <strong>229–259 RUB (≈95–107 บ.)</strong> เฉลี่ย 249 RUB (สุทธิหลังแต้ม ~237 RUB ≈ 98 บ.) · 40,500 ชิ้น/ด. → รายได้สุทธิ <strong>~9.60M RUB (≈3.98 ลบ.)/ด.</strong> · กำไรสุทธิหลัง CIT <strong>1.76M RUB (≈728.5k บ.)/ด.</strong></div>
+                      <div>3 ราคาหน้าตู้: <strong>Borscht 259 · Buckwheat 249 · Chicken 229 RUB</strong> (≈95–107 บ. · สุทธิหลังแต้ม ~237 RUB) · 40,500 ใบ/ด. → รายได้สุทธิ <strong>~9.60M</strong> · กำไรหลัง CIT <strong>1.76M RUB/ด.</strong></div>
                     </div>
                   </article>
                 </div>
@@ -3318,8 +3335,12 @@
                   </div>
                 </div>
 
-                <div style="background:rgba(26,20,22,0.58);padding:16px 18px;border-radius:14px;font-size:16.8px;line-height:1.52;color:var(--gold-soft);border:1.5px solid rgba(217,167,74,0.42);">
-                  <strong>4 แผนรับมือ:</strong> (1) <em>Phase-In</em> เริ่ม Co-Pack 4.6M ก่อน · (2) อาคาร Modular ในนิคมขายต่อง่าย · (3) เครื่องบรรจุอัตโนมัติ + ตู้ IoT ลดคน · (4) คำนวณ CIT 25% ไว้ครบแล้ว
+                <div style="background:rgba(26,20,22,0.62);padding:14px 16px;border-radius:14px;font-size:15.2px;line-height:1.5;color:var(--gold-soft);border:1.5px solid rgba(217,167,74,0.45);">
+                  <strong style="color:var(--gold);display:block;margin-bottom:4px;">🛡️ 4 แผนรับมือเชิงโครงสร้าง (ลดความเสี่ยงก่อนและหลังลงทุน):</strong>
+                  <div><strong>1) Phase-In:</strong> เริ่มจ้าง Co-Pack + 10 ตู้ (4.6M RUB คืนทุน 9.2 ด.) พิสูจน์ยอดจริงก่อนลง 88M</div>
+                  <div><strong>2) Exit Liquidity:</strong> ซื้ออาคาร Modular ในนิคม <em>PNK / Radius</em> ที่ขายต่อเป็นโกดังทั่วไปได้คล่อง</div>
+                  <div><strong>3) Automation + IoT:</strong> เครื่องบรรจุ/3D Dicer + ตู้ IoT ลดคนเหลือ 10 คน/กะ ลดความเสี่ยงขาดแรงงาน</div>
+                  <div><strong>4) Pre-Audit ครบ:</strong> หัก CIT 25% ในโมเดลแล้ว + จ้าง <em>Rostest/Sercons</em> ตรวจผัง SanPiN/MChS ก่อนสร้าง</div>
                 </div>
               </article>
 
@@ -3335,18 +3356,18 @@
 
                 <div style="display:flex;flex-direction:column;gap:14px;flex:1;font-size:18px;line-height:1.54;">
                   <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:16px 18px;border-left:5px solid #2D7A4F;">
-                    <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 1 · วัสดุชีวภาพย่อยสลายได้</strong><br>เปลือก <strong>PBS-Kraft</strong> + ฝา <strong>CPLA</strong> ทนร้อน 90–100°C+ จากผู้ผลิตรัสเซีย (<em>Formacia / PolyKap / DoEco</em>)</div>
+                    <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 1 · วัสดุชีวภาพย่อยสลายได้</strong><br>กระบอก <strong>PBS-Kraft</strong> + ฝา <strong>CPLA</strong> + ช้อนพับชีวภาพ ทนร้อน 90–100°C+ จากผู้ผลิตรัสเซีย (<em>Formacia / PolyKap / DoEco</em>)</div>
                   </div>
                   <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:16px 18px;border-left:5px solid #2D7A4F;">
                     <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 2 · Zero Cold-Chain 100%</strong><br>ขนส่งด้วยตู้ Container แห้งในประเทศ ไม่ใช้รถห้องเย็นและไม่กินไฟแช่แข็ง ลดคาร์บอนตลอดสาย</div>
                   </div>
                   <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:16px 18px;border-left:5px solid #2D7A4F;">
-                    <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 3 · Metal Thermal Drop-Bin</strong><br>ถังบุโลหะทนร้อนข้างตู้ทุกจุด ทิ้งกระบอกร้อน 60–90°C ได้ทันที แล้วรถตู้เก็บส่ง <strong>EcoLine Group</strong> รีไซเคิล Closed-Loop</div>
+                    <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 3 · Metal Thermal Drop-Bin</strong><br>ถังบุโลหะข้างตู้ทุกจุด + เชื่อมระบบขยะแยกถังสีฟ้า/เทาในมอสโก ส่ง <strong>EcoLine Group</strong> รีไซเคิล Closed-Loop</div>
                   </div>
                 </div>
 
-                <div style="font-size:16px;font-weight:700;color:var(--burgundy);background:rgba(217,167,74,0.16);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;">
-                  ⚠️ หากทิ้งถังสาธารณะทั่วไป: รอเย็น 30 นาที และห้ามเทผง Ca(OH)₂ ลงท่อระบายน้ำ
+                <div style="font-size:15.2px;font-weight:700;color:#1E5F3A;background:rgba(45,122,79,0.12);border:1.5px solid #2D7A4F;border-radius:12px;padding:11px 14px;line-height:1.45;">
+                  ♻️ ทิ้งถังขยะทั่วไป/ถังคัดแยกได้เลย ไม่ต้องรอหายร้อน (ปฏิกิริยาหยุดแล้วและกระบอก 2 ชั้นกันร้อนไม่ติดไฟ · ห้ามเทผงลงท่อน้ำ)
                 </div>
               </article>
 
@@ -3362,19 +3383,19 @@
 
                 <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;flex:1;">
                   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
-                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">1. รู้เท่าทัน</strong><div style="font-size:12.5px;color:var(--ink-muted);">EAC / 2-Hr Rule</div></div>
-                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">2. รับผิดชอบ</strong><div style="font-size:12.5px;color:var(--ink-muted);">Drop-Bin / Low-Odor</div></div>
-                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">3. มีส่วนร่วม</strong><div style="font-size:12.5px;color:var(--ink-muted);">QR โหวตเมนู</div></div>
+                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">1. เทคโนโลยี</strong><div style="font-size:12.5px;color:var(--ink-muted);">Troika · IoT · QR</div></div>
+                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">2. ความรู้</strong><div style="font-size:12.5px;color:var(--ink-muted);">65–75°C · 2-Hr · EAC</div></div>
+                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">3. ความรับผิดชอบ</strong><div style="font-size:12.5px;color:var(--ink-muted);">แยกทิ้ง · Low-Odor</div></div>
                   </div>
 
-                  <ul style="margin:0;padding-left:22px;font-size:18px;line-height:1.62;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;">
-                    <li><strong>ความรู้เท่าทัน:</strong> ตรวจฉลาก <em>EAC (TR CU 022)</em>, วิธีพก +10…+20°C และกฎ <strong>USDA Two-Hour Rule</strong></li>
-                    <li><strong>รับผิดชอบสังคม:</strong> สูตร Low-Odor + ฝา Rim-Lock กันหกใน Metro + ทิ้งลง Metal Drop-Bin</li>
-                    <li><strong>Bottom-up Active Citizen:</strong> สแกน QR โหวตเมนูใหม่และจุดวางตู้ใหม่</li>
+                  <ul style="margin:0;padding-left:20px;font-size:16.8px;line-height:1.54;flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;">
+                    <li><strong>1. เทคโนโลยี (Smart Access):</strong> จ่าย Troika/Face Pay 15 วิ + แถบสี Leuco Dye วัดความร้อน + ตู้ IoT คุมอุณหภูมิ +10…+20°C</li>
+                    <li><strong>2. ความรู้ (Food &amp; Chem Literacy):</strong> เข้าใจกลไกหยุดร้อน 65–75°C ไม่ลวกปาก, อ่านฉลาก EAC และกินใน ≤2 ชม. (<em>USDA Two-Hour Rule</em>)</li>
+                    <li><strong>3. ความรับผิดชอบ (Civic Duty):</strong> ซดสูตร Low-Odor ใน Metro ไม่รบกวนผู้อื่น + ทิ้งลงถังคัดแยก/Drop-Bin &amp; โหวตรสผ่านเพจ</li>
                   </ul>
 
-                  <div class="card-stone" style="padding:14px 16px;font-size:17px;line-height:1.55;border-left:4px solid var(--burgundy);">
-                    <strong>HCD (ISO 9241):</strong> ออกแบบเพื่อมือใส่ถุงมือใน −20°C<br>
+                  <div class="card-stone" style="padding:12px 16px;font-size:16px;line-height:1.5;border-left:4px solid var(--burgundy);">
+                    <strong>HCD (ISO 9241):</strong> ออกแบบเพื่อมือใส่ถุงมือในหนาวเฉลี่ย −6°C (จัดสุด −20°C)<br>
                     <strong>CSV (Porter &amp; Kramer):</strong> สร้างงานโรงงานและเกษตรกรรัสเซีย 100%
                   </div>
                 </div>
@@ -3501,14 +3522,12 @@
 
           <footer class="slide-footer">
             <div class="cite-links">
-              <span>References:</span>
+              <span>Contact [จำลอง]:</span>
+              <span>TG @TeploGoSupport · VK vk.com/teplogo_moscow · support@teplo-go.ru</span>
+              <span>·</span>
               <a href="https://www.mos.ru/en/" target="_blank" rel="noopener">mos.ru/en</a>
               <span>·</span>
-              <a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener">NIST Chemistry</a>
-              <span>·</span>
               <a href="https://www.nalog.gov.ru" target="_blank" rel="noopener">nalog.gov.ru</a>
-              <span>·</span>
-              <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">sdgs.un.org</a>
             </div>
             <div class="slide-num-tag">11 / 14 · 5 GROUP MEMBERS</div>
           </footer>
@@ -3589,9 +3608,9 @@
                 <tr><td style="padding:12px 14px;">1</td><td style="padding:12px 16px;">ไส้ซอง OEM Bare CaO ไร้ Al + ถ้วยน้ำ 45 ml ปิดฟอยล์ขึงตึง</td><td class="mono" style="padding:12px;">20%</td><td class="mono" style="padding:12px 14px;">45 RUB (≈18.7 บ.)</td><td class="mono" style="padding:12px 14px;"><strong>38 RUB (≈15.8 บ.)</strong></td><td style="padding:12px 16px;">Greltek / NPK SOTA / Kronidov</td></tr>
                 <tr><td style="padding:12px 14px;">2</td><td style="padding:12px 16px;">ถ้วยแข็ง PP/EVOH/PP 128 mm (400 ml) + ฟอยล์ Unique QR</td><td class="mono" style="padding:12px;">20%</td><td class="mono" style="padding:12px 14px;">24 RUB (≈10.0 บ.)</td><td class="mono" style="padding:12px 14px;"><strong>19 RUB (≈8.0 บ.)</strong></td><td style="padding:12px 16px;">Georg Polymer</td></tr>
                 <tr><td style="padding:12px 14px;">3</td><td style="padding:12px 16px;">กระบอก PBS-Kraft + ปลอก Metro + ฐาน Twist-to-Cut PP</td><td class="mono" style="padding:12px;">20%</td><td class="mono" style="padding:12px 14px;">14 RUB (≈6.0 บ.)</td><td class="mono" style="padding:12px 14px;"><strong>11 RUB (≈5.0 บ.)</strong></td><td style="padding:12px 16px;">Formacia / PolyKap / DoEco</td></tr>
-                <tr><td style="padding:12px 14px;">4</td><td style="padding:12px 16px;">ฝา Flush-Fit CPLA 12 mm (Cool-Sip) + แหวน Rim-Lock</td><td class="mono" style="padding:12px;">20%</td><td class="mono" style="padding:12px 14px;">8 RUB (≈3.3 บ.)</td><td class="mono" style="padding:12px 14px;"><strong>6 RUB (≈2.5 บ.)</strong></td><td style="padding:12px 16px;">Formacia / PolyKap / DoEco</td></tr>
+                <tr><td style="padding:12px 14px;">4</td><td style="padding:12px 16px;">ฝา Flush-Fit CPLA 12 mm + ช้อนพับชีวภาพ + แหวน Rim-Lock</td><td class="mono" style="padding:12px;">20%</td><td class="mono" style="padding:12px 14px;">8 RUB (≈3.3 บ.)</td><td class="mono" style="padding:12px 14px;"><strong>6 RUB (≈2.5 บ.)</strong></td><td style="padding:12px 16px;">Formacia / PolyKap / DoEco</td></tr>
                 <tr><td style="padding:12px 14px;">5</td><td style="padding:12px 16px;">สติกเกอร์ Leuco Dye Thermochromic + ฉลาก EAC</td><td class="mono" style="padding:12px;">20%</td><td class="mono" style="padding:12px 14px;">4 RUB (≈1.7 บ.)</td><td class="mono" style="padding:12px 14px;"><strong>3 RUB (≈1.2 บ.)</strong></td><td style="padding:12px 16px;">Rostest / Sercons (ตรวจรับรอง)</td></tr>
-                <tr><td style="padding:12px 14px;">6</td><td style="padding:12px 16px;">วัตถุดิบซุปรัสเซีย 400 g (เนื้อ/ไก่ FGIS Mercury, ผัก)</td><td class="mono" style="padding:12px;">10%</td><td class="mono" style="padding:12px 14px;">39 RUB (≈16.2 บ.)</td><td class="mono" style="padding:12px 14px;"><strong>35 RUB (≈14.5 บ.)</strong></td><td style="padding:12px 16px;">ABH Miratorg / Cherkizovo Group</td></tr>
+                <tr><td style="padding:12px 14px;">6</td><td style="padding:12px 16px;">วัตถุดิบซุปรัสเซีย 400 g (เนื้อ/ไก่ FGIS Mercury, หั่น 6×6×6 mm)</td><td class="mono" style="padding:12px;">10%</td><td class="mono" style="padding:12px 14px;">39 RUB (≈16.2 บ.)</td><td class="mono" style="padding:12px 14px;"><strong>35 RUB (≈14.5 บ.)</strong></td><td style="padding:12px 16px;">ABH Miratorg / Cherkizovo Group</td></tr>
                 <tr><td style="padding:12px 14px;">7</td><td style="padding:12px 16px;">ผลิตตรงในโรงงาน (Retort + พัก EVOH 14d + ลัง + Container)</td><td class="mono" style="padding:12px;">20%</td><td class="mono" style="padding:12px 14px;">18 RUB (≈7.5 บ.)</td><td class="mono" style="padding:12px 14px;"><strong>14 RUB (≈5.8 บ.)</strong></td><td style="padding:12px 16px;">TEPLO·GO + Delovye Linii / FESCO</td></tr>
                 <tr class="total-row">
                   <td style="padding:13px 14px;">✓</td>
@@ -3614,7 +3633,7 @@
               <div class="card-stone" style="padding:18px 24px;border-left:5px solid var(--gold);display:flex;flex-direction:column;justify-content:center;">
                 <div class="mono" style="font-size:18px;color:var(--burgundy);font-weight:800;letter-spacing:0.03em;">2. EVOH RETORT SHOCK (10–14 วัน)</div>
                 <p style="margin:10px 0 0 0;font-size:21.5px;line-height:1.52;">
-                  ไอน้ำแรงดันสูงทำให้ชั้น EVOH อมความชื้นชั่วคราว (OTR เพิ่ม) → ต้อง <strong>พักแห้ง 10–14 วัน</strong> ให้ชั้นกั้นออกซิเจนคืนตัว 100% ก่อนแพ็กลงตู้
+                  ไอน้ำแรงดันสูงทำให้ชั้น EVOH อมความชื้นชั่วคราว → ต้อง<strong>พักแห้ง 10–14 วัน</strong> (Quarantine Hold) ให้ชั้นกั้นออกซิเจนคืนสภาพ 100%
                 </p>
               </div>
               <div class="card-stone" style="padding:18px 24px;border-left:5px solid var(--red);display:flex;flex-direction:column;justify-content:center;">
@@ -3673,10 +3692,15 @@
                     <tr><td style="padding:14px;font-weight:700;">3. วัตถุดิบสด</td><td style="padding:14px;"><strong>ABH Miratorg / Cherkizovo Group</strong></td><td style="padding:14px;">เนื้อวัว/ไก่ FGIS Mercury</td></tr>
                     <tr><td style="padding:14px;font-weight:700;">4. ถ้วย &amp; กระบอก</td><td style="padding:14px;"><strong>Georg Polymer / Formacia / PolyKap / DoEco</strong></td><td style="padding:14px;">ถ้วย PP/EVOH/PP + PBS/CPLA</td></tr>
                     <tr><td style="padding:14px;font-weight:700;">5. ซองความร้อน</td><td style="padding:14px;"><strong>Greltek / NPK SOTA / Kronidov</strong></td><td style="padding:14px;">OEM Bare CaO 38 RUB</td></tr>
-                    <tr><td style="padding:14px;font-weight:700;">6. คอนเทนเนอร์</td><td style="padding:14px;"><strong>Delovye Linii / TransContainer / FESCO</strong></td><td style="padding:14px;">รถ 20ft/40ft MO→มอสโก</td></tr>
-                    <tr><td style="padding:14px;font-weight:700;">7. แล็บ &amp; รีไซเคิล</td><td style="padding:14px;"><strong>Rostest / Sercons / EcoLine Group</strong></td><td style="padding:14px;">EAC/HACCP &amp; Closed-Loop</td></tr>
+                    <tr><td style="padding:11px 14px;font-weight:700;">6. คอนเทนเนอร์</td><td style="padding:11px 14px;"><strong>Delovye Linii / TransContainer / FESCO</strong></td><td style="padding:11px 14px;">รถ 20ft/40ft MO→มอสโก</td></tr>
+                    <tr><td style="padding:11px 14px;font-weight:700;">7. แล็บ &amp; รีไซเคิล</td><td style="padding:11px 14px;"><strong>Rostest / Sercons / EcoLine Group</strong></td><td style="padding:11px 14px;">EAC/HACCP &amp; Closed-Loop</td></tr>
+                    <tr><td style="padding:11px 14px;font-weight:700;">8. Cloud 152-FZ</td><td style="padding:11px 14px;"><strong>Yandex Cloud / Selectel (RU)</strong></td><td style="padding:11px 14px;">Server Web QR (~45–65k/ด.)</td></tr>
                   </tbody>
                 </table>
+                <div style="margin-top:12px;background:var(--burgundy);color:var(--cream);border:1.5px solid var(--gold);border-radius:12px;padding:11px 16px;font-size:14.2px;line-height:1.45;">
+                  <strong style="color:var(--gold);">📞 Official Customer Service &amp; ช่องทางติดต่อ [จำลอง]:</strong>
+                  Telegram: <span class="mono">@TeploGoSupport</span> · VK: <span class="mono">vk.com/teplogo_moscow</span> · Email: <span class="mono">support@teplo-go.ru</span> · Hotline: <span class="mono">+7 (495) 000-00-00</span>
+                </div>
               </div>
             </div>
           </div>
@@ -3857,7 +3881,7 @@
             <div class="vending-step-row" style="border-left-color:#2E7D32;background:#ECF7EE;">
               <strong>จังหวะที่ 2 — สแกนแลกฟรีหน้าตู้ (ไม่ต้องถอดถุงมือพิมพ์รหัส)</strong>
               <ul style="margin:6px 0 0;padding-left:20px;">
-                <li>สะสมครบ <strong>8 แต้ม</strong> รับคูปองกดฟรี 1 กระบอก (หรือใช้สิทธิ์ลด 15% ช่วงเช้า / เคลมซองไม่ร้อนฟรีทันที)</li>
+                <li>สะสมครบ <strong>8 แต้ม</strong> รับคูปองกดฟรี 1 กระบอก (หรือใช้สิทธิ์ลด 15% ช่วงเช้า · หากซองมีปัญหาติดต่อ Official Customer Service <strong>@TeploGoSupport</strong> ตรวจ Lot ดูแลให้ทันที)</li>
                 <li>กดปุ่ม <strong>“ใช้คูปอง / สแกน 2D QR”</strong> บนหน้าจอตู้ แล้วหันหน้าจอมือถือส่องที่ <strong>หัวอ่าน 2D Optical QR Scanner</strong> ข้างเครื่อง POS</li>
                 <li>ระบบตรวจสอบผ่าน Cloud ภายใน &lt; 1 วินาที ตัดสิทธิ์คูปองอัตโนมัติ แล้วให้ลิฟต์จ่ายซุปรสที่เลือกในราคา <strong>0 RUB</strong> พร้อมใบเสร็จ 54-FZ</li>
               </ul>
@@ -4218,12 +4242,12 @@
         {
           id: 3, name: 'Smart Living', th: 'คุณภาพชีวิตอัจฉริยะ (เด่นอันดับ 3)',
           bg: './assets/moscow/winter.jpg', model: './assets/pillars_3d/pillar_3.png',
-          proof: 'ระบบสาธารณสุขดิจิทัล EMIAS (เวชระเบียน นัดหมอ ใบสั่งยาออนไลน์ทั่วเมือง) + โครงสร้างพื้นฐานรับมือฤดูหนาวจัด −3°C ถึง −20°C นาน 5 เดือน',
-          link: 'เชื่อม TEPLO·GO: ซุปร้อน 65–75°C ซดมือเดียวไม่ใช้ช้อน + แถบสี Thermochromic อ่านได้แม้ใส่ถุงมือหนา',
+          proof: 'ระบบสาธารณสุขดิจิทัล EMIAS (เวชระเบียน นัดหมอ ใบสั่งยาออนไลน์ทั่วเมือง) + โครงสร้างพื้นฐานรับมือฤดูหนาวเฉลี่ย −6°C (จัดสุด −20°C) นาน 5 เดือน',
+          link: 'เชื่อม TEPLO·GO: หยุดความร้อนเองที่ 65–75°C (ไม่ลวกปาก) ซดมือเดียวหรือใช้ช้อนพับใต้ฝา + แถบ Thermochromic อ่านผ่านถุงมือ',
           kpis: [
-            { v: '−20°C', t: 'ฤดูหนาวมอสโกยาวนาน 5 เดือน + EMIAS', c: '#38BDF8' },
+            { v: 'เฉลี่ย −6°C', t: 'หนาว 5 เดือน (จัดสุด −20°C) + EMIAS', c: '#38BDF8' },
             { v: '6–10m', t: 'คายความร้อน ΔH° = −65.2 kJ/mol ไร้ไฟ', c: '#F59E0B' },
-            { v: '65–75°C', t: 'ซุปพร้อมซดมือเดียว อ่านสีผ่านถุงมือ', c: '#F87171' }
+            { v: '65–75°C', t: 'หยุดร้อนอัตโนมัติ ซด/ช้อนพับได้ไม่ลวกปาก', c: '#F87171' }
           ]
         },
         {
@@ -4315,24 +4339,24 @@
     (() => {
       const FLAVORS = [
         {
-          ru: 'Борщ классический · เนื้อวัว FGIS Mercury (ABH Miratorg)',
+          ru: 'Борщ классический · ราคา 259 RUB (≈107 บ.) · เนื้อวัว FGIS Mercury',
           title: 'Classic Beef Borscht (บอร์ชต์เนื้อวัวรัสเซีย)',
-          desc: 'ซุปบีทรูทสูตรต้นตำรับมอสโก กลิ่นละมุน Low-Odor สำหรับพื้นที่ปิด เนื้อวัวและผักหั่นเต๋า ≤ 6 mm ซดผ่านปาก Cool-Sip ได้มือเดียวไม่ต้องใช้ช้อน',
-          macros: 'ปริมาณ: 400 ml (~400 g)\nพลังงาน: 250–300 kcal\nโปรตีน ~16g · คาร์บ ~23g\nไขมัน ~11g · ไร้สารกันบูด',
+          desc: 'ซุปบีทรูทสูตรต้นตำรับมอสโก กลิ่นละมุน Low-Odor สำหรับพื้นที่ปิด เนื้อวัวและผักหั่นเต๋า 6×6×6 mm ซดมือเดียวหรือเปิดฝาใช้ช้อนพับชีวภาพใต้ฝาตักกินได้',
+          macros: 'ราคาปลีก: 259 RUB (≈107 บ.) · 400 ml\nพลังงาน: 250–300 kcal · โปรตีน ~16g\nคาร์บ ~23g · ไขมัน ~11g · ไร้สารกันบูด',
           img: './assets/soups/borscht.png'
         },
         {
-          ru: 'Гречневый суп с грибами · บัควีตและเห็ดป่ารัสเซีย',
+          ru: 'Гречневый суп с грибами · ราคา 249 RUB (≈103 บ.) · บัควีตและเห็ดป่า',
           title: 'Creamy Buckwheat & Wild Mushroom (ครีมบัควีตเห็ดป่า)',
-          desc: 'ซุปครีมเข้มข้นจากธัญพืชบัควีตและเห็ดป่าท้องถิ่นรัสเซีย ให้พลังงานสูง อิ่มท้องยาวนานสำหรับพนักงานเช้าและนักศึกษากลางอากาศติดลบ',
-          macros: 'ปริมาณ: 400 ml (~400 g)\nพลังงาน: 310–355 kcal\nโปรตีน ~10g · คาร์บ ~37g\nไขมัน ~14g · ไร้สารกันบูด',
+          desc: 'ซุปครีมเข้มข้นจากธัญพืชบัควีตและเห็ดป่าท้องถิ่นรัสเซีย ให้พลังงานสูง อิ่มท้องยาวนาน เลือกยกซดหรือกางช้อนพับใต้ฝาตักรับประทานได้สะดวก',
+          macros: 'ราคาปลีก: 249 RUB (≈103 บ.) · 400 ml\nพลังงาน: 310–355 kcal · โปรตีน ~10g\nคาร์บ ~37g · ไขมัน ~14g · ไร้สารกันบูด',
           img: './assets/soups/buckwheat_mushroom.png'
         },
         {
-          ru: 'Куриный бульон с травами · เนื้อไก่ FGIS Mercury (Cherkizovo)',
+          ru: 'Куриный бульон с травами · ราคา 229 RUB (≈95 บ.) · เนื้อไก่ FGIS Mercury',
           title: 'Herbal Chicken Broth (ซุปไก่สมุนไพรรัสเซีย)',
           desc: 'น้ำซุปไก่ใสหอมสมุนไพร ย่อยง่าย โปรตีนสูง ไขมันต่ำ เหมาะสำหรับมื้อเช้าเบาๆ นักเรียนมัธยม และผู้ป่วย/ญาติในโรงพยาบาลตลอด 24 ชม.',
-          macros: 'ปริมาณ: 400 ml (~400 g)\nพลังงาน: 160–195 kcal\nโปรตีน ~18g · คาร์บ ~9g\nไขมัน ~6g · ไร้สารกันบูด',
+          macros: 'ราคาปลีก: 229 RUB (≈95 บ.) · 400 ml\nพลังงาน: 160–195 kcal · โปรตีน ~18g\nคาร์บ ~9g · ไขมัน ~6g · ไร้สารกันบูด',
           img: './assets/soups/herbal_chicken.png'
         }
       ];
@@ -4379,8 +4403,8 @@
         },
         {
           title: '6. โรงพยาบาล 24 ชม. & Own Kiosks', count: '4 ตู้',
-          img: './assets/moscow/hospital.jpg', cap: 'ศูนย์การแพทย์ 24 ชม. & ซุ้ม Outdoor Kiosk กันหนาว',
-          desc: 'บุคลากรทางการแพทย์/ญาติผู้ป่วยต้องการซุปร้อนสะอาด 24 ชม. + ซุ้ม Outdoor Street Kiosk กันหนาวจัดของบริษัทเอง'
+          img: './assets/moscow/hospital.jpg', cap: 'ศูนย์การแพทย์ 24 ชม. & ซุ้ม Own Kiosks กันหนาวกรรมสิทธิ์บริษัทเอง',
+          desc: 'ตู้กรรมสิทธิ์บริษัทเองตั้งในซุ้มกันหนาว Weatherproof Kiosk + ป้ายไฟพร้อมฮีตเตอร์คุมอุณหภูมิ +10…+20°C บริเวณหน้า รพ./สถานีขนส่ง ไม่ผ่านตัวกลาง ขายได้ 24 ชม. ทนลมหนาว −20°C'
         }
       ];
       const locGrid = document.getElementById('locGrid');
@@ -4460,13 +4484,13 @@
           }
           return;
         }
-        if (customMode === 'claim') {
-          vTitle.textContent = 'DEFECTIVE PACK GUARANTEE (1-TAP CLAIM)';
-          vPrice.innerHTML = 'เคลมซองด้านฟรี! 249 RUB <span class="thb">(≈103 บ.)</span> → 0 RUB';
-          vSub.textContent = 'หากบิด 90° แล้วไม่ร้อนใน 3 นาที ระบบออกคูปองกดกระบอกใหม่ทันที';
-          vCode.innerHTML = 'CLAIM OK<br>0 RUB';
+        if (customMode === 'support') {
+          vTitle.textContent = 'OFFICIAL CUSTOMER SERVICE (HUMAN LOT CHECK)';
+          vPrice.innerHTML = 'ติดต่อเพจ/แอดมินตรวจ Lot (งดเคลมอัตโนมัติกันทุจริต)';
+          vSub.textContent = 'TG: @TeploGoSupport · VK: vk.com/teplogo_moscow · support@teplo-go.ru · +7 (495) 000-00-00 [จำลอง]';
+          vCode.innerHTML = 'SUPPORT<br>24H LOT';
           if (miniQrMount) {
-            miniQrMount.innerHTML = generateQrSvg('https://t.me/TeploGoMoscowBot?start=CLAIM_FREE', 80);
+            miniQrMount.innerHTML = generateQrSvg('https://t.me/TeploGoSupport', 80);
             miniQrMount.style.opacity = '1';
           }
           return;
@@ -4477,7 +4501,7 @@
           document.getElementById('loyaltyStatusMsg').textContent = 'ปลดล็อกคูปองแลกซุปฟรี 1 กระบอกที่หน้าตู้ Vending ทันที!';
           vTitle.textContent = 'FREE SOUP VOUCHER (8 FREE 1)';
           vPrice.innerHTML = '249 RUB <span class="thb">(≈103 บ.)</span> → <span style="color:var(--red);">0 RUB ฟรี!</span>';
-          vSub.textContent = 'สแกนคิวอาร์ที่ตู้ Unicum / VendShop ของ TEPLO·GO ทุกทำเล';
+          vSub.textContent = 'สแกนคิวอาร์ที่ตู้ Unicum / VendShop · เว็บพัฒนา ~600k–800k + Cloud รัสเซีย 152-FZ';
           vCode.innerHTML = 'FREE-8842<br>0 RUB';
           if (miniQrMount) {
             miniQrMount.innerHTML = generateQrSvg('https://t.me/TeploGoMoscowBot?start=FREE8842', 80);
@@ -4488,7 +4512,7 @@
           document.getElementById('loyaltyStatusMsg').textContent = `อีก ${8 - stamps} กระบอก รับซุปฟรี 1 กระบอก (249 RUB ≈ 103 บ.)`;
           vTitle.textContent = 'REWARD PROGRESS (8 FREE 1)';
           vPrice.innerHTML = `สะสม ${stamps}/8 แต้ม เพื่อปลดล็อกซุปฟรี 249 RUB <span class="thb">(≈103 บ.)</span>`;
-          vSub.textContent = 'ต้นทุนสิทธิ์ QR เฉลี่ย ~12 RUB (≈5 บ./กระบอก · ~5% ของราคาขาย)';
+          vSub.textContent = 'สิทธิพิเศษQR ~12 RUB/ชิ้น · Server รัสเซีย Yandex Cloud / Selectel (152-FZ)';
           vCode.innerHTML = `PROGRESS<br>${stamps} / 8`;
           if (miniQrMount) {
             miniQrMount.innerHTML = generateQrSvg(`https://t.me/TeploGoMoscowBot?pts=${stamps}`, 80);
@@ -4514,7 +4538,7 @@
         }, 420);
       });
       document.getElementById('loyaltyMorningBtn').addEventListener('click', () => { stopAuto(); renderLoyalty('morning'); });
-      document.getElementById('loyaltyClaimBtn').addEventListener('click', () => { stopAuto(); renderLoyalty('claim'); });
+      document.getElementById('loyaltySupportBtn').addEventListener('click', () => { stopAuto(); renderLoyalty('support'); });
       document.getElementById('loyaltyResetBtn').addEventListener('click', () => { stopAuto(); stamps = 0; renderLoyalty(); });
       renderLoyalty();
     })();
@@ -4561,14 +4585,14 @@
       bindLayer('layerStaffBtn', 'cadLayerStaff');
 
       const ZONES = [
-        '<strong>ขั้นตอนที่ 1 รับวัตถุดิบ (90 m²):</strong> ตรวจใบสัตวแพทย์อิเล็กทรอนิกส์ <em>FGIS Mercury</em> ทุกกะ (Miratorg / Cherkizovo) · CCP-1 คุมอุณหภูมิ ≤4°C · พนักงาน 1 คน',
-        '<strong>ขั้นตอนที่ 2 ล้าง-หั่นเต๋า ≤6 mm (100 m²):</strong> แยกโซนดิบตามกฎ <em>SanPiN</em> หั่นเนื้อและผักเต๋า ≤6 mm เพื่อให้ซดผ่านปาก Cool-Sip ได้โดยไม่ใช้ช้อน · 2 คน',
-        '<strong>ขั้นตอนที่ 3 ต้มซุป 3 สูตร (100 m²):</strong> หม้อต้มสเตนเลสระบบไอน้ำ สูตร Low-Odor Metro Safe ปริมาณ 400 ml/ถ้วย · พนักงาน 2 คน',
-        '<strong>ขั้นตอนที่ 4 บรรจุ &amp; พิมพ์ Unique QR (95 m²):</strong> เครื่องบรรจุอัตโนมัติ 1,000–3,000 ถ้วย/ชม. ซีลฟอยล์และยิง Dynamic QR ใต้ฝาฟอยล์ · 1 คน (Auto)',
-        '<strong>ขั้นตอนที่ 5 ฆ่าเชื้อ Retort 121.1°C (110 m²):</strong> หม้อ PLC Retort 2 เครื่อง ทำลายสปอร์ <em>C. botulinum</em> (CCP-2) เก็บอุณหภูมิห้องได้ 12–24 เดือน',
-        '<strong>ขั้นตอนที่ 6 พัก EVOH Retort Shock 14 วัน (120 m²):</strong> <strong>CCP-3</strong> พักแห้ง 10–14 วันให้ชั้น EVOH คายไอน้ำและกั้นออกซิเจน 100%',
-        '<strong>ขั้นตอนที่ 7 ประกอบ OEM Bare БНП &amp; ฐานบิด (95 m²):</strong> โซนแห้ง 100% ประกอบไส้ซอง CaO สำเร็จรูปจาก Greltek/NPK SOTA (โรงงานปลอดผงเคมี) · 2 คน',
-        '<strong>ขั้นตอนที่ 8 แพ็กลัง 24 ชิ้น &amp; Container Dock (90 m²):</strong> โหลดขึ้นตู้ Container แห้ง 20ft/40ft (Delovye Linii / TransContainer) ส่งเข้าคลังกลางมอสโก · 1 คน'
+        '<strong>1. รับวัตถุดิบ &amp; ใบตรวจ 4 ชนิด (90 m²):</strong> ตรวจ 4 เอกสาร (<em>FGIS Mercury</em> เนื้อ/ไก่, <em>Declaration EAC TR CU 021</em>, <em>Phytosanitary</em> ผัก/บัควีต, ผลแล็บจุลินทรีย์/โลหะหนัก) + ลง Lot · แยกห้องเย็น ≤4°C และคลังแห้ง (1 คน)',
+        '<strong>2. แยกโซนดิบ &amp; Industrial 3D Dicer 6×6×6 mm (100 m²):</strong> แยกไลน์เนื้อ (≤12°C)–ผักตาม SanPiN · เครื่องหั่น 3D Dicer (<em>Treif/Foodlogistik</em> 500–1,200 kg/ชม.) หั่นปริมาณ 250–380 kg/วัน เสร็จใน <strong>~1 ชม./กะ</strong> (2 คน)',
+        '<strong>3. Pre-Cook 70–80% &amp; Metal Detector (100 m²):</strong> ต้มกึ่งสุก 70–80% (กันเนื้อ/ผักเละเมื่อเข้า Retort) + ปรุง Low-Odor ผ่านเครื่องตรวจจับโลหะ CCP ก่อนบรรจุ (2 คน)',
+        '<strong>4. Hot-Fill 400 ml &amp; ยิงเลเซอร์ Unique QR (95 m²):</strong> ไล่อากาศ N₂/ไอน้ำ ซีลฟอยล์ ตรวจรอยซีล + ยิงเลเซอร์ QR บนฟอยล์ (ทน 121.1°C ไม่ใช้หมึก ปิดทับด้วยฝา CPLA ในขั้น 7) · 1,000–3,000 ถ้วย/ชม. (1 คน)',
+        '<strong>5. Overpressure Retort 121.1°C &amp; Lab 7 วัน (110 m²):</strong> หม้อนึ่ง Overpressure Air-Steam (45–60 นาที/รอบ, F₀ ≥ 3 นาที กันถ้วยบวม) หล่อเย็นน้ำปลอดเชื้อ + สุ่มบ่ม <em>Incubation Test 7 วัน</em>',
+        '<strong>6. พัก EVOH 14 วัน &amp; Quarantine Hold (120 m²):</strong> <strong>CCP-3</strong> พักแห้ง 20–25°C, RH &lt;50% นาน 10–14 วันให้ชั้นกั้นออกซิเจนคืนสภาพ 100% กักรอผลแล็บ <em>Lot Release</em> ก่อนส่งต่อ',
+        '<strong>7. โซนแห้ง &lt;40% RH + ช้อนพับใต้ฝา (95 m²):</strong> แยกผนังทึบ 100% ประกอบกระบอก PBS-Kraft + ซอง OEM CaO + ฐานบิด + ฝา CPLA พร้อมซองช้อนพับ + Checkweigher (560–610 g) + แถบ Thermochromic &amp; Lot/EXP (2 คน)',
+        '<strong>8. Final QC Release &amp; Container Dock (90 m²):</strong> อนุมัติ Final QA บรรจุลัง 24 ชิ้น โหลดขึ้นตู้แห้ง 20ft/40ft (Zero Cold-Chain · <strong>ROP 16,200 ชิ้น</strong>) ส่ง Hub มอสโก (1 คน)'
       ];
       const zEls = Array.from(document.querySelectorAll('.cad-zone'));
       const setZone = (i) => {
@@ -4669,8 +4693,8 @@
         {
           tag: 'Q&A #2 · DISPOSABLE LOYALTY & QUEUE FRICTION',
           q: '2. สินค้ากินแล้วทิ้งจะสร้าง Loyalty ยังไง และการสแกน QR จะทำให้หน้าตู้ Vending คิวยาวไหม?',
-          a: 'หน้าตู้ยังคงกดซื้อและจ่ายผ่าน <em>Troika / Face Pay / Mir</em> จบใน <strong>15 วินาที</strong> ไม่บังคับล็อกอินก่อนซื้อครับ แต่เราพิมพ์ <strong>Unique QR Code ใช้ครั้งเดียวไว้ใต้ฝาฟอยล์</strong> (กันคนเดินผ่านแอบสแกนฟรี) ลูกค้าจะสแกนระหว่าง <strong>รออุ่น 6–10 นาที</strong> เพื่อสะสม 8 แต้มฟรี 1 กระบอก (249 RUB ≈ 103 บ. → 0 RUB) + ลดเช้า 10–15% และใช้เคลมซองด้านฟรี 1 แตะครับ',
-          proof: 'อ้างอิง: ระบบ Unique QR Value→Loyalty ใต้ฝาฟอยล์ & Telegram Mini App',
+          a: 'หน้าตู้ยังคงกดซื้อและจ่ายผ่าน <em>Troika / Face Pay / Mir</em> จบใน <strong>15 วินาที</strong> ไม่บังคับล็อกอินก่อนซื้อครับ เราใช้เลเซอร์ยิง <strong>Unique QR Code ใช้ครั้งเดียวบนฟอยล์ใต้ฝา CPLA</strong> ลูกค้าสแกนระหว่าง <strong>รออุ่น 6–10 นาที</strong> เพื่อสะสม 8 แต้มฟรี 1 กระบอก + ลดเช้า −15% (งบพัฒนาเว็บ ~600k–800k ในงบ IT 2M + Cloud 152-FZ ~45–65k/ด.) ส่วนกรณีซองมีปัญหา ให้ติดต่อ <strong>Official Customer Service (@TeploGoSupport / VK)</strong> แอดมินตรวจ Lot ดูแลแทนการกดเคลมเอง เพื่อกันการทุจริตครับ',
+          proof: 'อ้างอิง: ระบบ Unique QR บนฟอยล์, Telegram Mini App & Official Customer Service',
           img: './assets/qa_3d/qa_2.png', badge: '3D MODEL · UNIQUE QR UNDER FOIL',
           stat: '15 วิ · 8 ฟรี 1', caption: 'ไม่เพิ่มคิวหน้าตู้ สแกน QR ใต้ฝาระหว่างรออุ่น 6–10 นาที'
         },
@@ -4740,14 +4764,15 @@
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     const EXPLODE_MAP = {
-      Part_01_Lid_CPLA: 0.115,
-      Part_02_Silicone_Gasket: 0.088,
-      Part_03_QR_Foil_Seal: 0.062,
-      Part_04_Soup_And_Cup: 0.028,
+      Part_01_Lid_CPLA: 0.132,
+      Part_01B_Folding_Spoon: 0.102,
+      Part_02_Silicone_Gasket: 0.080,
+      Part_03_QR_Foil_Seal: 0.056,
+      Part_04_Soup_And_Cup: 0.025,
       Part_05_Shell_And_Sleeve: 0.0,
-      Part_06_CaO_Heater_Pouch: -0.042,
-      Part_07_Sawtooth_Cutter: -0.072,
-      Part_08_Water_And_Twist_Base: -0.110
+      Part_06_CaO_Heater_Pouch: -0.045,
+      Part_07_Sawtooth_Cutter: -0.075,
+      Part_08_Water_And_Twist_Base: -0.112
     };
 
     const BOM_PARTS = [
@@ -4755,49 +4780,49 @@
         id: 1, title: 'ไส้ซอง OEM Bare CaO ไร้ Al + ถ้วยน้ำ 45 ml',
         c30: 38, thb30: '≈15.8 บ.',
         partner: 'Greltek / NPK SOTA / Kronidov',
-        desc: 'ตัดถุงซิปล็อกใหญ่ภายนอกออก (OEM Bare Insert) ลดต้นทุนเหลือ 30.2% ของ BOM · สูตร CaO ไร้ผง Al (ไร้ก๊าซ H₂) พร้อมแผ่นกั้นความชื้นก่อนบิด',
+        desc: 'ตัดถุงซิปล็อกใหญ่ภายนอกออก เหลือ 30.2% ของ BOM · สูตร CaO ไร้ผง Al (ไร้ก๊าซ H₂) คุมปริมาณพอดีน้ำ 45 ml ให้หยุดคายความร้อนเอง (Self-Limiting) ที่ 65–75°C ไม่เดือดลวกปากคนลิ้นแมว',
         nodes: ['Part_06_CaO_Heater_Pouch', 'Part_07_Sawtooth_Cutter', 'Part_08_Water_And_Twist_Base'],
-        camPos: [0.16, 0.01, 0.30], camTarget: [0, 0.015, 0]
+        focusDir: [0.16, 0.28, 0.94]
       },
       {
         id: 2, title: 'ถ้วยแข็ง PP/EVOH/PP 128 mm (400 ml) + ฟอยล์ QR',
         c30: 19, thb30: '≈8.0 บ.',
         partner: 'Georg Polymer (Russia)',
-        desc: 'โครงสร้างกั้นออกซิเจน 5 ชั้น ฆ่าเชื้อ 121.1°C (พัก EVOH 14 วัน) พิมพ์ Unique QR ใต้ฟอยล์ Easy-Peel',
+        desc: 'โครงสร้างกั้นออกซิเจน 5 ชั้น ฆ่าเชื้อ 121.1°C (พัก EVOH 14 วันให้ชั้นกั้นคืนตัว) ยิงเลเซอร์ Unique QR ใต้ฟอยล์ Easy-Peel',
         nodes: ['Part_03_QR_Foil_Seal', 'Part_04_Soup_And_Cup'],
-        camPos: [0.15, 0.17, 0.30], camTarget: [0, 0.125, 0]
+        focusDir: [0.18, 0.44, 0.88]
       },
       {
         id: 3, title: 'กระบอก PBS-Kraft + ปลอก Metro + ฐาน Twist-to-Cut',
         c30: 11, thb30: '≈5.0 บ.',
         partner: 'Formacia / PolyKap / DoEco',
-        desc: 'ทรงกระบอกตรง Ø 86×178 mm พร้อมปลอก Metro, วงแหวนฟัน PP 360° ไร้เข็มโลหะ และร่องระบายไอน้ำ Side-Helix Steam Vent เมื่อบิด 90° [EST. รอ Pressure Test จริง]',
+        desc: 'กระบอกตรง Ø 86×178 mm พร้อมปลอก Metro, วงแหวนฟัน PP 360° และ Side-Helix Steam Vent [EST. รอ Pressure Test จริง] อุ่นมือ ทิ้งถังขยะทั่วไปหรือ Drop-Bin ได้ทันทีหลังกินจบ',
         nodes: ['Part_05_Shell_And_Sleeve', 'Part_07_Sawtooth_Cutter', 'Part_08_Water_And_Twist_Base'],
-        camPos: [0.18, 0.08, 0.38], camTarget: [0, 0.08, 0]
+        focusDir: [0.20, 0.22, 0.95]
       },
       {
-        id: 4, title: 'ฝา Flush-Fit CPLA 12 mm + แหวน Rim-Lock',
+        id: 4, title: 'ฝา Flush-Fit CPLA 12 mm + ช้อนพับชีวภาพ + แหวน Rim-Lock',
         c30: 6, thb30: '≈2.5 บ.',
         partner: 'Formacia / PolyKap / DoEco',
-        desc: 'พลาสติกชีวภาพทนร้อน 90–100°C+ ปาก Cool-Sip ซดมือเดียว + แหวนซิลิโคนล็อกปากถ้วย 360° กันรั่ว 100%',
-        nodes: ['Part_01_Lid_CPLA', 'Part_02_Silicone_Gasket'],
-        camPos: [0.14, 0.23, 0.25], camTarget: [0, 0.18, 0]
+        desc: 'ฝาชีวภาพทนร้อน CPLA ปาก Cool-Sip ซดมือเดียว + แหวนซิลิโคน 360° กันรั่ว 100% + ซองช้อนพับชีวภาพแนบใต้ฝา (~1.5 RUB รวมในงบ 6 RUB) สำหรับเปิดฝาตักกินหรือเป่าคลายร้อน',
+        nodes: ['Part_01_Lid_CPLA', 'Part_01B_Folding_Spoon', 'Part_02_Silicone_Gasket'],
+        focusDir: [0.16, 0.56, 0.81]
       },
       {
         id: 5, title: 'สติกเกอร์ Leuco Dye Thermochromic + ฉลาก EAC',
         c30: 3, thb30: '≈1.2 บ.',
         partner: 'Rostest / Sercons (ตรวจรับรอง)',
-        desc: 'หมึกไมโครแคปซูล 3 สารไร้ BPA เปลี่ยนสีทั้งแท่ง 🔵<40°C → 🟡40–60°C → 🔴65–75°C + ตรา EAC ≥5 mm',
+        desc: 'หมึกไมโครแคปซูลไร้ BPA เปลี่ยนสีทั้งแท่ง 🔵<40°C → 🟡40–60°C → 🔴65–75°C ช่วยเช็กความร้อนแทนการจิบเสี่ยงลวกปาก + ตรา EAC ≥5 mm',
         nodes: ['Part_05_Shell_And_Sleeve'],
-        camPos: [0.02, 0.10, 0.28], camTarget: [0, 0.095, 0]
+        focusDir: [0.04, 0.12, 0.99]
       },
       {
         id: 6, title: 'วัตถุดิบซุปรัสเซีย 400 g (เนื้อ/ไก่ FGIS Mercury)',
         c30: 35, thb30: '≈14.5 บ.',
         partner: 'ABH Miratorg / Cherkizovo Group',
-        desc: 'เนื้อวัว บีทรูท บัควีต เห็ดป่า และไก่สด 100% รัสเซีย หั่นเต๋า ≤6 mm (НДС 10% อาหารพื้นฐาน)',
+        desc: 'เนื้อวัว บีทรูท บัควีต เห็ดป่า และไก่สด 100% รัสเซีย หั่นเต๋าเครื่อง Industrial 3D Dicer 6×6×6 mm ซดคล่องหรือตักช้อนพับได้ (НДС 10%)',
         nodes: ['Part_04_Soup_And_Cup'],
-        camPos: [0.16, 0.13, 0.30], camTarget: [0, 0.11, 0]
+        focusDir: [0.18, 0.34, 0.92]
       },
       {
         id: 7, title: 'ผลิตตรงในโรงงาน + ลัง 24 ชิ้น + Container เข้า Hub',
@@ -4805,7 +4830,7 @@
         partner: 'TEPLO·GO MO + Delovye Linii / FESCO',
         desc: 'ประหยัดกว่าจ้าง Co-Pack (134 RUB ≈ 56 บ.) อยู่ 8 RUB/ชิ้น รวมค่าส่งรถคอนเทนเนอร์แห้ง ~1.3 RUB/ชิ้น',
         nodes: ['Part_05_Shell_And_Sleeve'],
-        camPos: [-0.20, 0.11, -0.30], camTarget: [0, 0.09, 0]
+        focusDir: [-0.22, 0.14, -0.96]
       }
     ];
 
@@ -5743,7 +5768,7 @@
       controls.enableDamping = true;
       controls.dampingFactor = 0.08;
       controls.target.set(0, 0.09, 0);
-      controls.minDistance = 0.16;
+      controls.minDistance = 0.09;
       controls.maxDistance = 1.15;
 
       const keyLight = new THREE.DirectionalLight(0xFFF6E8, 1.35);
@@ -5795,7 +5820,40 @@
         }
       );
 
+      const s5ShellXraySaved = new Map();
+      const setS5ShellXray = (enabled) => {
+        const shellNode = partNodes.Part_05_Shell_And_Sleeve;
+        if (!shellNode) return;
+        shellNode.traverse((obj) => {
+          if (!obj.isMesh || !obj.material) return;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => {
+            if (!m || m === thermoMat || m.name === 'Mat_Thermo_Pill' || obj.name === 'Thermo_Pill_Full') return;
+            if (!s5ShellXraySaved.has(m.uuid)) {
+              s5ShellXraySaved.set(m.uuid, {
+                transparent: !!m.transparent,
+                opacity: typeof m.opacity === 'number' ? m.opacity : 1,
+                depthWrite: m.depthWrite !== false
+              });
+            }
+            const orig = s5ShellXraySaved.get(m.uuid);
+            if (enabled) {
+              m.transparent = true;
+              m.opacity = 0.28;
+              m.depthWrite = false;
+            } else {
+              m.transparent = orig.transparent;
+              m.opacity = orig.opacity;
+              m.depthWrite = orig.depthWrite;
+            }
+            m.needsUpdate = true;
+          });
+        });
+      };
+
       focusBomPartFn = (bomItem) => {
+        twistAnim = null;
+        setS5ShellXray(false);
         highlightedMeshes.forEach(m => { if (m.emissive && m !== thermoMat) m.emissive.setHex(0x000000); });
         highlightedMeshes = [];
         bomItem.nodes.forEach(name => {
@@ -5809,19 +5867,38 @@
           });
         });
         highlightTimer = 2.0;
-        if (targetExplode < 0.45) {
-          targetExplode = 0.72;
-          slider.value = '72';
-          pctLabel.textContent = '72%';
+        if (bomItem.id !== 5 && bomItem.id !== 7 && targetExplode < 0.45) {
+          targetExplode = 0.78;
+          slider.value = '78';
+          pctLabel.textContent = '78%';
         }
-        if (bomItem.camPos && bomItem.camTarget) {
-          targetCamPos = new THREE.Vector3(...bomItem.camPos);
-          targetControlsTarget = new THREE.Vector3(...bomItem.camTarget);
+
+        const unionBox = new THREE.Box3();
+        bomItem.nodes.forEach((name) => {
+          const n = partNodes[name];
+          const bp = basePos[name];
+          if (!n || !bp) return;
+          n.updateWorldMatrix(true, true);
+          const b = new THREE.Box3().setFromObject(n);
+          if (!b.isEmpty()) {
+            const dy = (EXPLODE_MAP[name] || 0) * targetExplode - (n.position.y - bp.y);
+            b.translate(new THREE.Vector3(0, dy, 0));
+            unionBox.union(b);
+          }
+        });
+        if (!unionBox.isEmpty()) {
+          const center = unionBox.getCenter(new THREE.Vector3());
+          const sphere = unionBox.getBoundingSphere(new THREE.Sphere());
+          const dist = Math.max(0.14, Math.min(0.48, sphere.radius * 3.1));
+          const dir = new THREE.Vector3(...(bomItem.focusDir || [0.16, 0.22, 0.96])).normalize();
+          targetControlsTarget = center;
+          targetCamPos = center.clone().addScaledVector(dir, dist);
         }
       };
 
       slider.addEventListener('input', () => {
         twistAnim = null;
+        setS5ShellXray(false);
         targetExplode = Number(slider.value) / 100;
         pctLabel.textContent = `${slider.value}%`;
         const dist = 0.42 + targetExplode * 0.24;
@@ -5832,35 +5909,45 @@
 
       document.getElementById('s5ThermoCold').addEventListener('click', () => {
         twistAnim = null;
+        setS5ShellXray(false);
         setThermoColor(COL_COLD, '15–38°C · เย็น (COLD BLUE)', '#1E78FF');
       });
       document.getElementById('s5ThermoWarm').addEventListener('click', () => {
         twistAnim = null;
+        setS5ShellXray(false);
         setThermoColor(COL_WARM, '40–60°C · อุ่น (WARM AMBER)', '#FFB800');
       });
       document.getElementById('s5ThermoHot').addEventListener('click', () => {
         twistAnim = null;
+        setS5ShellXray(false);
         setThermoColor(COL_HOT, '65–75°C · ร้อนพร้อมดื่ม (HOT RED)', '#E52222');
       });
 
       const resetView = () => {
         twistAnim = null;
+        setS5ShellXray(false);
         targetExplode = 0; slider.value = '0'; pctLabel.textContent = '0%';
         targetCamPos = new THREE.Vector3(0.03, 0.11, 0.40);
         targetControlsTarget = new THREE.Vector3(0, 0.09, 0);
       };
 
       document.getElementById('s5PresetFront').addEventListener('click', () => {
+        twistAnim = null;
+        setS5ShellXray(false);
         targetExplode = 0; slider.value = '0'; pctLabel.textContent = '0%';
         targetCamPos = new THREE.Vector3(0, 0.09, 0.39);
         targetControlsTarget = new THREE.Vector3(0, 0.09, 0);
       });
       document.getElementById('s5PresetBack').addEventListener('click', () => {
+        twistAnim = null;
+        setS5ShellXray(false);
         targetExplode = 0; slider.value = '0'; pctLabel.textContent = '0%';
         targetCamPos = new THREE.Vector3(0, 0.09, -0.39);
         targetControlsTarget = new THREE.Vector3(0, 0.09, 0);
       });
       document.getElementById('s5PresetExplode').addEventListener('click', () => {
+        twistAnim = null;
+        setS5ShellXray(false);
         targetExplode = 1; slider.value = '100'; pctLabel.textContent = '100%';
         targetCamPos = new THREE.Vector3(0.24, 0.13, 0.62);
         targetControlsTarget = new THREE.Vector3(0, 0.09, 0);
@@ -5872,10 +5959,11 @@
         targetExplode = 0;
         slider.value = '0';
         pctLabel.textContent = '0%';
-        targetCamPos = new THREE.Vector3(0.06, 0.045, 0.34);
-        targetControlsTarget = new THREE.Vector3(0, 0.055, 0);
-        setThermoColor(COL_COLD, '15°C · ค่อยๆ บิดฐาน 90°…', '#1E78FF');
-        twistAnim = { start: performance.now(), duration: 5600 };
+        setS5ShellXray(true);
+        targetCamPos = new THREE.Vector3(0.05, 0.032, 0.26);
+        targetControlsTarget = new THREE.Vector3(0, 0.025, 0);
+        setThermoColor(COL_COLD, '15°C · X-Ray บิดฐาน 90° ฟันฉีกฟอยล์ 360°…', '#1E78FF');
+        twistAnim = { start: performance.now(), duration: 5600, onFinish: () => setS5ShellXray(false) };
       });
     }
 
@@ -5916,9 +6004,12 @@
           setThermoColor(tmpCol, `${tempC}°C · ${twistT < 1 ? 'กำลังบิดฐาน 90° ช้าๆ' : 'กำลังอุ่น CaO + H₂O'}`, '#' + tmpCol.getHexString());
         } else {
           tmpCol.lerpColors(COL_WARM, COL_HOT, (t - 0.52) / 0.48);
-          setThermoColor(tmpCol, `${tempC}°C · ${tempC >= 65 ? 'พร้อมดื่ม! (HOT RED)' : 'กำลังเร่งความร้อน'}`, '#' + tmpCol.getHexString());
+          setThermoColor(tmpCol, `${tempC}°C · ${tempC >= 65 ? 'หยุดอัตโนมัติ (ไม่ลวกปาก)!' : 'กำลังเร่งความร้อน'}`, '#' + tmpCol.getHexString());
         }
-        if (t >= 1) twistAnim = null;
+        if (t >= 1) {
+          if (typeof twistAnim.onFinish === 'function') twistAnim.onFinish();
+          twistAnim = null;
+        }
       }
 
       if (highlightTimer > 0) {
