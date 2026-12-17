@@ -310,7 +310,7 @@
       gap: 18px;
     }
 
-    /* Slide 1 Editorial Draped Russian Flag Background (White / #0039A6 / #D52B1E) */
+    /* Slide 1 Editorial Draped Russian Flag Background (White / #0039A6 / #D52B1E) — Smooth GPU Wave */
     .s1-flag-bg {
       position: absolute;
       inset: 0;
@@ -320,11 +320,60 @@
       background: #0F080C;
     }
 
-    .s1-flag-bg svg {
-      width: 100%;
+    .s1-flag-wrap {
+      position: absolute;
+      inset: -4% -2%;
+      transform-origin: 0% 50%;
+      animation: ruFlagBillow 13s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .s1-flag-wave {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3840px;
       height: 100%;
+      max-width: none;
+      max-height: none;
       display: block;
       opacity: 0.92;
+      animation: ruFlagTravel 14s linear infinite;
+      will-change: transform;
+    }
+
+    .s1-flag-sheen {
+      position: absolute;
+      inset: -6% 0;
+      width: 3840px;
+      background: repeating-linear-gradient(
+        102deg,
+        rgba(0, 0, 0, 0.24) 0px,
+        rgba(255, 255, 255, 0.14) 166px,
+        rgba(0, 0, 0, 0.28) 450px,
+        rgba(255, 255, 255, 0.08) 685px,
+        rgba(0, 0, 0, 0.24) 939px
+      );
+      mix-blend-mode: soft-light;
+      opacity: 0.72;
+      animation: ruFlagTravel 19s linear infinite;
+      will-change: transform;
+    }
+
+    .slide:not(.active) .s1-flag-wrap,
+    .slide:not(.active) .s1-flag-wave,
+    .slide:not(.active) .s1-flag-sheen {
+      animation-play-state: paused;
+    }
+
+    @keyframes ruFlagTravel {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-960px, 0, 0); }
+    }
+
+    @keyframes ruFlagBillow {
+      0%   { transform: scale(1.02) translate3d(0, 0, 0) skewY(0deg); }
+      100% { transform: scale(1.045) translate3d(0, -10px, 0) skewY(0.45deg); }
     }
 
     .s1-flag-scrim {
@@ -2405,45 +2454,30 @@
            ================================================================= -->
       <section class="slide slide-burgundy active visible" data-slide="1" data-title="Cover & 3D Hero">
         <div class="s1-flag-bg" aria-hidden="true">
-          <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="ruWhite" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#E6E1D9"/>
-                <stop offset="32%" stop-color="#FFFFFF"/>
-                <stop offset="56%" stop-color="#D5D0C8"/>
-                <stop offset="80%" stop-color="#FFFDF9"/>
-                <stop offset="100%" stop-color="#CBC6BE"/>
-              </linearGradient>
-              <linearGradient id="ruBlue" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#002B7F"/>
-                <stop offset="32%" stop-color="#0039A6"/>
-                <stop offset="56%" stop-color="#002366"/>
-                <stop offset="80%" stop-color="#0B4CC4"/>
-                <stop offset="100%" stop-color="#00205E"/>
-              </linearGradient>
-              <linearGradient id="ruRed" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#9E1B12"/>
-                <stop offset="32%" stop-color="#D52B1E"/>
-                <stop offset="56%" stop-color="#8A150D"/>
-                <stop offset="80%" stop-color="#E0382B"/>
-                <stop offset="100%" stop-color="#7A120B"/>
-              </linearGradient>
-              <linearGradient id="ruSilkFold" x1="0%" y1="0%" x2="100%" y2="18%">
-                <stop offset="0%" stop-color="#000000" stop-opacity="0.34"/>
-                <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.10"/>
-                <stop offset="40%" stop-color="#000000" stop-opacity="0.28"/>
-                <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-                <stop offset="74%" stop-color="#000000" stop-opacity="0.30"/>
-                <stop offset="89%" stop-color="#FFFFFF" stop-opacity="0.14"/>
-                <stop offset="100%" stop-color="#000000" stop-opacity="0.38"/>
-              </linearGradient>
-            </defs>
-            <!-- Draped waving horizontal Russian tricolor bands -->
-            <path d="M 0 -40 L 1920 -40 L 1920 390 C 1600 445, 1340 295, 980 355 C 620 415, 340 285, 0 345 Z" fill="url(#ruWhite)"/>
-            <path d="M 0 345 C 340 285, 620 415, 980 355 C 1340 295, 1600 445, 1920 390 L 1920 755 C 1600 810, 1340 660, 980 720 C 620 780, 340 650, 0 710 Z" fill="url(#ruBlue)"/>
-            <path d="M 0 710 C 340 650, 620 780, 980 720 C 1340 660, 1600 810, 1920 755 L 1920 1120 L 0 1120 Z" fill="url(#ruRed)"/>
-            <rect width="1920" height="1080" fill="url(#ruSilkFold)"/>
-          </svg>
+          <div class="s1-flag-wrap">
+            <!-- Seamless 4-period (T=960px) waving horizontal Russian tricolor (White / #0039A6 / #D52B1E) -->
+            <svg class="s1-flag-wave" viewBox="0 0 3840 1080" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ruSilkFold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="960" y2="0" spreadMethod="repeat">
+                  <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.16"/>
+                  <stop offset="18%"  stop-color="#000000" stop-opacity="0.06"/>
+                  <stop offset="44%"  stop-color="#000000" stop-opacity="0.34"/>
+                  <stop offset="68%"  stop-color="#FFFFFF" stop-opacity="0.12"/>
+                  <stop offset="86%"  stop-color="#FFFFFF" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+                </linearGradient>
+              </defs>
+              <!-- White top band -->
+              <path d="M 0 -80 L 3840 -80 L 3840 326 C 3600 326, 3600 394, 3360 394 S 3120 326, 2880 326 S 2640 394, 2400 394 S 2160 326, 1920 326 S 1680 394, 1440 394 S 1200 326, 960 326 S 720 394, 480 394 S 240 326, 0 326 Z" fill="#F2EFEA"/>
+              <!-- Blue middle band (#0039A6) -->
+              <path d="M 0 326 C 240 326, 240 394, 480 394 S 720 326, 960 326 S 1200 394, 1440 394 S 1680 326, 1920 326 S 2160 394, 2400 394 S 2640 326, 2880 326 S 3120 394, 3360 394 S 3600 326, 3840 326 L 3840 686 C 3600 686, 3600 754, 3360 754 S 3120 686, 2880 686 S 2640 754, 2400 754 S 2160 686, 1920 686 S 1680 754, 1440 754 S 1200 686, 960 686 S 720 754, 480 754 S 240 686, 0 686 Z" fill="#0039A6"/>
+              <!-- Red bottom band (#D52B1E) -->
+              <path d="M 0 686 C 240 686, 240 754, 480 754 S 720 686, 960 686 S 1200 754, 1440 754 S 1680 686, 1920 686 S 2160 754, 2400 754 S 2640 686, 2880 686 S 3120 754, 3360 754 S 3600 686, 3840 686 L 3840 1160 L 0 1160 Z" fill="#C92418"/>
+              <!-- Repeating silk fold lighting synchronized to wave period T=960 -->
+              <rect x="0" y="-80" width="3840" height="1240" fill="url(#ruSilkFold)"/>
+            </svg>
+            <div class="s1-flag-sheen"></div>
+          </div>
         </div>
         <div class="s1-flag-scrim" aria-hidden="true"></div>
         <div class="slide-inner">
