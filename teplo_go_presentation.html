@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MOSCOW SMART CITY × TEPLO·GO — Interactive 16:9 Presentation</title>
 
-  <!-- Google Fonts: Moscow Heritage × Bold Editorial -->
+  <!-- Google Fonts: Moscow Heritage × Bold Editorial (Native 400–900 Thai + Serif + Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet">
 
   <!-- Three.js ES Module Importmap for Slide 5 Live 3D Exploded-View -->
   <script type="importmap">
@@ -145,14 +145,20 @@
         }
     }
 
-    /* 8. Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-            animation-duration: 0.01ms !important;
-            transition-duration: 0.2s !important;
-        }
+    /* 8. Opt-in reduced motion (?reduced=1) — keeps showcase animations alive on Windows classroom PCs */
+    html[data-motion="reduced"] *,
+    html[data-motion="reduced"] *::before,
+    html[data-motion="reduced"] *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.16s !important;
+        transition-delay: 0s !important;
+    }
+
+    html[data-motion="reduced"] .slide,
+    html[data-motion="reduced"] .reveal,
+    html[data-motion="reduced"] .slide-head {
+        transform: none !important;
     }
 
     /* ===========================================
@@ -160,24 +166,29 @@
        Locked Palette & Fixed 1920×1080 Tokens
        =========================================== */
     :root {
-      --stage-bg: #120B0D;
-      --slide-bg: #FFF8EF;
-      --cream: #FFF8EF;
+      --stage-bg: #11080B;
+      --slide-bg: #FBF5EC;
+      --cream: #FBF5EC;
       --burgundy: #5A1422;
-      --burgundy-deep: #3E0B16;
+      --burgundy-deep: #340812;
+      --burgundy-mid: #4B0F1C;
       --gold: #D9A74A;
-      --gold-soft: #F3DFB6;
+      --gold-ink: #9A6B16;
+      --gold-soft: #F5E3BD;
       --red: #D91E2A;
-      --ink: #1A1416;
-      --ink-muted: #524347;
-      --stone: #EFE4D4;
-      --stone-line: #D8C7B1;
+      --red-deep: #B0141F;
+      --ink: #161012;
+      --ink-muted: #4D3D41;
+      --stone: #F1E6D6;
+      --stone-line: #D7C5AE;
       --white: #FFFFFF;
 
-      --font-sans: 'Sarabun', sans-serif;
+      --font-sans: 'Noto Sans Thai', 'Sarabun', sans-serif;
       --font-serif: 'Playfair Display', Georgia, serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-spring: cubic-bezier(0.34, 1.24, 0.64, 1);
     }
 
     *, *::before, *::after {
@@ -213,23 +224,50 @@
        SLIDE CHROME, HEADERS, FOOTERS & REVEALS
        =========================================== */
     .slide {
-      transition: opacity 0.38s var(--ease-out-expo), visibility 0.38s linear;
+      transition: opacity 0.42s var(--ease-out-expo), transform 0.46s var(--ease-out-expo), visibility 0.42s linear;
+      transform: translate3d(4%, 0, 0) scale(1.015);
       font-family: var(--font-sans);
+    }
+
+    .slide.from-left {
+      transform: translate3d(-4%, 0, 0) scale(1.015);
+    }
+
+    .slide.exit-left {
+      visibility: visible;
+      opacity: 0;
+      transform: translate3d(-4.5%, 0, 0) scale(0.97);
+      transition: opacity 0.30s var(--ease-drawer), transform 0.34s var(--ease-drawer), visibility 0.30s linear;
+      z-index: 0;
+    }
+
+    .slide.exit-right {
+      visibility: visible;
+      opacity: 0;
+      transform: translate3d(4.5%, 0, 0) scale(0.97);
+      transition: opacity 0.30s var(--ease-drawer), transform 0.34s var(--ease-drawer), visibility 0.30s linear;
+      z-index: 0;
+    }
+
+    .slide.active,
+    .slide.visible {
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .slide-cream {
       background:
-        radial-gradient(circle at 92% 10%, rgba(217, 167, 74, 0.14), transparent 36%),
-        radial-gradient(circle at 6% 94%, rgba(90, 20, 34, 0.07), transparent 32%),
-        var(--cream);
+        radial-gradient(ellipse 52% 44% at 94% 8%, rgba(217, 167, 74, 0.16), transparent 68%),
+        radial-gradient(ellipse 46% 42% at 5% 94%, rgba(90, 20, 34, 0.08), transparent 65%),
+        linear-gradient(180deg, #FDF9F2 0%, #F8F0E3 100%);
       color: var(--ink);
     }
 
     .slide-burgundy {
       background:
-        radial-gradient(circle at 86% 18%, rgba(217, 167, 74, 0.22), transparent 40%),
-        radial-gradient(circle at 12% 88%, rgba(217, 30, 42, 0.20), transparent 44%),
-        linear-gradient(135deg, #5A1422 0%, #3E0B16 100%);
+        radial-gradient(circle at 80% 34%, rgba(217, 167, 74, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(217, 30, 42, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 0%, rgba(255, 248, 239, 0.06), transparent 38%),
+        linear-gradient(138deg, #621627 0%, #440C18 52%, #2B060E 100%);
       color: var(--cream);
     }
 
@@ -241,22 +279,62 @@
       top: 0;
       width: 1920px;
       height: 8px;
-      background: linear-gradient(90deg, var(--burgundy) 0%, var(--gold) 50%, var(--red) 100%);
+      background: linear-gradient(90deg, var(--burgundy-deep) 0%, var(--gold) 50%, var(--red) 100%);
       z-index: 5;
     }
 
+    .slide::after {
+      content: "";
+      position: absolute;
+      left: 68px;
+      right: 68px;
+      top: 14px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(217, 167, 74, 0.38) 20%, rgba(217, 167, 74, 0.38) 80%, transparent);
+      pointer-events: none;
+      z-index: 4;
+    }
+
     .slide-burgundy::before {
-      background: linear-gradient(90deg, var(--gold) 0%, var(--cream) 50%, var(--red) 100%);
+      background: linear-gradient(90deg, var(--gold) 0%, #FFF3D4 48%, var(--red) 100%);
     }
 
     .slide-inner {
       position: relative;
+      z-index: 2;
       width: 1920px;
       height: 1080px;
-      padding: 40px 72px 70px 72px;
+      padding: 36px 68px 64px 68px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
+    }
+
+    /* Slide 1 Editorial Draped Russian Flag Background (White / #0039A6 / #D52B1E) */
+    .s1-flag-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #0F080C;
+    }
+
+    .s1-flag-bg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0.92;
+    }
+
+    .s1-flag-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(100deg, rgba(32, 4, 11, 0.90) 0%, rgba(44, 7, 16, 0.78) 42%, rgba(22, 6, 12, 0.22) 68%, rgba(14, 4, 9, 0.26) 100%),
+        radial-gradient(ellipse 52% 66% at 76% 50%, rgba(255, 255, 255, 0.08), transparent 72%);
     }
 
     /* Slide Header */
@@ -264,26 +342,35 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding-bottom: 14px;
+      gap: 20px;
+      padding-bottom: 13px;
       border-bottom: 2px solid var(--stone-line);
       flex-shrink: 0;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 0.42s var(--ease-out-expo) 0.05s, transform 0.44s var(--ease-out-expo) 0.05s;
+    }
+
+    .slide.visible .slide-head {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
 
     .slide-burgundy .slide-head {
-      border-bottom-color: rgba(217, 167, 74, 0.35);
+      border-bottom-color: rgba(217, 167, 74, 0.38);
     }
 
     .kicker {
       font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--burgundy);
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .slide-burgundy .kicker {
@@ -291,23 +378,32 @@
     }
 
     .kicker-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--red);
+      box-shadow: 0 0 0 3px rgba(217, 30, 42, 0.2);
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .slide-title {
-      font-size: 40px;
-      font-weight: 700;
-      line-height: 1.24;
-      margin: 5px 0 0 0;
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.012em;
+      margin: 4px 0 0 0;
       color: var(--ink);
+      text-wrap: balance;
     }
 
     .slide-burgundy .slide-title {
       color: var(--cream);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    p, li {
+      text-wrap: pretty;
     }
 
     .serif-accent {
@@ -321,21 +417,23 @@
     }
 
     .thb {
-      font-size: 0.82em;
-      font-weight: 500;
-      opacity: 0.82;
+      font-size: 0.80em;
+      font-weight: 600;
+      opacity: 0.86;
     }
 
     .head-badge {
       font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 700;
-      padding: 8px 18px;
+      font-size: 16.5px;
+      font-weight: 800;
+      padding: 9px 20px;
       border-radius: 999px;
-      background: var(--burgundy);
-      color: var(--gold);
-      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+      color: var(--gold-soft);
+      border: 1.8px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(52, 8, 18, 0.16);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .slide-burgundy .head-badge {
@@ -349,16 +447,20 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
       overflow: hidden;
+    }
+
+    .s1-grid, .s2-grid, .s3-cols, .s4-grid, .s5-grid, .s6-grid, .s9-grid, .s10-cols, .roster-grid {
+      min-height: 0;
     }
 
     /* Slide Research Citation Footer */
     .slide-footer {
       position: absolute;
-      left: 72px;
-      right: 72px;
-      bottom: 16px;
+      left: 68px;
+      right: 68px;
+      bottom: 14px;
       height: 34px;
       display: flex;
       justify-content: space-between;
@@ -422,53 +524,55 @@
       color: var(--gold);
     }
 
-    /* Staggered Entry Reveals */
+    /* Two-Stage Exponential Shrinking Entry Reveals */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+      transform: translate3d(0, 22px, 0) scale(0.986);
+      transition: opacity 0.52s var(--ease-out-expo), transform 0.58s var(--ease-out-expo);
     }
 
     .slide.visible .reveal {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
-    .slide.visible .reveal.d1 { transition-delay: 0.06s; }
-    .slide.visible .reveal.d2 { transition-delay: 0.14s; }
-    .slide.visible .reveal.d3 { transition-delay: 0.22s; }
-    .slide.visible .reveal.d4 { transition-delay: 0.30s; }
+    .slide.visible .reveal.d1 { transition-delay: 0.12s; }
+    .slide.visible .reveal.d2 { transition-delay: 0.22s; }
+    .slide.visible .reveal.d3 { transition-delay: 0.30s; }
+    .slide.visible .reveal.d4 { transition-delay: 0.36s; }
 
     /* Shared Editorial Cards & Buttons */
     .card {
-      background: var(--white);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%);
       border: 1.5px solid var(--stone-line);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 20px 24px;
+      box-shadow: 0 10px 28px rgba(42, 14, 20, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     .card-stone {
-      background: var(--stone);
+      background: linear-gradient(180deg, #F5ECDE 0%, #EFE3D1 100%);
       border: 1.5px solid var(--stone-line);
       border-radius: 18px;
       padding: 20px 24px;
     }
 
     .card-burgundy {
-      background: var(--burgundy);
+      background: linear-gradient(155deg, #611626 0%, #3E0A16 100%);
       color: var(--cream);
-      border: 1.5px solid var(--gold);
-      border-radius: 18px;
+      border: 1.8px solid var(--gold);
+      border-radius: 20px;
       padding: 20px 24px;
+      box-shadow: 0 16px 36px rgba(26, 6, 11, 0.24), inset 0 1px 0 rgba(217, 167, 74, 0.28);
     }
 
     .btn {
       font-family: var(--font-sans);
       font-weight: 700;
-      font-size: 15px;
+      font-size: 15.5px;
       border-radius: 999px;
       padding: 9px 18px;
-      border: 1.5px solid var(--burgundy);
+      border: 1.6px solid var(--burgundy);
       background: var(--white);
       color: var(--burgundy);
       cursor: pointer;
@@ -476,12 +580,22 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.18s var(--ease-out-expo), background 0.18s ease, color 0.18s ease;
+      transition: transform 0.18s var(--ease-out-expo), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      background: var(--stone);
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover {
+        transform: translateY(-2px);
+        background: var(--stone);
+        box-shadow: 0 6px 14px rgba(52, 8, 18, 0.14);
+      }
+      .btn-primary:hover { background: var(--burgundy-deep); }
+      .btn-red:hover { background: var(--red-deep); }
+      .btn-gold:hover { background: #E7BC64; }
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
     }
 
     .btn.active,
@@ -491,18 +605,10 @@
       border-color: var(--burgundy);
     }
 
-    .btn-primary:hover {
-      background: var(--burgundy-deep);
-    }
-
     .btn-red {
       background: var(--red);
       color: var(--white);
       border-color: var(--red);
-    }
-
-    .btn-red:hover {
-      background: #B81520;
     }
 
     .btn-gold {
@@ -511,8 +617,15 @@
       border-color: var(--gold);
     }
 
-    .btn-gold:hover {
-      background: #E5B960;
+    /* Standout inline key emphasis token */
+    .hl-gold {
+      color: var(--gold-soft);
+      font-weight: 800;
+    }
+    .hl-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
     }
 
     /* ===========================================
@@ -520,20 +633,46 @@
        =========================================== */
     .s1-grid {
       display: grid;
-      grid-template-columns: 980px 1fr;
-      gap: 32px;
+      grid-template-columns: 1030px 1fr;
+      gap: 28px;
       height: 100%;
       align-items: center;
     }
 
+    .s1-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      background: rgba(217, 167, 74, 0.12);
+      border: 1.5px solid rgba(217, 167, 74, 0.48);
+      border-radius: 999px;
+      padding: 8px 20px;
+      margin-bottom: 22px;
+    }
+
+    .s1-eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 3px rgba(217, 30, 42, 0.35);
+    }
+
     .s1-h1 {
       font-family: var(--font-serif);
-      font-size: 74px;
+      font-size: 78px;
       font-weight: 900;
-      line-height: 1.06;
-      margin: 0 0 24px 0;
+      line-height: 1.04;
+      margin: 0 0 26px 0;
       color: var(--cream);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
     }
 
     .s1-h1 .s1-h1-top {
@@ -545,43 +684,70 @@
 
     .s1-h1 .s1-h1-brand {
       display: block;
-      font-size: 86px;
+      font-size: 98px;
       color: var(--gold);
       font-style: italic;
+      margin-top: 4px;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
     .s1-sub {
-      font-size: 31px;
-      line-height: 1.55;
+      font-size: 33px;
+      line-height: 1.52;
       color: var(--gold-soft);
-      margin: 0 0 34px 0;
-      max-width: 940px;
+      margin: 0 0 32px 0;
+      max-width: 1000px;
       font-weight: 500;
     }
 
     .s1-sub strong {
       color: #FFFFFF;
-      font-weight: 800;
+      font-weight: 900;
+      border-bottom: 3px solid rgba(217, 167, 74, 0.65);
+      padding-bottom: 1px;
     }
 
     .s1-highlights {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      border-left: 5px solid var(--gold);
-      padding-left: 24px;
-      font-size: 24px;
-      line-height: 1.48;
-      color: rgba(255, 248, 239, 0.92);
+      gap: 14px;
+      font-size: 25.5px;
+      line-height: 1.44;
+      color: rgba(255, 248, 239, 0.96);
+    }
+
+    .s1-highlights > div {
+      background: rgba(255, 248, 239, 0.08);
+      border: 1.5px solid rgba(217, 167, 74, 0.32);
+      border-left: 6px solid var(--gold);
+      border-radius: 0 16px 16px 0;
+      padding: 15px 22px;
+      backdrop-filter: blur(4px);
+    }
+
+    .s1-highlights strong {
+      color: var(--gold);
+      font-weight: 800;
     }
 
     .s1-hero-stage {
       position: relative;
-      height: 880px;
+      height: 900px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent;
+      background: radial-gradient(circle at 52% 48%, rgba(217, 167, 74, 0.22) 0%, rgba(217, 167, 74, 0.06) 38%, transparent 66%);
+    }
+
+    .s1-hero-stage::before {
+      content: "";
+      position: absolute;
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(217, 167, 74, 0.22);
+      box-shadow: 0 0 0 34px rgba(217, 167, 74, 0.04);
+      pointer-events: none;
     }
 
     #s1HeroCanvas {
@@ -595,16 +761,16 @@
     .price-hang-tag {
       position: absolute;
       bottom: 14px;
-      left: -34px;
+      left: -152px;
       z-index: 4;
-      background: linear-gradient(145deg, #FBF2DD 0%, #F1D79A 100%);
+      background: linear-gradient(145deg, #FDF5E3 0%, #EFCF8A 100%);
       color: var(--burgundy-deep);
       border: 3.5px solid var(--burgundy-deep);
-      border-radius: 18px 18px 18px 18px;
-      padding: 14px 24px 14px 38px;
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.48), inset 0 0 0 2px rgba(255, 255, 255, 0.6);
-      transform: rotate(-3.5deg);
-      min-width: 280px;
+      border-radius: 20px;
+      padding: 16px 26px 16px 40px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.52), inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+      transform: rotate(-3deg);
+      min-width: 310px;
     }
 
     .price-hang-tag::before {
@@ -632,7 +798,7 @@
 
     .price-tag-main {
       font-family: var(--font-serif);
-      font-size: 46px;
+      font-size: 52px;
       font-weight: 900;
       line-height: 1.02;
       color: var(--burgundy-deep);
@@ -650,16 +816,16 @@
        =========================================== */
     .s2-grid {
       display: grid;
-      grid-template-columns: 790px 1fr;
-      gap: 32px;
+      grid-template-columns: 750px 1fr;
+      gap: 28px;
       height: 100%;
       align-items: stretch;
     }
 
     .metro-wrap {
       background:
-        radial-gradient(circle at 50% 48%, rgba(16, 52, 82, 0.94) 0%, #0D1726 68%, #070C14 100%);
-      border: 2px solid rgba(56, 189, 248, 0.5);
+        radial-gradient(circle at 50% 48%, rgba(24, 38, 62, 0.96) 0%, #101624 68%, #0A0C14 100%);
+      border: 2.2px solid rgba(217, 167, 74, 0.65);
       border-radius: 24px;
       padding: 0;
       position: relative;
@@ -667,7 +833,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 0 54px rgba(14, 165, 233, 0.22), 0 18px 40px rgba(8, 15, 28, 0.35);
+      box-shadow: inset 0 0 58px rgba(217, 167, 74, 0.14), 0 18px 40px rgba(18, 8, 12, 0.34);
     }
 
     #s2OrbitalCanvas {
@@ -695,38 +861,40 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
+      gap: 8px;
+      padding: 7px 15px;
       border-radius: 999px;
-      background: rgba(10, 20, 36, 0.86);
-      border: 1.8px solid rgba(56, 189, 248, 0.72);
+      background: rgba(16, 18, 30, 0.90);
+      border: 1.8px solid rgba(217, 167, 74, 0.68);
       color: #F8FAFC;
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: 15.5px;
       font-weight: 800;
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .s2-hud-pill .pill-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: rgba(56, 189, 248, 0.22);
-      color: #38BDF8;
+      background: rgba(217, 167, 74, 0.24);
+      color: var(--gold);
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
     }
 
-    .s2-hud-pill:hover {
-      background: rgba(14, 42, 74, 0.96);
-      border-color: #38BDF8;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+    @media (hover: hover) and (pointer: fine) {
+      .s2-hud-pill:hover {
+        background: rgba(58, 16, 26, 0.96);
+        border-color: var(--gold);
+        box-shadow: 0 0 18px rgba(217, 167, 74, 0.55);
+      }
     }
 
     .s2-hud-pill.active {
@@ -745,10 +913,10 @@
       position: absolute;
       top: 16px;
       left: 20px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.1em;
-      color: #38BDF8;
+      color: var(--gold);
       pointer-events: none;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     }
@@ -809,8 +977,8 @@
     .s2-visual-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 18px;
+      grid-template-columns: 272px 1fr;
+      gap: 20px;
       align-items: center;
     }
 
@@ -818,23 +986,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(10, 18, 30, 0.25) 72%);
-      border-radius: 16px;
-      padding: 6px;
-      height: 225px;
+      background: radial-gradient(circle, rgba(217, 167, 74, 0.22) 0%, rgba(16, 8, 14, 0.38) 72%);
+      border: 1.5px solid rgba(217, 167, 74, 0.38);
+      border-radius: 18px;
+      padding: 8px;
+      height: 256px;
     }
 
     .s2-3d-frame img {
-      width: 248px;
-      height: 210px;
+      width: 252px;
+      height: 236px;
       object-fit: contain;
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.58));
     }
 
     .s2-kpi-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       height: 100%;
       justify-content: center;
     }
@@ -843,43 +1012,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(12, 22, 38, 0.72);
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      gap: 16px;
+      padding: 15px 20px;
+      border-radius: 16px;
+      background: rgba(16, 12, 22, 0.78);
+      border: 1.8px solid rgba(217, 167, 74, 0.45);
       backdrop-filter: blur(6px);
     }
 
     /* ===========================================
-       SLIDE 3: FULL-BLEED PHOTO HIGHLIGHTS (BORDERLESS)
+       SLIDE 3: FULL-BLEED PHOTO HIGHLIGHTS (EDITORIAL)
        =========================================== */
     .s3-cols {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 24px;
       height: 100%;
+      min-height: 0;
     }
 
     .s3-col {
       position: relative;
-      border-radius: 22px;
-      padding: 34px 32px;
+      border-radius: 24px;
+      padding: 34px 32px 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background-size: cover;
       background-position: center;
       overflow: hidden;
-      border: 0;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      border: 1.8px solid rgba(217, 167, 74, 0.44);
+      border-top: 6px solid var(--gold);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.40);
+      min-height: 0;
     }
 
     .s3-col::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(22, 6, 10, 0.42) 0%, rgba(28, 7, 12, 0.78) 46%, rgba(16, 4, 8, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(16, 4, 8, 0.76) 0%, rgba(22, 5, 10, 0.80) 48%, rgba(12, 3, 6, 0.95) 100%);
       z-index: 0;
     }
 
@@ -890,30 +1062,68 @@
 
     .s3-rank {
       font-family: var(--font-serif);
-      font-size: 54px;
+      font-size: 29px;
       font-weight: 900;
+      letter-spacing: 0.025em;
       color: var(--gold);
-      line-height: 1.02;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      line-height: 1.1;
+      white-space: nowrap;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid rgba(217, 167, 74, 0.50);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.72);
     }
 
     .s3-big-num {
       font-family: var(--font-mono);
-      font-size: 72px;
+      font-size: 98px;
       font-weight: 800;
       color: #FFFFFF;
-      line-height: 1.02;
-      margin: 12px 0 8px 0;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin: 26px 0 14px 0;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.72);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s3-sub-lead {
+      font-size: 29px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      margin-bottom: 26px;
+      line-height: 1.25;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
+    }
+
+    .s3-bullets {
+      font-size: 27.5px;
+      line-height: 1.7;
+      color: rgba(255, 250, 242, 0.97);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .s3-bullets strong {
+      color: #FFFFFF;
+      font-weight: 900;
     }
 
     .s3-fit {
-      border-top: 2px solid var(--gold);
-      padding-top: 16px;
-      font-size: 20px;
-      line-height: 1.5;
-      color: var(--gold-soft);
-      font-weight: 500;
+      background: rgba(217, 167, 74, 0.17);
+      border: 1.5px solid rgba(217, 167, 74, 0.62);
+      border-left: 6px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 19px;
+      line-height: 1.35;
+      color: #FFF6E3;
+      font-weight: 600;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+
+    .s3-fit strong {
+      color: var(--gold);
+      font-weight: 900;
     }
 
     /* ===========================================
@@ -940,7 +1150,7 @@
     }
 
     .flavor-btn {
-      padding: 8px 14px;
+      padding: 9px 11px;
       border-radius: 16px;
       border: 1.8px solid var(--stone-line);
       background: var(--white);
@@ -949,13 +1159,13 @@
       font-family: var(--font-sans);
       display: flex;
       align-items: center;
-      gap: 12px;
-      transition: all 0.2s ease;
+      gap: 9px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .flavor-btn img {
-      width: 58px;
-      height: 58px;
+      width: 52px;
+      height: 52px;
       object-fit: contain;
       flex-shrink: 0;
       filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
@@ -1011,16 +1221,16 @@
     }
 
     .loc-btn {
-      background: rgba(255, 250, 244, 0.86);
+      background: rgba(255, 250, 244, 0.90);
       backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(255, 248, 239, 0.72);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border: 1.6px solid rgba(255, 248, 239, 0.78);
+      border-radius: 13px;
+      padding: 11px 15px;
       text-align: left;
       cursor: pointer;
       color: var(--ink);
       font-family: var(--font-sans);
-      transition: all 0.2s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .loc-btn:hover {
@@ -1040,9 +1250,10 @@
        =========================================== */
     .s5-grid {
       display: grid;
-      grid-template-columns: 1040px 1fr;
-      gap: 26px;
+      grid-template-columns: 970px 1fr;
+      gap: 24px;
       height: 100%;
+      min-height: 0;
     }
 
     .s5-viewer-card {
@@ -1134,30 +1345,31 @@
     .s5-bom-col {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       height: 100%;
+      min-height: 0;
     }
 
     .bom-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .bom-item {
       display: grid;
-      grid-template-columns: 34px 1fr auto;
+      grid-template-columns: 38px 1fr auto;
       align-items: center;
       gap: 10px;
       background: var(--white);
-      border: 1.5px solid var(--stone-line);
-      border-radius: 12px;
-      padding: 11px 15px;
+      border: 1.6px solid var(--stone-line);
+      border-radius: 13px;
+      padding: 10px 15px;
       cursor: pointer;
       text-align: left;
       font-family: var(--font-sans);
-      font-size: 16px;
-      transition: all 0.18s ease;
+      font-size: 18px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .bom-item:hover {
@@ -1175,17 +1387,18 @@
       background: linear-gradient(145deg, #FBF4E9 0%, var(--stone) 100%);
       border: 2px solid var(--gold);
       border-radius: 18px;
-      padding: 18px 20px;
+      padding: 16px 20px;
       display: grid;
-      grid-template-columns: 224px 1fr;
+      grid-template-columns: 216px 1fr;
       gap: 18px;
       align-items: center;
       flex: 1;
+      min-height: 0;
     }
 
     .bom-3d-box {
       height: 100%;
-      min-height: 215px;
+      min-height: 180px;
       border-radius: 14px;
       background: radial-gradient(circle, rgba(217, 167, 74, 0.20) 0%, rgba(90, 20, 34, 0.05) 75%);
       border: 1.5px solid rgba(217, 167, 74, 0.45);
@@ -1209,7 +1422,9 @@
       display: grid;
       grid-template-columns: 980px 1fr;
       gap: 28px;
+      flex: 1;
       height: 100%;
+      min-height: 0;
     }
 
     .s6-left {
@@ -1217,21 +1432,23 @@
       flex-direction: column;
       gap: 14px;
       height: 100%;
+      min-height: 0;
     }
 
     .s6-video-wrap {
-      background: radial-gradient(circle at 28% 50%, #35111D 0%, #1B0910 56%, #11060A 100%);
-      border: 2px solid var(--gold);
-      border-radius: 18px;
+      background: radial-gradient(circle at 26% 50%, #3C1221 0%, #1F0A12 56%, #12060B 100%);
+      border: 2.2px solid var(--gold);
+      border-radius: 20px;
       overflow: hidden;
-      height: 365px;
+      height: 350px;
       flex-shrink: 0;
       position: relative;
       display: grid;
-      grid-template-columns: 385px 1fr;
-      gap: 16px;
-      padding: 14px 18px;
+      grid-template-columns: 348px 1fr;
+      gap: 18px;
+      padding: 15px 20px;
       align-items: stretch;
+      box-shadow: none;
     }
 
     .s6-3d-stage {
@@ -1298,32 +1515,32 @@
 
     .s6-step-card {
       display: grid;
-      grid-template-columns: 36px 1fr;
-      gap: 12px;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
       align-items: center;
-      padding: 11px 14px;
-      border-radius: 13px;
-      background: rgba(255, 248, 239, 0.06);
-      border: 1.5px solid rgba(217, 167, 74, 0.26);
-      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: rgba(255, 248, 239, 0.07);
+      border: 1.5px solid rgba(217, 167, 74, 0.28);
+      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.24s var(--ease-out-expo);
     }
 
     .s6-step-card.active {
-      background: rgba(217, 167, 74, 0.16);
+      background: rgba(217, 167, 74, 0.18);
       border-color: var(--gold);
-      box-shadow: 0 0 18px rgba(217, 167, 74, 0.28);
-      transform: translateX(3px);
+      box-shadow: 0 0 20px rgba(217, 167, 74, 0.30);
+      transform: translateX(4px);
     }
 
     .s6-step-num {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
     }
 
@@ -1335,18 +1552,24 @@
       min-height: 0;
     }
 
+    .s6-chem-row > * {
+      min-height: 0;
+      box-shadow: 0 4px 12px rgba(42, 14, 20, 0.05);
+    }
+
     .loyalty-phone {
       background: linear-gradient(165deg, #4B0E1A 0%, #2B070E 60%, #1C050A 100%);
       color: var(--cream);
       border: 3px solid var(--gold);
       border-radius: 26px;
-      padding: 18px 22px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 7px;
       height: 100%;
-      box-shadow: 0 20px 44px rgba(26, 10, 14, 0.28);
+      min-height: 0;
+      box-shadow: none;
     }
 
     .loyalty-progress-track {
@@ -1370,25 +1593,25 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(2, 1fr);
-      gap: 10px;
+      gap: 8px;
       flex: 1;
-      min-height: 168px;
+      min-height: 112px;
     }
 
     .stamp-slot {
-      border-radius: 16px;
+      border-radius: 15px;
       background: rgba(255, 248, 239, 0.08);
-      border: 2px dashed rgba(217, 167, 74, 0.48);
+      border: 2px dashed rgba(217, 167, 74, 0.52);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--gold-soft);
-      transition: transform 0.35s var(--ease-out-expo), background 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.30s var(--ease-spring), background-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .stamp-slot.filled {
@@ -1481,10 +1704,10 @@
 
     .qr-pure-frame {
       background: #FFFFFF;
-      padding: 28px;
-      border-radius: 28px;
-      border: 5px solid var(--gold);
-      box-shadow: 0 28px 56px rgba(0, 0, 0, 0.45);
+      padding: 32px;
+      border-radius: 30px;
+      border: 6px solid var(--gold);
+      box-shadow: 0 32px 68px rgba(0, 0, 0, 0.52), 0 0 0 12px rgba(217, 167, 74, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1495,47 +1718,75 @@
        =========================================== */
     .s9-grid {
       display: grid;
-      grid-template-columns: 1070px 1fr;
+      grid-template-columns: 1110px 1fr;
       gap: 22px;
       height: 100%;
     }
 
     .bmc-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      grid-template-rows: 1fr 1fr 0.68fr;
-      gap: 9px;
+      grid-template-columns: 1.06fr 0.90fr 1.18fr 0.90fr 0.96fr;
+      grid-template-rows: 1fr 1fr 0.62fr;
+      gap: 10px;
       height: 100%;
     }
 
     .bmc-cell {
-      background: var(--white);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%);
       border: 1.8px solid var(--stone-line);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 16px;
+      padding: 13px 15px;
       text-align: left;
       font-family: var(--font-sans);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       overflow: hidden;
-      transition: all 0.18s ease;
+      box-shadow: 0 6px 16px rgba(42, 14, 20, 0.05);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .bmc-cell.bmc-focal {
+      background: linear-gradient(165deg, #5F1625 0%, #3D0A15 100%);
+      border: 2.2px solid var(--gold);
+      color: var(--cream);
+      box-shadow: 0 12px 26px rgba(52, 8, 18, 0.22);
+    }
+
+    .bmc-cell.bmc-focal .bmc-cell-title {
+      color: var(--gold);
+      border-bottom-color: rgba(217, 167, 74, 0.45);
+    }
+
+    .bmc-cell.bmc-focal .bmc-cell-body {
+      color: rgba(255, 248, 239, 0.96);
+    }
+
+    .bmc-cell.bmc-focal .bmc-cell-body strong {
+      color: var(--gold-soft);
+    }
+
+    .bmc-cell.bmc-focal .bmc-kpi-foot {
+      background: rgba(217, 167, 74, 0.18);
+      color: var(--gold);
     }
 
     .bmc-cell-title {
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
+      letter-spacing: 0.01em;
       color: var(--red);
-      border-bottom: 1.5px solid var(--stone-line);
-      padding-bottom: 4px;
+      border-bottom: 1.6px solid var(--stone-line);
+      padding-bottom: 5px;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .bmc-cell-body {
-      font-size: 16.5px;
-      line-height: 1.46;
+      font-size: 19px;
+      line-height: 1.44;
       color: var(--ink);
       flex: 1;
       display: flex;
@@ -1545,14 +1796,15 @@
 
     .bmc-kpi-foot {
       margin-top: 6px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      background: rgba(90, 20, 34, 0.07);
-      border-left: 3px solid var(--gold);
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(90, 20, 34, 0.08);
+      border-left: 3.5px solid var(--gold);
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--burgundy);
+      white-space: nowrap;
     }
 
     .s9-3d-chart-stage {
@@ -1604,15 +1856,15 @@
 
     .s10-3d-head {
       display: grid;
-      grid-template-columns: 1fr 140px;
+      grid-template-columns: 1fr 96px;
       gap: 10px;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .s10-3d-head img {
-      width: 136px;
-      height: 106px;
+      width: 94px;
+      height: 78px;
       object-fit: contain;
       filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
     }
@@ -1668,14 +1920,14 @@
     }
 
     .member-card {
-      background: rgba(138, 16, 18, 0.92);
+      background: #2C0911;
       border: 2.5px solid var(--gold);
       border-radius: 26px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       height: 100%;
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 243, 212, 0.35);
     }
 
     .member-photo-slot {
@@ -1712,9 +1964,9 @@
     }
 
     .member-info-foot {
-      background: rgba(58, 22, 28, 0.96);
-      border-top: 2px solid var(--gold);
-      padding: 20px 14px 22px;
+      background: linear-gradient(180deg, rgba(56, 14, 24, 0.98) 0%, rgba(28, 6, 12, 1) 100%);
+      border-top: 2.5px solid var(--gold);
+      padding: 20px 16px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1724,18 +1976,19 @@
     }
 
     .member-no {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: var(--gold);
+      background: linear-gradient(145deg, #F0C66B 0%, #D49E3D 100%);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 2px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38), 0 0 0 3px rgba(217, 167, 74, 0.25);
     }
 
     /* ===========================================
@@ -1770,7 +2023,7 @@
       color: var(--ink);
       display: flex;
       align-items: center;
-      transition: all 0.2s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
     .qa-q-btn.active {
@@ -1841,7 +2094,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 14px;
       border-bottom: 2px solid var(--gold);
+    }
+
+    .dialog-head .btn {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .dialog-body {
@@ -1861,6 +2120,13 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
       }
+      .dialog-head {
+        padding: 13px 16px;
+      }
+      .dialog-head strong {
+        font-size: 16px !important;
+        line-height: 1.3;
+      }
     }
 
     .overview-tile {
@@ -1871,7 +2137,7 @@
       text-align: left;
       cursor: pointer;
       font-family: var(--font-sans);
-      transition: all 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .overview-tile:hover,
@@ -1993,7 +2259,7 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .vending-mode-btn:hover {
@@ -2079,7 +2345,7 @@
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .vending-tab-btn.active {
@@ -2138,6 +2404,48 @@
            SLIDE 1: COVER & 3D SPINNING PRODUCT HERO
            ================================================================= -->
       <section class="slide slide-burgundy active visible" data-slide="1" data-title="Cover & 3D Hero">
+        <div class="s1-flag-bg" aria-hidden="true">
+          <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ruWhite" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#E6E1D9"/>
+                <stop offset="32%" stop-color="#FFFFFF"/>
+                <stop offset="56%" stop-color="#D5D0C8"/>
+                <stop offset="80%" stop-color="#FFFDF9"/>
+                <stop offset="100%" stop-color="#CBC6BE"/>
+              </linearGradient>
+              <linearGradient id="ruBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#002B7F"/>
+                <stop offset="32%" stop-color="#0039A6"/>
+                <stop offset="56%" stop-color="#002366"/>
+                <stop offset="80%" stop-color="#0B4CC4"/>
+                <stop offset="100%" stop-color="#00205E"/>
+              </linearGradient>
+              <linearGradient id="ruRed" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9E1B12"/>
+                <stop offset="32%" stop-color="#D52B1E"/>
+                <stop offset="56%" stop-color="#8A150D"/>
+                <stop offset="80%" stop-color="#E0382B"/>
+                <stop offset="100%" stop-color="#7A120B"/>
+              </linearGradient>
+              <linearGradient id="ruSilkFold" x1="0%" y1="0%" x2="100%" y2="18%">
+                <stop offset="0%" stop-color="#000000" stop-opacity="0.34"/>
+                <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+                <stop offset="40%" stop-color="#000000" stop-opacity="0.28"/>
+                <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+                <stop offset="74%" stop-color="#000000" stop-opacity="0.30"/>
+                <stop offset="89%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0.38"/>
+              </linearGradient>
+            </defs>
+            <!-- Draped waving horizontal Russian tricolor bands -->
+            <path d="M 0 -40 L 1920 -40 L 1920 390 C 1600 445, 1340 295, 980 355 C 620 415, 340 285, 0 345 Z" fill="url(#ruWhite)"/>
+            <path d="M 0 345 C 340 285, 620 415, 980 355 C 1340 295, 1600 445, 1920 390 L 1920 755 C 1600 810, 1340 660, 980 720 C 620 780, 340 650, 0 710 Z" fill="url(#ruBlue)"/>
+            <path d="M 0 710 C 340 650, 620 780, 980 720 C 1340 660, 1600 810, 1920 755 L 1920 1120 L 0 1120 Z" fill="url(#ruRed)"/>
+            <rect width="1920" height="1080" fill="url(#ruSilkFold)"/>
+          </svg>
+        </div>
+        <div class="s1-flag-scrim" aria-hidden="true"></div>
         <div class="slide-inner">
           <div class="s1-grid">
             <div class="reveal d1">
@@ -2148,7 +2456,7 @@
                 โรงงาน Retort เอง + ตู้ Vending เอง <strong>100% ในรัสเซีย</strong> · หนาวเฉลี่ย <strong>−6°C</strong>
               </p>
 
-              <div class="s1-highlights reveal d2">
+              <div class="s1-highlights">
                 <div><strong>บิดฐาน 90° (Twist-to-Cut):</strong> ปฏิกิริยา CaO + H₂O หยุดร้อนเอง ไม่ลวกปาก</div>
                 <div><strong>ซดมือเดียว / ช้อนพับใต้ฝา:</strong> ทิ้งถังทั่วไปได้เลย · ซีล 360° · แถบสีบอกความร้อน</div>
                 <div><strong>Made in Russia 100%:</strong> โรงงาน MO (69M RUB) + ตู้เอง 30 ตู้ทั่วกรุงมอสโก</div>
@@ -2201,14 +2509,14 @@
               <div class="s2-right reveal d2">
                 <div class="pillar-detail" id="pillarDetailBox">
                   <div>
-                    <div class="mono" style="font-size:16px;color:var(--gold);letter-spacing:0.08em;margin-bottom:8px;" id="pDetailTag">01 · SMART MOBILITY (เด่นอันดับ 1)</div>
-                    <h3 style="font-size:40px;line-height:1.15;margin:0 0 16px 0;color:var(--cream);" id="pDetailTitle">การเดินทางอัจฉริยะ (Smart Mobility)</h3>
-                    <p style="font-size:24px;line-height:1.6;margin:0 0 20px 0;color:var(--gold-soft);" id="pDetailProof"></p>
+                    <div class="mono" style="font-size:18px;font-weight:800;color:var(--gold);letter-spacing:0.1em;margin-bottom:10px;" id="pDetailTag">01 · SMART MOBILITY (เด่นอันดับ 1)</div>
+                    <h3 style="font-size:48px;font-weight:900;line-height:1.14;margin:0 0 18px 0;color:var(--cream);text-shadow:0 4px 16px rgba(0,0,0,0.45);" id="pDetailTitle">การเดินทางอัจฉริยะ (Smart Mobility)</h3>
+                    <p style="font-size:28px;font-weight:500;line-height:1.54;margin:0 0 18px 0;color:var(--gold-soft);" id="pDetailProof"></p>
                   </div>
 
-                  <div id="pDetailGraphic" style="background:rgba(14,22,34,0.65);border:1.5px solid rgba(56,189,248,0.4);border-radius:18px;padding:18px 22px;display:flex;align-items:center;justify-content:center;min-height:230px;"></div>
+                  <div id="pDetailGraphic" style="background:rgba(16,12,22,0.70);border:1.8px solid rgba(217,167,74,0.48);border-radius:20px;padding:18px 22px;display:flex;align-items:center;justify-content:center;min-height:278px;"></div>
 
-                  <div style="background:rgba(255,248,239,0.12);border-left:5px solid var(--gold);padding:18px 22px;border-radius:0 14px 14px 0;font-size:22px;line-height:1.5;color:#FFFFFF;" id="pDetailLink"></div>
+                  <div style="background:rgba(217,167,74,0.16);border:1.5px solid rgba(217,167,74,0.5);border-left:6px solid var(--gold);padding:20px 24px;border-radius:0 16px 16px 0;font-size:26px;font-weight:700;line-height:1.45;color:#FFFFFF;" id="pDetailLink"></div>
                 </div>
               </div>
             </div>
@@ -2246,35 +2554,31 @@
                 <div>
                   <div class="s3-rank">01 · SMART MOBILITY</div>
                   <div class="s3-big-num">18M+</div>
-                  <div style="font-size:26px;font-weight:800;color:#FFFFFF;margin-bottom:14px;text-shadow:0 2px 12px rgba(0,0,0,0.7);">
-                    เที่ยว/วัน (Metro · MCC · MCD)
-                  </div>
-                  <p style="font-size:22px;line-height:1.65;color:rgba(255,248,239,0.95);margin:0;">
+                  <div class="s3-sub-lead">เที่ยว/วัน (Metro · MCC · MCD)</div>
+                  <p class="s3-bullets">
                     • ถี่ทุก <strong>80–90 วินาที</strong><br>
                     • <strong>Face Pay</strong> + บัตร <strong>Troika</strong><br>
                     • รถเมล์ไฟฟ้า <strong>3,000+ คัน</strong>
                   </p>
                 </div>
                 <div class="s3-fit">
-                  <strong>TEPLO·GO:</strong> ตั้งตู้ 30 จุดในสถานี · แตะจ่ายจบใน <strong>15 วินาที</strong>
+                  <strong>TEPLO·GO:</strong> ตั้งตู้ 30 จุดในสถานี · จ่ายจบใน <strong>15 วินาที</strong>
                 </div>
               </article>
 
               <article class="s3-col reveal d2" style="background-image:url('./assets/moscow/kremlin.jpg');">
                 <div>
                   <div class="s3-rank">02 · SMART GOVERNANCE</div>
-                  <div class="s3-big-num">Mos.ru</div>
-                  <div style="font-size:26px;font-weight:800;color:#FFFFFF;margin-bottom:14px;text-shadow:0 2px 12px rgba(0,0,0,0.7);">
-                    Single Window + Active Citizen
-                  </div>
-                  <p style="font-size:22px;line-height:1.65;color:rgba(255,248,239,0.95);margin:0;">
+                  <div class="s3-big-num" style="font-size:94px;">Mos.ru</div>
+                  <div class="s3-sub-lead">Single Window + Active Citizen</div>
+                  <p class="s3-bullets">
                     • Top-down: <strong>Mos.ru</strong> (บริการรัฐ)<br>
                     • Bottom-up: <strong>Active Citizen</strong> (โหวต)<br>
                     • มาตรฐาน <strong>UNECE / ITU U4SSC</strong>
                   </p>
                 </div>
                 <div class="s3-fit">
-                  <strong>TEPLO·GO:</strong> ผ่านกฎหมายครบ 5 หน่วย + ภาษีออนไลน์ <em>KKT 54-FZ</em>
+                  <strong>TEPLO·GO:</strong> กฎหมายครบ 5 หน่วย + ภาษี <em>KKT 54-FZ</em>
                 </div>
               </article>
 
@@ -2282,17 +2586,15 @@
                 <div>
                   <div class="s3-rank">03 · SMART LIVING</div>
                   <div class="s3-big-num">−6°C</div>
-                  <div style="font-size:26px;font-weight:800;color:#FFFFFF;margin-bottom:14px;text-shadow:0 2px 12px rgba(0,0,0,0.7);">
-                    เฉลี่ยหน้าหนาว 5 เดือน (จัดสุด −20°C)
-                  </div>
-                  <p style="font-size:22px;line-height:1.65;color:rgba(255,248,239,0.95);margin:0;">
+                  <div class="s3-sub-lead">เฉลี่ยหน้าหนาว 5 เดือน (จัดสุด −20°C)</div>
+                  <p class="s3-bullets">
                     • แพทย์ดิจิทัล <strong>EMIAS</strong><br>
                     • ท่อความร้อนกลาง <em>District Heating</em><br>
                     • <strong>ช่องว่าง:</strong> มื้อเช้าร้อนระหว่างเดิน
                   </p>
                 </div>
                 <div class="s3-fit">
-                  <strong>TEPLO·GO:</strong> ซุปร้อนเอง <strong>65–75°C</strong> · ซดมือเดียวหรือช้อนพับใต้ฝา
+                  <strong>TEPLO·GO:</strong> ร้อนเอง <strong>65–75°C</strong> · ซดหรือช้อนพับใต้ฝา
                 </div>
               </article>
             </div>
@@ -2326,19 +2628,19 @@
             <div class="s4-grid">
               <!-- Left: Pain Point + Redesigned 3-Flavor Showcase (Mockup Layout) -->
               <div class="s4-panel reveal d1">
-                <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:15px 20px;">
-                  <div style="border-right:1.5px solid var(--stone-line);padding-right:16px;">
-                    <div class="mono" style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:5px;">PAIN POINT (07:00–10:00 น.)</div>
-                    <ul style="margin:0;padding-left:18px;font-size:16.5px;line-height:1.58;">
+                <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 18px;">
+                  <div style="background:rgba(217,30,42,0.055);border:1.5px solid rgba(217,30,42,0.2);border-radius:14px;padding:12px 16px;">
+                    <div class="mono" style="font-size:14.5px;font-weight:800;color:var(--red);margin-bottom:6px;letter-spacing:0.05em;">PAIN POINT (07:00–10:00 น.)</div>
+                    <ul style="margin:0;padding-left:20px;font-size:19.5px;line-height:1.54;font-weight:500;">
                       <li>รีบเปลี่ยนสายกลางหนาว <strong>−6°C</strong> (จัดสุด −20°C)</li>
                       <li>ซุปซูเปอร์ต้องหิ้วไปอุ่นเอง</li>
                       <li>ร้านซุปต่อคิวยาว ใช้ช้อนโต๊ะ</li>
                       <li>ไม่อยากพกกระบอกไปล้าง</li>
                     </ul>
                   </div>
-                  <div>
-                    <div class="mono" style="font-size:13px;font-weight:700;color:var(--burgundy);margin-bottom:5px;">TEPLO·GO SOLUTION</div>
-                    <ul style="margin:0;padding-left:18px;font-size:16.5px;line-height:1.58;">
+                  <div style="background:rgba(90,20,34,0.05);border:1.5px solid rgba(217,167,74,0.48);border-radius:14px;padding:12px 16px;">
+                    <div class="mono" style="font-size:14.5px;font-weight:800;color:var(--burgundy);margin-bottom:6px;letter-spacing:0.05em;">TEPLO·GO SOLUTION</div>
+                    <ul style="margin:0;padding-left:20px;font-size:19.5px;line-height:1.54;font-weight:500;">
                       <li><strong>ทิ้งถังทั่วไปได้เลย</strong> (ไม่ต้องรอเย็น)</li>
                       <li>จ่ายจบ <strong>15 วิ</strong> · หยุดร้อน <strong>65–75°C</strong></li>
                       <li>เต๋า <strong>6 mm</strong> ซดได้ / <strong>ช้อนพับใต้ฝา</strong></li>
@@ -2352,41 +2654,42 @@
                     <button type="button" class="flavor-btn active" data-flavor="0">
                       <img src="./assets/soups/borscht.png" alt="Classic Beef Borscht" loading="lazy">
                       <div>
-                        <div style="font-weight:800;font-size:14.2px;line-height:1.2;">1. Beef Borscht</div>
-                        <div class="mono" style="font-size:11.8px;color:var(--gold);font-weight:700;margin-top:2px;">259 RUB · 250–300 kcal</div>
+                        <div style="font-weight:800;font-size:16px;line-height:1.2;">1. Beef Borscht</div>
+                        <div class="mono" style="font-size:11.5px;color:var(--gold);font-weight:800;margin-top:3px;white-space:nowrap;">259 RUB · 250–300 kcal</div>
                       </div>
                     </button>
                     <button type="button" class="flavor-btn" data-flavor="1">
                       <img src="./assets/soups/buckwheat_mushroom.png" alt="Buckwheat Mushroom Soup" loading="lazy">
                       <div>
-                        <div style="font-weight:800;font-size:14.2px;line-height:1.2;">2. Buckwheat</div>
-                        <div class="mono" style="font-size:11.8px;color:var(--red);font-weight:700;margin-top:2px;">249 RUB · 310–355 kcal</div>
+                        <div style="font-weight:800;font-size:16px;line-height:1.2;">2. Buckwheat</div>
+                        <div class="mono" style="font-size:11.5px;color:var(--red);font-weight:800;margin-top:3px;white-space:nowrap;">249 RUB · 310–355 kcal</div>
                       </div>
                     </button>
                     <button type="button" class="flavor-btn" data-flavor="2">
                       <img src="./assets/soups/herbal_chicken.png" alt="Herbal Chicken Broth" loading="lazy">
                       <div>
-                        <div style="font-weight:800;font-size:14.2px;line-height:1.2;">3. Herbal Chicken</div>
-                        <div class="mono" style="font-size:11.8px;color:var(--red);font-weight:700;margin-top:2px;">229 RUB · 160–195 kcal</div>
+                        <div style="font-weight:800;font-size:16px;line-height:1.2;">3. Herbal Chicken</div>
+                        <div class="mono" style="font-size:11.5px;color:var(--red);font-weight:800;margin-top:3px;white-space:nowrap;">229 RUB · 160–195 kcal</div>
                       </div>
                     </button>
                   </div>
 
-                  <div id="flavorDetailCard" style="flex:1;display:grid;grid-template-columns:1.06fr 0.94fr;gap:16px;align-items:center;">
-                    <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;">
+                  <div style="font-size:19.5px;font-weight:800;color:var(--burgundy);background:var(--stone);border-left:5px solid var(--gold);padding:7px 14px;border-radius:0 10px 10px 0;">
+                    3 เมนูซุปรัสเซียแท้ (400 ml · หั่นเต๋า 6×6×6 mm + ช้อนพับใต้ฝา)
+                  </div>
+
+                  <div id="flavorDetailCard" style="flex:1;display:grid;grid-template-columns:1.12fr 0.88fr;gap:18px;align-items:center;min-height:0;">
+                    <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;height:100%;">
                       <div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-                          <span style="font-size:18px;font-weight:800;color:var(--burgundy);">3 เมนูซุปรัสเซียแท้ (400 ml · หั่นเต๋า 6×6×6 mm + ช้อนพับ)</span>
-                        </div>
-                        <div class="mono" style="font-size:13px;color:var(--red);font-weight:700;" id="flRu">Борщ классический · เนื้อวัว FGIS Mercury</div>
-                        <div style="font-size:24px;font-weight:800;color:var(--burgundy);margin:4px 0 6px;line-height:1.2;" id="flTitle">Classic Beef Borscht (บอร์ชต์เนื้อวัวรัสเซีย)</div>
-                        <p style="margin:0;font-size:16.5px;line-height:1.52;color:var(--ink);" id="flDesc"></p>
+                        <div class="mono" style="font-size:12px;color:var(--red);font-weight:800;line-height:1.35;white-space:nowrap;" id="flRu">Борщ классический · เนื้อวัว FGIS Mercury</div>
+                        <div style="font-size:33px;font-weight:900;color:var(--burgundy);margin:8px 0 12px;line-height:1.16;" id="flTitle">Classic Beef Borscht (บอร์ชต์เนื้อวัวรัสเซีย)</div>
+                        <p style="margin:0;font-size:21.5px;font-weight:500;line-height:1.5;color:var(--ink);" id="flDesc"></p>
                       </div>
-                      <div style="background:var(--burgundy);color:var(--cream);border-radius:16px;padding:13px 18px;font-family:var(--font-mono);font-size:14.5px;line-height:1.8;white-space:nowrap;border:1.5px solid var(--gold);" id="flMacros"></div>
+                      <div style="background:linear-gradient(145deg,#5F1625 0%,#3B0A14 100%);color:var(--cream);border-radius:16px;padding:15px 20px;font-family:var(--font-mono);font-size:17.5px;font-weight:700;line-height:1.72;border:2px solid var(--gold);box-shadow:0 10px 22px rgba(52,8,18,0.2);" id="flMacros"></div>
                     </div>
 
-                    <div style="display:flex;align-items:center;justify-content:center;height:100%;background:radial-gradient(circle, rgba(217,167,74,0.22) 0%, transparent 72%);border-radius:20px;">
-                      <img id="flSoupImg" src="./assets/soups/borscht.png" alt="ภาพเมนูซุป TEPLO·GO" style="width:356px;height:356px;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,0.26));">
+                    <div style="display:flex;align-items:center;justify-content:center;height:100%;background:radial-gradient(circle, rgba(217,167,74,0.26) 0%, transparent 72%);border-radius:20px;">
+                      <img id="flSoupImg" src="./assets/soups/borscht.png" alt="ภาพเมนูซุป TEPLO·GO" style="width:360px;height:360px;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(0,0,0,0.28));">
                     </div>
                   </div>
                 </div>
@@ -2394,19 +2697,19 @@
 
               <!-- Right: 30 Owned Vending Fleet + Full-Bleed Moscow Photo Overlay Card -->
               <div class="s4-panel reveal d2">
-                <div class="card-burgundy" style="padding:14px 20px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-                    <span class="mono" style="font-size:13px;color:var(--gold);font-weight:700;">OWNED SMART VENDING FLEET (13M RUB ≈ 5.40 ลบ.)</span>
-                    <button type="button" id="openVendingSpecBtn" class="btn btn-gold" style="padding:5px 13px;font-size:12.8px;font-weight:800;border-radius:999px;white-space:nowrap;cursor:pointer;">🔍 ดูตู้ Smart Vending 3D ↗</button>
+                <div class="card-burgundy" style="padding:16px 20px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+                    <span class="mono" style="font-size:15px;color:var(--gold);font-weight:800;letter-spacing:0.04em;">OWNED SMART VENDING FLEET (13M RUB ≈ 5.40 ลบ.)</span>
+                    <button type="button" id="openVendingSpecBtn" class="btn btn-gold" style="padding:7px 15px;font-size:14px;font-weight:800;border-radius:999px;white-space:nowrap;cursor:pointer;">🔍 ดูตู้ Smart Vending 3D ↗</button>
                   </div>
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14.2px;">
-                    <div style="background:rgba(255,248,239,0.1);border-radius:12px;padding:9px 12px;">
-                      <strong style="color:var(--gold);">Indoor 25 ตู้</strong> (<em>Unicum Lift / VendShop</em>)<br>
-                      <span class="mono">~400k RUB</span> = 10M RUB <span class="thb">(≈4.15 ลบ.)</span> · <strong>~180–240 ใบ/ตู้</strong>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:16.5px;line-height:1.45;">
+                    <div style="background:rgba(255,248,239,0.12);border:1px solid rgba(217,167,74,0.34);border-radius:13px;padding:11px 14px;">
+                      <strong style="color:var(--gold);font-size:20px;">Indoor 25 ตู้</strong> <span style="font-size:14.5px;opacity:0.9;">(<em>Unicum / VendShop</em>)</span><br>
+                      <span class="mono" style="font-weight:800;">~400k</span> = <strong>10M RUB</strong> <span class="thb">(≈4.15 ลบ.)</span> · <strong>~180–240 ใบ/ตู้</strong>
                     </div>
-                    <div style="background:rgba(255,248,239,0.1);border-radius:12px;padding:9px 12px;">
-                      <strong style="color:var(--gold);">Outdoor 5 ตู้</strong> (<em>Own Kiosk + Heater</em>)<br>
-                      <span class="mono">~600k RUB</span> = 3M RUB <span class="thb">(≈1.25 ลบ.)</span> · <strong>+10…+20°C 24 ชม.</strong>
+                    <div style="background:rgba(255,248,239,0.12);border:1px solid rgba(217,167,74,0.34);border-radius:13px;padding:11px 14px;">
+                      <strong style="color:var(--gold);font-size:20px;">Outdoor 5 ตู้</strong> <span style="font-size:14.5px;opacity:0.9;">(<em>Own Kiosk + Heater</em>)</span><br>
+                      <span class="mono" style="font-weight:800;">~600k</span> = <strong>3M RUB</strong> <span class="thb">(≈1.25 ลบ.)</span> · <strong>+10…+20°C 24 ชม.</strong>
                     </div>
                   </div>
                 </div>
@@ -2414,12 +2717,12 @@
                 <div class="s4-loc-hero">
                   <img class="s4-loc-bg" id="locPhotoImg" src="./assets/moscow/metro.jpg" alt="สถานที่จริงในกรุงมอสโก" loading="lazy">
                   <div class="s4-loc-scrim"></div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;color:#FFF8EF;text-shadow:0 2px 10px rgba(0,0,0,0.85);">
-                    <span id="locPhotoCap" style="font-size:18px;font-weight:800;">สถานี Moscow Metro / MCC / MCD — ทำเลทราฟฟิกหนาแน่นอันดับ 1</span>
-                    <span class="mono" style="font-size:12px;font-weight:800;color:var(--gold);background:rgba(16,6,10,0.7);padding:4px 10px;border-radius:999px;border:1px solid var(--gold);">REAL MOSCOW SITE</span>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;color:#FFF8EF;text-shadow:0 2px 12px rgba(0,0,0,0.9);">
+                    <span id="locPhotoCap" style="font-size:22px;font-weight:800;line-height:1.25;">สถานี Moscow Metro / MCC / MCD — ทำเลทราฟฟิกหนาแน่นอันดับ 1</span>
+                    <span class="mono" style="font-size:12.5px;font-weight:800;color:var(--gold);background:rgba(16,6,10,0.78);padding:5px 12px;border-radius:999px;border:1.5px solid var(--gold);white-space:nowrap;">REAL MOSCOW SITE</span>
                   </div>
                   <div class="loc-grid" id="locGrid"></div>
-                  <div id="locDetailBox" style="background:rgba(255,250,244,0.92);backdrop-filter:blur(8px);border:1.5px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:15.5px;line-height:1.48;color:var(--ink);"></div>
+                  <div id="locDetailBox" style="background:rgba(255,250,244,0.95);backdrop-filter:blur(8px);border:2px solid var(--gold);border-radius:15px;padding:14px 18px;font-size:19.5px;font-weight:500;line-height:1.48;color:var(--ink);"></div>
                 </div>
               </div>
             </div>
@@ -2504,8 +2807,8 @@
               <!-- Right 40%: 7-Part BOM Cost & Russian Partner Inspector (Static Own-Factory BOM) -->
               <div class="s5-bom-col reveal d2">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                  <div style="font-weight:800;font-size:20px;color:var(--burgundy);">BOM 7 ชิ้น (100% Russia)</div>
-                  <div class="head-badge" style="font-size:14px;padding:6px 14px;">BOM โรงงานเอง: 126 RUB (≈52 บ.)</div>
+                  <div style="font-weight:900;font-size:24px;color:var(--burgundy);">BOM 7 ชิ้น (100% Russia)</div>
+                  <div class="head-badge" style="font-size:17px;padding:7px 16px;">BOM โรงงานเอง: 126 RUB (≈52 บ.)</div>
                 </div>
 
                 <div class="bom-list" id="bomList"></div>
@@ -2514,13 +2817,13 @@
                   <div class="bom-3d-box">
                     <img id="bomPartImg" src="./assets/bom_3d/bom_1.png" alt="โมเดล 3D ชิ้นส่วน BOM TEPLO·GO 400 ml" loading="lazy">
                   </div>
-                  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;height:100%;">
+                  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;">
                     <div>
-                      <div class="mono" style="font-size:13.5px;font-weight:800;color:var(--red);" id="bomPartnerTag"></div>
-                      <div style="font-size:23px;font-weight:800;color:var(--burgundy);line-height:1.22;margin:4px 0 8px;" id="bomItemTitle"></div>
-                      <div style="font-size:18px;line-height:1.52;color:var(--ink);" id="bomItemDesc"></div>
+                      <div class="mono" style="font-size:15.5px;font-weight:800;color:var(--red);" id="bomPartnerTag"></div>
+                      <div style="font-size:21px;font-weight:900;color:var(--burgundy);line-height:1.22;margin:6px 0 10px;" id="bomItemTitle"></div>
+                      <div style="font-size:20px;font-weight:500;line-height:1.5;color:var(--ink);" id="bomItemDesc"></div>
                     </div>
-                    <div class="mono" style="font-size:15.5px;font-weight:800;color:var(--cream);background:var(--burgundy);padding:9px 14px;border-radius:10px;border-left:4px solid var(--gold);" id="bomItemCost"></div>
+                    <div class="mono" style="font-size:14.5px;font-weight:800;color:var(--cream);background:var(--burgundy);padding:11px 14px;border-radius:12px;border-left:5px solid var(--gold);white-space:nowrap;" id="bomItemCost"></div>
                   </div>
                 </div>
               </div>
@@ -2566,29 +2869,29 @@
                   </div>
 
                   <div class="s6-steps-col">
-                    <div class="mono" style="font-size:13px;font-weight:800;color:var(--gold);letter-spacing:0.08em;">CONTINUOUS 3D THERMAL CYCLE · AUTO LOOP</div>
+                    <div class="mono" style="font-size:14.5px;font-weight:800;color:var(--gold);letter-spacing:0.1em;">CONTINUOUS 3D THERMAL CYCLE · AUTO LOOP</div>
 
                     <div class="s6-step-card active" id="s6Step1">
                       <div class="s6-step-num" style="background:#D9A74A;color:#1A1416;">1</div>
                       <div>
-                        <div style="font-size:18px;font-weight:800;color:#FFF8EF;line-height:1.25;">บิดฐาน 90° ฉีกฟอยล์ 360° (0–30 วิ)</div>
-                        <div style="font-size:14.5px;color:#F3DFB6;margin-top:3px;">น้ำ 45 ml ไหลท่วมซอง CaO + เปิดร่องระบายไอน้ำ [EST.]</div>
+                        <div style="font-size:22px;font-weight:900;color:#FFF8EF;line-height:1.2;">บิดฐาน 90° ฉีกฟอยล์ 360° (0–30 วิ)</div>
+                        <div style="font-size:17px;color:#F3DFB6;margin-top:4px;font-weight:500;">น้ำ 45 ml ไหลท่วมซอง CaO + เปิดร่องระบายไอน้ำ [EST.]</div>
                       </div>
                     </div>
 
                     <div class="s6-step-card" id="s6Step2">
                       <div class="s6-step-num" style="background:#38BDF8;color:#0F172A;">2</div>
                       <div>
-                        <div style="font-size:18px;font-weight:800;color:#FFF8EF;line-height:1.25;">คายความร้อน ΔH° = −65.2 kJ/mol (3–4 นาที)</div>
-                        <div style="font-size:14.5px;color:#E2E8F0;margin-top:3px;">ไอน้ำโอบถ้วย 128 mm · แถบสีเปลี่ยน น้ำเงิน → เหลือง</div>
+                        <div style="font-size:22px;font-weight:900;color:#FFF8EF;line-height:1.2;">คายความร้อน ΔH° = −65.2 kJ/mol (3–4 นาที)</div>
+                        <div style="font-size:17px;color:#E2E8F0;margin-top:4px;font-weight:500;">ไอน้ำโอบถ้วย 128 mm · แถบสีเปลี่ยน น้ำเงิน → เหลือง</div>
                       </div>
                     </div>
 
                     <div class="s6-step-card" id="s6Step3">
                       <div class="s6-step-num" style="background:#E52222;color:#FFF8EF;">3</div>
                       <div>
-                        <div style="font-size:18px;font-weight:800;color:#FFF8EF;line-height:1.25;">หยุดร้อนเอง 65–75°C (6–10 นาที)</div>
-                        <div style="font-size:14.5px;color:#F3DFB6;margin-top:3px;">ไม่เดือด ไม่ลวกปาก · ซดได้หรือใช้ช้อนพับใต้ฝา</div>
+                        <div style="font-size:22px;font-weight:900;color:#FFF8EF;line-height:1.2;">หยุดร้อนเอง 65–75°C (6–10 นาที)</div>
+                        <div style="font-size:17px;color:#F3DFB6;margin-top:4px;font-weight:500;">ไม่เดือด ไม่ลวกปาก · ซดได้หรือใช้ช้อนพับใต้ฝา</div>
                       </div>
                     </div>
                   </div>
@@ -2596,56 +2899,58 @@
 
                 <div class="s6-chem-row">
                   <div class="card" style="padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <strong style="font-size:19px;color:var(--burgundy);">📈 กราฟอุณหภูมิซุป 400 ml (15°C → 72°C)</strong>
-                      <span class="mono" style="font-size:14px;font-weight:800;color:var(--red);background:rgba(217,30,42,0.1);padding:4px 10px;border-radius:999px;">6–10 นาที</span>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                      <strong style="font-size:21px;font-weight:800;color:var(--burgundy);">กราฟอุณหภูมิซุป 400 ml (15°C → 72°C)</strong>
+                      <span class="mono" style="font-size:15.5px;font-weight:800;color:var(--red);background:rgba(217,30,42,0.12);padding:5px 12px;border-radius:999px;white-space:nowrap;">6–10 นาที</span>
                     </div>
-                    <svg viewBox="0 0 460 190" style="width:100%;flex:1;min-height:245px;" preserveAspectRatio="none" role="img" aria-label="กราฟอุณหภูมิ 15 ถึง 72 องศาเซลเซียส">
-                      <rect x="46" y="10" width="404" height="44" fill="rgba(217,30,42,0.13)"/>
-                      <text x="315" y="36" text-anchor="end" font-size="14" font-family="Sarabun" fill="#D91E2A" font-weight="800">65–75°C พร้อมดื่ม (🔴 แดง)</text>
-                      <rect x="46" y="54" width="404" height="56" fill="rgba(217,167,74,0.16)"/>
-                      <text x="442" y="86" text-anchor="end" font-size="14" font-family="Sarabun" fill="#8A5E00" font-weight="800">40–60°C กำลังอุ่น (🟡 เหลือง)</text>
-                      <line x1="46" y1="162" x2="450" y2="162" stroke="#1A1416" stroke-width="2.5"/>
-                      <line x1="46" y1="10" x2="46" y2="162" stroke="#1A1416" stroke-width="2.5"/>
-                      <path d="M 46 154 C 106 148, 146 112, 212 74 C 278 38, 342 26, 442 28" fill="none" stroke="#D91E2A" stroke-width="5.5" stroke-linecap="round"/>
-                      <circle cx="46" cy="154" r="7.5" fill="#1E78FF"/>
-                      <circle cx="212" cy="74" r="7.5" fill="#FFB800"/>
-                      <circle cx="372" cy="28" r="8.5" fill="#D91E2A"/>
-                      <text x="38" y="158" text-anchor="end" font-size="13.5" font-family="JetBrains Mono" font-weight="800">15°</text>
-                      <text x="38" y="104" text-anchor="end" font-size="13.5" font-family="JetBrains Mono" font-weight="800">40°</text>
-                      <text x="38" y="32" text-anchor="end" font-size="13.5" font-family="JetBrains Mono" font-weight="800">72°</text>
-                      <text x="50" y="182" font-size="13.5" font-family="JetBrains Mono" font-weight="800">0m</text>
-                      <text x="196" y="182" font-size="13.5" font-family="JetBrains Mono" font-weight="800">3–4m</text>
-                      <text x="352" y="182" font-size="13.5" font-family="JetBrains Mono" font-weight="800">6–10m</text>
+                    <svg viewBox="0 0 540 245" style="width:100%;flex:1;min-height:0;" role="img" aria-label="กราฟอุณหภูมิ 15 ถึง 72 องศาเซลเซียส">
+                      <rect x="58" y="14" width="464" height="58" rx="4" fill="rgba(217,30,42,0.12)"/>
+                      <circle cx="80" cy="43" r="7" fill="#D91E2A"/>
+                      <text x="94" y="49" font-size="16.5" font-family="Noto Sans Thai, Sarabun" fill="#B0141F" font-weight="800">65–75°C พร้อมดื่ม (แดง)</text>
+                      <rect x="58" y="72" width="464" height="72" fill="rgba(217,167,74,0.16)"/>
+                      <circle cx="312" cy="110" r="6.5" fill="#D97706"/>
+                      <text x="325" y="115" font-size="16" font-family="Noto Sans Thai, Sarabun" fill="#7A4E00" font-weight="800">40–60°C กำลังอุ่น (เหลือง)</text>
+                      <line x1="58" y1="204" x2="522" y2="204" stroke="#161012" stroke-width="3"/>
+                      <line x1="58" y1="14" x2="58" y2="204" stroke="#161012" stroke-width="3"/>
+                      <path d="M 58 192 C 128 184, 178 142, 250 96 C 324 50, 398 34, 512 36" fill="none" stroke="#D91E2A" stroke-width="6.5" stroke-linecap="round"/>
+                      <circle cx="58" cy="192" r="9" fill="#1E78FF" stroke="#FFFFFF" stroke-width="2.5"/>
+                      <circle cx="250" cy="96" r="9" fill="#FFB800" stroke="#FFFFFF" stroke-width="2.5"/>
+                      <circle cx="436" cy="36" r="10" fill="#D91E2A" stroke="#FFFFFF" stroke-width="2.5"/>
+                      <text x="48" y="198" text-anchor="end" font-size="16" font-family="JetBrains Mono" font-weight="800" fill="#161012">15°</text>
+                      <text x="48" y="132" text-anchor="end" font-size="16" font-family="JetBrains Mono" font-weight="800" fill="#161012">40°</text>
+                      <text x="48" y="42" text-anchor="end" font-size="16" font-family="JetBrains Mono" font-weight="800" fill="#D91E2A">72°</text>
+                      <text x="58" y="232" font-size="16" font-family="JetBrains Mono" font-weight="800" fill="#161012">0m</text>
+                      <text x="230" y="232" font-size="16" font-family="JetBrains Mono" font-weight="800" fill="#161012">3–4m</text>
+                      <text x="410" y="232" font-size="16" font-family="JetBrains Mono" font-weight="800" fill="#D91E2A">6–10m</text>
                     </svg>
-                    <div class="mono" style="font-size:13px;font-weight:700;color:var(--burgundy);background:var(--stone);padding:8px 12px;border-radius:10px;text-align:center;">CaO (70–80g) + H₂O (45 ml) → Self-Limiting 65–75°C ไม่เดือดเกิน · ไร้ก๊าซ H₂ [EST.]</div>
+                    <div class="mono" style="font-size:12.4px;font-weight:800;color:var(--burgundy);background:var(--stone);padding:9px 10px;border-radius:10px;text-align:center;white-space:nowrap;">CaO (70–80g) + H₂O (45 ml) → Self-Limiting 65–75°C · ไร้ก๊าซ H₂ [EST.]</div>
                   </div>
 
                   <div class="card-stone" style="padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                      <strong style="font-size:18px;color:var(--burgundy);">🔬 ไมโครแคปซูล Leuco Dye</strong>
-                      <div style="display:flex;gap:4px;">
-                        <button type="button" class="btn" data-mc="cold" style="padding:4px 9px;font-size:12.5px;">🔵 &lt;40°</button>
-                        <button type="button" class="btn" data-mc="warm" style="padding:4px 9px;font-size:12.5px;">🟡 50°</button>
-                        <button type="button" class="btn active" data-mc="hot" style="padding:4px 9px;font-size:12.5px;">🔴 70°</button>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                      <strong style="font-size:20px;font-weight:800;color:var(--burgundy);">ไมโครแคปซูล Leuco Dye (3 สี)</strong>
+                      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                        <button type="button" class="btn" data-mc="cold" style="padding:5px 8px;font-size:14px;">🔵 &lt;40°</button>
+                        <button type="button" class="btn" data-mc="warm" style="padding:5px 8px;font-size:14px;">🟡 50°</button>
+                        <button type="button" class="btn active" data-mc="hot" style="padding:5px 8px;font-size:14px;">🔴 70°</button>
                       </div>
                     </div>
-                    <svg viewBox="0 0 420 155" style="width:100%;flex:1;min-height:175px;" role="img" aria-label="กลไกไมโครแคปซูล Leuco Dye">
+                    <svg viewBox="0 0 420 155" style="width:100%;flex:1;min-height:0;" role="img" aria-label="กลไกไมโครแคปซูล Leuco Dye">
                       <rect x="8" y="10" width="404" height="135" rx="66" fill="#FFF8EF" stroke="#5A1422" stroke-width="3.5"/>
                       <rect id="mcBg" x="18" y="20" width="384" height="115" rx="56" fill="rgba(229,34,34,0.16)"/>
                       <g id="mcDye" transform="translate(0,0)">
                         <circle cx="106" cy="78" r="32" fill="#E52222"/>
-                        <text x="106" y="83" text-anchor="middle" fill="#FFF" font-size="13.5" font-family="JetBrains Mono" font-weight="800">DYE</text>
+                        <text x="106" y="83" text-anchor="middle" fill="#FFF" font-size="14" font-family="JetBrains Mono" font-weight="800">DYE</text>
                       </g>
                       <g id="mcDev" transform="translate(36,0)">
                         <circle cx="176" cy="78" r="32" fill="#5A1422"/>
-                        <text x="176" y="83" text-anchor="middle" fill="#D9A74A" font-size="12" font-family="JetBrains Mono" font-weight="800">NON-BPA</text>
+                        <text x="176" y="83" text-anchor="middle" fill="#D9A74A" font-size="12.5" font-family="JetBrains Mono" font-weight="800">NON-BPA</text>
                       </g>
-                      <rect x="262" y="38" width="126" height="80" rx="16" fill="#1A1416"/>
-                      <text x="325" y="66" text-anchor="middle" fill="#D9A74A" font-size="12" font-family="JetBrains Mono" font-weight="800">SOLVENT Tm</text>
-                      <text id="mcStateText" x="325" y="94" text-anchor="middle" fill="#FFF8EF" font-size="14" font-family="Sarabun" font-weight="800">หลอมเหลว ≥65°C</text>
+                      <rect x="256" y="36" width="134" height="84" rx="16" fill="#1A1416"/>
+                      <text x="323" y="66" text-anchor="middle" fill="#D9A74A" font-size="12.5" font-family="JetBrains Mono" font-weight="800">SOLVENT Tm</text>
+                      <text id="mcStateText" x="323" y="96" text-anchor="middle" fill="#FFF8EF" font-size="15.5" font-family="Noto Sans Thai, Sarabun" font-weight="800">หลอมเหลว ≥65°C</text>
                     </svg>
-                    <div id="mcCaption" style="font-size:15.5px;line-height:1.45;color:var(--ink);background:var(--white);padding:10px 12px;border-radius:12px;border-left:4px solid var(--red);">
+                    <div id="mcCaption" style="font-size:15.5px;font-weight:500;line-height:1.45;color:var(--ink);background:var(--white);padding:10px 13px;border-radius:12px;border-left:5px solid var(--red);">
                       ตัวทำละลายหลอมเหลวแยก <strong>Leuco Dye</strong> ออกจาก Developer → เผยชั้นสีแดงพร้อมดื่ม (Zero Migration)
                     </div>
                   </div>
@@ -2654,21 +2959,21 @@
 
               <!-- Right: Full-Height Modern Telegram Mini App (Zero Whitespace) -->
               <div class="loyalty-phone reveal d2">
-                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(217,167,74,0.38);padding-bottom:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(217,167,74,0.42);padding-bottom:12px;">
                   <div>
-                    <div class="mono" style="font-size:12.5px;color:var(--gold);letter-spacing:0.06em;">TELEGRAM MINI APP · @TeploGoMoscowBot</div>
-                    <h3 style="margin:3px 0 0 0;font-size:25px;color:var(--cream);">Unique QR Loyalty (ใต้ฝาฟอยล์)</h3>
+                    <div class="mono" style="font-size:14px;font-weight:800;color:var(--gold);letter-spacing:0.06em;">TELEGRAM MINI APP · @TeploGoMoscowBot</div>
+                    <h3 style="margin:4px 0 0 0;font-size:30px;font-weight:900;color:var(--cream);">Unique QR Loyalty (ใต้ฝาฟอยล์)</h3>
                   </div>
-                  <span class="head-badge" id="loyaltyCountBadge" style="font-size:16px;padding:8px 16px;">0 / 8 แต้ม</span>
+                  <span class="head-badge" id="loyaltyCountBadge" style="font-size:20px;padding:9px 18px;">0 / 8 แต้ม</span>
                 </div>
 
-                <div style="background:rgba(255,248,239,0.09);border:1.5px solid rgba(217,167,74,0.48);border-radius:16px;padding:13px 16px;">
+                <div style="background:rgba(255,248,239,0.10);border:1.6px solid rgba(217,167,74,0.52);border-radius:16px;padding:14px 18px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
                     <div>
-                      <div class="mono" style="font-size:12.5px;color:var(--gold);font-weight:800;" id="loyaltyStatusTag">STEP 1: ลอกฝาฟอยล์ → สแกน Unique QR</div>
-                      <div style="font-size:17px;font-weight:800;color:var(--cream);margin-top:3px;" id="loyaltyStatusMsg">1 กระบอก = 1 แต้ม · ครบ 8 แต้ม ฟรี 1 กระบอก!</div>
+                      <div class="mono" style="font-size:14px;color:var(--gold);font-weight:800;" id="loyaltyStatusTag">STEP 1: ลอกฝาฟอยล์ → สแกน Unique QR</div>
+                      <div style="font-size:21px;font-weight:800;color:var(--cream);margin-top:4px;line-height:1.25;" id="loyaltyStatusMsg">1 กระบอก = 1 แต้ม · ครบ 8 แต้ม ฟรี 1 กระบอก!</div>
                     </div>
-                    <span class="mono" id="loyaltyPctBadge" style="font-size:18px;font-weight:800;color:var(--gold);">0%</span>
+                    <span class="mono" id="loyaltyPctBadge" style="font-size:26px;font-weight:800;color:var(--gold);">0%</span>
                   </div>
                   <div class="loyalty-progress-track">
                     <div class="loyalty-progress-fill" id="loyaltyProgressFill"></div>
@@ -2677,41 +2982,41 @@
 
                 <div class="stamp-grid" id="loyaltyStampGrid"></div>
 
-                <div id="loyaltyVoucherBox" style="background:var(--cream);color:var(--ink);border-radius:18px;padding:15px 17px;border:2.5px solid var(--gold);display:flex;flex-direction:column;gap:10px;">
+                <div id="loyaltyVoucherBox" style="background:var(--cream);color:var(--ink);border-radius:18px;padding:15px 18px;border:2.5px solid var(--gold);display:flex;flex-direction:column;gap:10px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
                     <div style="flex:1;">
-                      <div class="mono" style="font-size:12px;font-weight:800;color:var(--red);" id="voucherTitle">REWARD PROGRESS (8 FREE 1)</div>
-                      <div style="font-size:18px;font-weight:800;color:var(--burgundy);margin:3px 0;" id="voucherPrice">สะสม 0/8 แต้ม เพื่อปลดล็อกซุปฟรี 249 RUB (≈103 บ.)</div>
-                      <div style="font-size:13.5px;color:var(--ink-muted);" id="voucherSub">ต้นทุนสิทธิ์ QR เฉลี่ย ~12 RUB (≈5 บ./กระบอก · ~5% ของราคาขาย)</div>
+                      <div class="mono" style="font-size:13.5px;font-weight:800;color:var(--red);" id="voucherTitle">REWARD PROGRESS (8 FREE 1)</div>
+                      <div style="font-size:21px;font-weight:900;color:var(--burgundy);margin:3px 0;line-height:1.25;" id="voucherPrice">สะสม 0/8 แต้ม เพื่อปลดล็อกซุปฟรี 249 RUB (≈103 บ.)</div>
+                      <div style="font-size:13.5px;font-weight:600;color:var(--ink-muted);white-space:nowrap;" id="voucherSub">ต้นทุนสิทธิ์ QR เฉลี่ย ~12 RUB (≈5 บ./กระบอก · ~5% ของราคาขาย)</div>
                     </div>
                     <div id="voucherMiniQr" style="width:84px;height:84px;background:#fff;border:2px solid var(--burgundy);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;"></div>
-                    <div class="mono" style="background:var(--burgundy);color:var(--gold);padding:10px 12px;border-radius:12px;font-size:12.5px;font-weight:800;text-align:center;flex-shrink:0;" id="voucherCode">PROGRESS<br>0 / 8</div>
+                    <div class="mono" style="background:var(--burgundy);color:var(--gold);padding:10px 13px;border-radius:12px;font-size:13.5px;font-weight:800;text-align:center;flex-shrink:0;" id="voucherCode">PROGRESS<br>0 / 8</div>
                   </div>
-                  <div id="voucherRedeemSteps" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;font-weight:800;color:var(--burgundy);border-top:1.5px dashed var(--stone-line);padding-top:9px;">
-                    <div style="background:rgba(90,20,34,0.07);padding:7px 8px;border-radius:9px;text-align:center;">1. รับ QR <span class="mono">FREE-8842</span></div>
-                    <div style="background:rgba(90,20,34,0.07);padding:7px 8px;border-radius:9px;text-align:center;">2. สแกนที่หน้าตู้ Unicum</div>
-                    <div style="background:rgba(45,122,79,0.14);color:#1E5F3A;padding:7px 8px;border-radius:9px;text-align:center;">3. รับซุปฟรี 1 กระบอก!</div>
+                  <div id="voucherRedeemSteps" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:14.5px;font-weight:800;color:var(--burgundy);border-top:1.5px dashed var(--stone-line);padding-top:10px;">
+                    <div style="background:rgba(90,20,34,0.08);padding:8px 8px;border-radius:10px;text-align:center;">1. รับ QR <span class="mono">FREE-8842</span></div>
+                    <div style="background:rgba(90,20,34,0.08);padding:8px 8px;border-radius:10px;text-align:center;">2. สแกนที่หน้าตู้ Unicum</div>
+                    <div style="background:rgba(45,122,79,0.16);color:#1E5F3A;padding:8px 8px;border-radius:10px;text-align:center;">3. รับซุปฟรี 1 กระบอก!</div>
                   </div>
                 </div>
 
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:var(--gold-soft);">
-                  <div style="background:rgba(255,248,239,0.07);border:1px solid rgba(217,167,74,0.32);border-radius:12px;padding:9px 11px;">
-                    <strong style="color:var(--gold);">⚡ Morning −15% (07:00–09:30)</strong><br><span style="opacity:0.85;">เว็บ ~600–800k · Cloud ~45–65k/ด.</span>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:15px;color:var(--gold-soft);line-height:1.4;">
+                  <div style="background:rgba(255,248,239,0.09);border:1.5px solid rgba(217,167,74,0.38);border-radius:13px;padding:10px 13px;">
+                    <strong style="color:var(--gold);font-size:17px;">Morning −15% (07:00–09:30)</strong><br><span style="opacity:0.9;">เว็บ ~600–800k · Cloud ~45–65k/ด.</span>
                   </div>
-                  <div style="background:rgba(255,248,239,0.07);border:1px solid rgba(217,167,74,0.32);border-radius:12px;padding:9px 11px;">
-                    <strong style="color:#4ADE80;">💬 Official Customer Service</strong><br><span style="opacity:0.85;">@TeploGoSupport / VK (ตรวจ Lot)</span>
+                  <div style="background:rgba(255,248,239,0.09);border:1.5px solid rgba(217,167,74,0.38);border-radius:13px;padding:10px 13px;">
+                    <strong style="color:#4ADE80;font-size:17px;">Official Customer Service</strong><br><span style="opacity:0.9;">@TeploGoSupport / VK (ตรวจ Lot)</span>
                   </div>
                 </div>
 
                 <div style="display:flex;flex-direction:column;gap:9px;">
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                    <button type="button" class="btn btn-gold" id="loyaltyScanBtn" style="padding:11px 14px;font-size:15.5px;">📷 สแกนฝา (+1 แต้ม)</button>
-                    <button type="button" class="btn btn-red" id="loyaltyAutoBtn" style="padding:11px 14px;font-size:15.5px;">▶ Auto Demo (0→8)</button>
+                    <button type="button" class="btn btn-gold" id="loyaltyScanBtn" style="padding:12px 14px;font-size:17.5px;font-weight:800;">📷 สแกนฝา (+1 แต้ม)</button>
+                    <button type="button" class="btn btn-red" id="loyaltyAutoBtn" style="padding:12px 14px;font-size:17.5px;font-weight:800;">▶ Auto Demo (0→8)</button>
                   </div>
-                  <div style="display:grid;grid-template-columns:1fr 1fr 96px;gap:10px;">
-                    <button type="button" class="btn" id="loyaltyMorningBtn" style="font-size:14px;padding:9px 10px;">⚡ Morning −15%</button>
-                    <button type="button" class="btn" id="loyaltySupportBtn" style="font-size:13.5px;padding:9px 10px;">💬 ศูนย์ดูแลลูกค้า</button>
-                    <button type="button" class="btn" id="loyaltyResetBtn" style="font-size:14px;padding:9px 10px;">รีเซ็ต</button>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 104px;gap:10px;">
+                    <button type="button" class="btn" id="loyaltyMorningBtn" style="font-size:15.5px;padding:10px 10px;">⚡ Morning −15%</button>
+                    <button type="button" class="btn" id="loyaltySupportBtn" style="font-size:15px;padding:10px 10px;">💬 ศูนย์ดูแลลูกค้า</button>
+                    <button type="button" class="btn" id="loyaltyResetBtn" style="font-size:15.5px;padding:10px 10px;">รีเซ็ต</button>
                   </div>
                 </div>
               </div>
@@ -2740,11 +3045,11 @@
           <header class="slide-head">
             <div>
               <div class="kicker"><span class="kicker-dot"></span> OWN FACTORY MOSCOW OBLAST (69M RUB ≈ 28.64 ลบ.) &amp; ZERO COLD-CHAIN</div>
-              <h2 class="slide-title" style="font-size:35px;">ขั้นตอนการผลิตในโรงงาน 8 ขั้นตอน (0.3 ha / 800 m²) &amp; <span class="mono" style="font-size:29px;color:var(--red);">Container ROP 16,200</span></h2>
+              <h2 class="slide-title" style="font-size:33px;white-space:nowrap;">ขั้นตอนผลิตโรงงาน 8 ขั้น (0.3 ha / 800 m²) &amp; <span class="mono" style="font-size:28px;color:var(--red);">Container ROP 16,200</span></h2>
             </div>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="btn active" id="s7TabFactory">🏭 Tab 1: กระบวนการผลิต 8 ขั้น</button>
-              <button type="button" class="btn" id="s7TabLogistics">🚛 Tab 2: โลจิสติกส์ Container 5 สถานี</button>
+            <div style="display:flex;gap:8px;flex-shrink:0;">
+              <button type="button" class="btn active" id="s7TabFactory" style="white-space:nowrap;padding:9px 15px;">🏭 Tab 1: ผลิต 8 ขั้น</button>
+              <button type="button" class="btn" id="s7TabLogistics" style="white-space:nowrap;padding:9px 15px;">🚛 Tab 2: Container 5 สถานี</button>
             </div>
           </header>
 
@@ -2752,12 +3057,12 @@
             <!-- TAB 1: ISOMETRIC ILLUSTRATED 8-STEP FACTORY WORKFLOW -->
             <div class="s7-tab-panel active" id="s7PanelFactory">
               <div class="card" style="padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <div style="font-weight:800;font-size:19.5px;color:var(--burgundy);">ผังภาพ 3D Isometric 8 ขั้นตอนทางเดียวตามมาตรฐาน SanPiN (คลิกขั้นตอนที่ 1–8)</div>
-                  <div style="display:flex;gap:8px;">
-                    <button type="button" class="btn active" id="layerFlowBtn" style="padding:6px 13px;font-size:13.5px;">[1] SanPiN Flow</button>
-                    <button type="button" class="btn active" id="layerFireBtn" style="padding:6px 13px;font-size:13.5px;">[2] MChS Fire</button>
-                    <button type="button" class="btn active" id="layerStaffBtn" style="padding:6px 13px;font-size:13.5px;">[3] Staff &amp; CCP</button>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                  <div style="font-weight:800;font-size:19.5px;color:var(--burgundy);white-space:nowrap;">ผังภาพ 3D Isometric 8 ขั้นตอนทางเดียว SanPiN (คลิก 1–8)</div>
+                  <div style="display:flex;gap:7px;flex-shrink:0;">
+                    <button type="button" class="btn active" id="layerFlowBtn" style="padding:6px 12px;font-size:13.5px;white-space:nowrap;">[1] SanPiN Flow</button>
+                    <button type="button" class="btn active" id="layerFireBtn" style="padding:6px 12px;font-size:13.5px;white-space:nowrap;">[2] MChS Fire</button>
+                    <button type="button" class="btn active" id="layerStaffBtn" style="padding:6px 12px;font-size:13.5px;white-space:nowrap;">[3] Staff &amp; CCP</button>
                   </div>
                 </div>
 
@@ -2878,73 +3183,88 @@
                   </g>
                 </svg>
 
-                <div class="card-stone" id="cadZoneInfo" style="padding:16px 22px;font-size:18.5px;line-height:1.5;border-left:5px solid var(--burgundy);display:flex;justify-content:space-between;align-items:center;"></div>
+                <div class="card-stone" id="cadZoneInfo" style="padding:16px 22px;font-size:20px;font-weight:500;line-height:1.42;border-left:6px solid var(--burgundy);display:flex;justify-content:space-between;align-items:center;"></div>
               </div>
 
               <!-- Side Panel: Toggle 5.1 CapEx 69M vs 5.2 5 Permits -->
               <div style="display:flex;flex-direction:column;gap:12px;height:100%;">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <button type="button" class="btn active" id="s7SideCapexBtn" style="font-size:15px;padding:9px 12px;">5.1 งบโรงงาน 69M</button>
-                  <button type="button" class="btn" id="s7SidePermitBtn" style="font-size:15px;padding:9px 12px;">5.2 ใบอนุญาต 5 หน่วย</button>
+                  <button type="button" class="btn active" id="s7SideCapexBtn" style="font-size:16.5px;padding:10px 12px;">5.1 งบโรงงาน 69M</button>
+                  <button type="button" class="btn" id="s7SidePermitBtn" style="font-size:16.5px;padding:10px 12px;">5.2 ใบอนุญาต 5 หน่วย</button>
                 </div>
 
                 <div class="card" id="s7SideCapex" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;gap:14px;">
                   <div>
-                    <div class="mono" style="font-size:13.5px;color:var(--red);font-weight:800;">OWN FACTORY CAPEX · 0.3 ha / 800 m²</div>
-                    <h3 style="margin:4px 0 0 0;font-size:32px;color:var(--burgundy);">69,000,000 RUB <span class="thb" style="font-size:20px;">(≈28.64 ลบ.)</span></h3>
+                    <div class="mono" style="font-size:15px;color:var(--red);font-weight:800;letter-spacing:0.04em;">OWN FACTORY CAPEX · 0.3 ha / 800 m²</div>
+                    <h3 style="margin:4px 0 0 0;font-size:40px;font-weight:900;color:var(--burgundy);line-height:1.08;">69,000,000 RUB <span class="thb" style="font-size:22px;">(≈28.64 ลบ.)</span></h3>
                   </div>
 
-                  <div style="display:flex;flex-direction:column;gap:0;flex:1;border-radius:14px;overflow:hidden;border:1.5px solid var(--stone-line);background:#FAF4EB;font-size:16.8px;">
-                    <div style="position:relative;flex:1;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(90,20,34,0.14);">
-                      <div style="position:absolute;inset:0 auto 0 0;width:63.8%;background:rgba(90,20,34,0.16);border-left:5px solid #5A1422;z-index:0;"></div>
-                      <span style="position:relative;z-index:1;font-weight:800;color:#1A1416;">2. อาคารโรงงานอาหาร 800 m²</span>
-                      <strong class="mono" style="position:relative;z-index:1;color:#5A1422;white-space:nowrap;">44M <span class="thb">(63.8% · ≈18.26 ลบ.)</span></strong>
+                  <div style="display:flex;flex-direction:column;gap:0;flex:1;border-radius:16px;overflow:hidden;border:1.8px solid var(--stone-line);background:#FAF4EB;font-size:19.5px;">
+                    <div style="position:relative;flex:1;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-bottom:1.5px solid rgba(90,20,34,0.14);">
+                      <div style="position:absolute;inset:0 auto 0 0;width:63.8%;background:rgba(90,20,34,0.16);border-left:6px solid #5A1422;z-index:0;"></div>
+                      <span style="position:relative;z-index:1;font-weight:800;color:#161012;">2. อาคารโรงงานอาหาร 800 m²</span>
+                      <div style="position:relative;z-index:1;text-align:right;line-height:1.15;white-space:nowrap;">
+                        <strong class="mono" style="font-size:26px;font-weight:800;color:#4B0F1C;display:block;">44M</strong>
+                        <span class="mono" style="font-size:14px;font-weight:700;color:#5A1422;">63.8% · ≈18.26 ลบ.</span>
+                      </div>
                     </div>
-                    <div style="position:relative;flex:1;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(90,20,34,0.14);">
-                      <div style="position:absolute;inset:0 auto 0 0;width:14.5%;background:rgba(217,30,42,0.15);border-left:5px solid #D91E2A;z-index:0;"></div>
-                      <span style="position:relative;z-index:1;font-weight:800;color:#1A1416;">4. หม้อ Retort PLC + Filler + QR</span>
-                      <strong class="mono" style="position:relative;z-index:1;color:#B91C1C;white-space:nowrap;">10M <span class="thb">(14.5% · ≈4.15 ลบ.)</span></strong>
+                    <div style="position:relative;flex:1;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-bottom:1.5px solid rgba(90,20,34,0.14);">
+                      <div style="position:absolute;inset:0 auto 0 0;width:14.5%;background:rgba(217,30,42,0.15);border-left:6px solid #D91E2A;z-index:0;"></div>
+                      <span style="position:relative;z-index:1;font-weight:800;color:#161012;">4. หม้อ Retort PLC + Filler + QR</span>
+                      <div style="position:relative;z-index:1;text-align:right;line-height:1.15;white-space:nowrap;">
+                        <strong class="mono" style="font-size:26px;font-weight:800;color:#B0141F;display:block;">10M</strong>
+                        <span class="mono" style="font-size:14px;font-weight:700;color:#B0141F;">14.5% · ≈4.15 ลบ.</span>
+                      </div>
                     </div>
-                    <div style="position:relative;flex:1;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(90,20,34,0.14);">
-                      <div style="position:absolute;inset:0 auto 0 0;width:11.6%;background:rgba(217,167,74,0.26);border-left:5px solid #C68B1C;z-index:0;"></div>
-                      <span style="position:relative;z-index:1;font-weight:800;color:#1A1416;">3. ระบบ SanPiN / ดับเพลิง MChS</span>
-                      <strong class="mono" style="position:relative;z-index:1;color:#7A4E00;white-space:nowrap;">8M <span class="thb">(11.6% · ≈3.32 ลบ.)</span></strong>
+                    <div style="position:relative;flex:1;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-bottom:1.5px solid rgba(90,20,34,0.14);">
+                      <div style="position:absolute;inset:0 auto 0 0;width:11.6%;background:rgba(217,167,74,0.26);border-left:6px solid #C68B1C;z-index:0;"></div>
+                      <span style="position:relative;z-index:1;font-weight:800;color:#161012;">3. ระบบ SanPiN / ดับเพลิง MChS</span>
+                      <div style="position:relative;z-index:1;text-align:right;line-height:1.15;white-space:nowrap;">
+                        <strong class="mono" style="font-size:26px;font-weight:800;color:#7A4E00;display:block;">8M</strong>
+                        <span class="mono" style="font-size:14px;font-weight:700;color:#7A4E00;">11.6% · ≈3.32 ลบ.</span>
+                      </div>
                     </div>
-                    <div style="position:relative;flex:1;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(90,20,34,0.14);">
-                      <div style="position:absolute;inset:0 auto 0 0;width:7.2%;background:rgba(45,122,79,0.18);border-left:5px solid #2D7A4F;z-index:0;"></div>
-                      <span style="position:relative;z-index:1;font-weight:800;color:#1A1416;">1. ที่ดินนิคม MO (<em>PNK/Radius</em>)</span>
-                      <strong class="mono" style="position:relative;z-index:1;color:#1E5F3A;white-space:nowrap;">5M <span class="thb">(7.2% · ≈2.08 ลบ.)</span></strong>
+                    <div style="position:relative;flex:1;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-bottom:1.5px solid rgba(90,20,34,0.14);">
+                      <div style="position:absolute;inset:0 auto 0 0;width:7.2%;background:rgba(45,122,79,0.18);border-left:6px solid #2D7A4F;z-index:0;"></div>
+                      <span style="position:relative;z-index:1;font-weight:800;color:#161012;">1. ที่ดินนิคม MO (<em>PNK/Radius</em>)</span>
+                      <div style="position:relative;z-index:1;text-align:right;line-height:1.15;white-space:nowrap;">
+                        <strong class="mono" style="font-size:26px;font-weight:800;color:#1E5F3A;display:block;">5M</strong>
+                        <span class="mono" style="font-size:14px;font-weight:700;color:#1E5F3A;">7.2% · ≈2.08 ลบ.</span>
+                      </div>
                     </div>
-                    <div style="position:relative;flex:1;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;">
-                      <div style="position:absolute;inset:0 auto 0 0;width:4%;background:rgba(2,132,199,0.18);border-left:5px solid #0284C7;z-index:0;"></div>
-                      <span style="position:relative;z-index:1;font-weight:800;color:#1A1416;">5. ใบอนุญาต + พัฒนาเว็บ QR &amp; IT</span>
-                      <strong class="mono" style="position:relative;z-index:1;color:#0369A1;white-space:nowrap;">2M <span class="thb">(2.9% · ≈0.83 ลบ.)</span></strong>
+                    <div style="position:relative;flex:1;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;">
+                      <div style="position:absolute;inset:0 auto 0 0;width:4%;background:rgba(2,132,199,0.18);border-left:6px solid #0284C7;z-index:0;"></div>
+                      <span style="position:relative;z-index:1;font-weight:800;color:#161012;">5. ใบอนุญาต + พัฒนาเว็บ QR &amp; IT</span>
+                      <div style="position:relative;z-index:1;text-align:right;line-height:1.15;white-space:nowrap;">
+                        <strong class="mono" style="font-size:26px;font-weight:800;color:#0369A1;display:block;">2M</strong>
+                        <span class="mono" style="font-size:14px;font-weight:700;color:#0369A1;">2.9% · ≈0.83 ลบ.</span>
+                      </div>
                     </div>
                   </div>
 
-                  <div class="card-stone" style="padding:13px 16px;font-size:15.5px;line-height:1.48;border-left:4px solid var(--gold);">
-                    <strong style="color:var(--burgundy);">BOM 126 RUB/ใบ</strong> (ถูกกว่า Co-Pack 8₽) · เว็บ QR ~600–800k + Cloud ~45–65k/ด.
+                  <div class="card-stone" style="padding:13px 16px;font-size:14.8px;font-weight:600;line-height:1.4;border-left:5px solid var(--gold);white-space:nowrap;">
+                    <strong style="color:var(--burgundy);font-size:17.5px;font-weight:900;">BOM 126 RUB/ใบ</strong> (−8₽ จาก Co-Pack) · QR ~600–800k · Cloud ~45–65k/ด.
                   </div>
 
-                  <div class="card-burgundy" style="padding:16px 20px;font-size:17px;line-height:1.5;">
-                    <strong style="color:var(--gold);">กำลังผลิต:</strong> 30k–50k ใบ/ด. · <strong>10 คน/กะ</strong> (Auto + 3D Dicer)
+                  <div class="card-burgundy" style="padding:17px 20px;font-size:21px;font-weight:600;line-height:1.42;">
+                    <strong style="color:var(--gold);font-weight:900;">กำลังผลิต:</strong> <strong style="color:#FFF;">30k–50k ใบ/ด.</strong> · <strong style="color:var(--gold-soft);">10 คน/กะ</strong> (Auto + 3D Dicer)
                   </div>
                 </div>
 
-                <div class="card" id="s7SidePermits" style="flex:1;display:none;flex-direction:column;justify-content:space-between;padding:18px 22px;gap:8px;">
+                <div class="card" id="s7SidePermits" style="flex:1;display:none;flex-direction:column;justify-content:space-between;padding:20px 22px;gap:10px;">
                   <div>
-                    <div class="mono" style="font-size:13px;color:var(--red);font-weight:800;">RUSSIAN PERMITS · 6–18 MONTHS (3 PARALLEL PHASES)</div>
-                    <h3 style="margin:3px 0 0 0;font-size:23px;color:var(--burgundy);">ใบอนุญาต 6–18 เดือน (คู่ขนาน 3 เฟส)</h3>
+                    <div class="mono" style="font-size:14px;color:var(--red);font-weight:800;">RUSSIAN PERMITS · 6–18 MONTHS (3 PARALLEL PHASES)</div>
+                    <h3 style="margin:4px 0 0 0;font-size:27px;font-weight:900;color:var(--burgundy);">ใบอนุญาต 6–18 เดือน (คู่ขนาน 3 เฟส)</h3>
                   </div>
-                  <div style="background:rgba(90,20,34,0.08);border:1.5px solid var(--gold);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.45;color:var(--ink);">
+                  <div style="background:rgba(90,20,34,0.08);border:1.8px solid var(--gold);border-radius:13px;padding:10px 14px;font-size:17px;line-height:1.45;color:var(--ink);">
                     <strong>ด. 1–6:</strong> ก่อสร้าง · <strong>ด. 6–12:</strong> ตรวจ MChS / SanPiN / FGIS · <strong>ด. 12–18:</strong> แล็บ EAC
                   </div>
-                  <div style="display:flex;flex-direction:column;gap:8px;flex:1;font-size:15.5px;line-height:1.42;">
-                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:9px 13px;border-left:4px solid var(--red);"><div><strong>1. MChS:</strong> ระบบดับเพลิง (ฝ่าฝืนปรับ 300–400k₽ / ปิด 90 วัน)</div></div>
-                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:9px 13px;border-left:4px solid var(--burgundy);"><div><strong>2. SanPiN:</strong> แยกโซนดิบ-สุกทางเดียว + แล็บจุลชีวะ</div></div>
-                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:9px 13px;border-left:4px solid var(--gold);"><div><strong>3. HACCP:</strong> คุม CCP-2 Retort 121.1°C &amp; พัก EVOH 14 วัน</div></div>
-                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:9px 13px;border-left:4px solid #2D7A4F;"><div><strong>4. FGIS Mercury:</strong> ใบสัตวแพทย์อิเล็กทรอนิกส์เนื้อ/ไก่ทุก Lot</div></div>
-                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:9px 13px;border-left:4px solid #0284C7;"><div><strong>5. EAC:</strong> ทดสอบ 3 รส (<em>Rostest / Sercons</em>)</div></div>
+                  <div style="display:flex;flex-direction:column;gap:9px;flex:1;font-size:18.5px;line-height:1.42;">
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:11px 15px;border-left:5px solid var(--red);"><div><strong>1. MChS:</strong> ระบบดับเพลิง (ฝ่าฝืนปรับ 300–400k₽ / ปิด 90 วัน)</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:11px 15px;border-left:5px solid var(--burgundy);"><div><strong>2. SanPiN:</strong> แยกโซนดิบ-สุกทางเดียว + แล็บจุลชีวะ</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:11px 15px;border-left:5px solid var(--gold);"><div><strong>3. HACCP:</strong> คุม CCP-2 Retort 121.1°C &amp; พัก EVOH 14 วัน</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:11px 15px;border-left:5px solid #2D7A4F;"><div><strong>4. FGIS Mercury:</strong> ใบสัตวแพทย์อิเล็กทรอนิกส์เนื้อ/ไก่ทุก Lot</div></div>
+                    <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:11px 15px;border-left:5px solid #0284C7;"><div><strong>5. EAC:</strong> ทดสอบ 3 รส (<em>Rostest / Sercons</em>)</div></div>
                   </div>
                 </div>
               </div>
@@ -3015,37 +3335,37 @@
                 </svg>
 
                 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
-                  <div class="card-stone" style="padding:12px 16px;">
-                    <div class="mono" style="font-size:12px;color:var(--red);font-weight:700;">TOTAL DOWNSTREAM COST</div>
-                    <div class="mono" style="font-size:24px;font-weight:700;color:var(--burgundy);">~6.5 RUB <span class="thb">(≈2.7 บ.)/ชิ้น</span></div>
-                    <div style="font-size:13px;color:var(--ink-muted);">Container 1.3 + Hub 1.2 + Vans 4.0 RUB</div>
+                  <div class="card-stone" style="padding:14px 18px;">
+                    <div class="mono" style="font-size:13.5px;color:var(--red);font-weight:800;">TOTAL DOWNSTREAM COST</div>
+                    <div class="mono" style="font-size:24px;font-weight:800;color:var(--burgundy);white-space:nowrap;">~6.5 RUB <span class="thb">(≈2.7 บ.)/ชิ้น</span></div>
+                    <div style="font-size:15.5px;font-weight:600;color:var(--ink-muted);">Container 1.3 + Hub 1.2 + Vans 4.0 RUB</div>
                   </div>
-                  <div class="card-stone" style="padding:12px 16px;">
-                    <div class="mono" style="font-size:12px;color:var(--red);font-weight:700;">REORDER POINT (ROP)</div>
-                    <div class="mono" style="font-size:24px;font-weight:700;color:var(--burgundy);">16,200 กระบอก</div>
-                    <div style="font-size:13px;color:var(--ink-muted);">1,350/วัน × (Lead 7d + Safety 5d) = พอดี 1 ตู้ 20ft!</div>
+                  <div class="card-stone" style="padding:14px 18px;">
+                    <div class="mono" style="font-size:13.5px;color:var(--red);font-weight:800;">REORDER POINT (ROP)</div>
+                    <div class="mono" style="font-size:29px;font-weight:800;color:var(--burgundy);">16,200 กระบอก</div>
+                    <div style="font-size:13.8px;font-weight:600;color:var(--ink-muted);white-space:nowrap;">1,350/วัน × (Lead 7d + Safety 5d) = 1 ตู้ 20ft</div>
                   </div>
-                  <div class="card-stone" style="padding:12px 16px;">
-                    <div class="mono" style="font-size:12px;color:var(--red);font-weight:700;">CONTAINER PARTNERS</div>
-                    <div style="font-size:16px;font-weight:700;color:var(--burgundy);margin-top:4px;">Delovye Linii · TransContainer · FESCO</div>
-                    <div style="font-size:13px;color:var(--ink-muted);">ไม่มีศุลกากรนำเข้า · Lead Time 5–7 วัน</div>
+                  <div class="card-stone" style="padding:14px 18px;">
+                    <div class="mono" style="font-size:13.5px;color:var(--red);font-weight:800;">CONTAINER PARTNERS</div>
+                    <div style="font-size:16.5px;font-weight:800;color:var(--burgundy);margin-top:4px;white-space:nowrap;">Delovye Linii · TransContainer · FESCO</div>
+                    <div style="font-size:15.5px;font-weight:600;color:var(--ink-muted);">ไม่มีศุลกากรนำเข้า · Lead Time 5–7 วัน</div>
                   </div>
                 </div>
               </div>
 
-              <div class="card-burgundy" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="card-burgundy" style="display:flex;flex-direction:column;justify-content:space-between;padding:26px 28px;">
                 <div>
-                  <div class="mono" style="font-size:13px;color:var(--gold);font-weight:700;">WHY ZERO COLD-CHAIN WINS</div>
-                  <h3 style="margin:6px 0 14px 0;font-size:24px;color:var(--cream);">ข้อได้เปรียบตู้แห้ง Container</h3>
-                  <ul style="margin:0;padding-left:20px;font-size:17px;line-height:1.78;color:var(--gold-soft);">
-                    <li>เก็บอุณหภูมิห้อง <strong>12–24 เดือน</strong></li>
+                  <div class="mono" style="font-size:15px;color:var(--gold);font-weight:800;letter-spacing:0.06em;">WHY ZERO COLD-CHAIN WINS</div>
+                  <h3 style="margin:8px 0 18px 0;font-size:32px;font-weight:900;color:var(--cream);line-height:1.18;">ข้อได้เปรียบตู้แห้ง Container</h3>
+                  <ul style="margin:0;padding-left:22px;font-size:22px;line-height:1.85;color:var(--gold-soft);font-weight:500;">
+                    <li>เก็บอุณหภูมิห้อง <strong style="color:#FFF;">12–24 เดือน</strong></li>
                     <li>ไม่ใช้รถห้องเย็น ลดคาร์บอน</li>
-                    <li>ส่ง MO → มอสโก <strong>30–50 กม.</strong></li>
+                    <li>ส่ง MO → มอสโก <strong style="color:#FFF;">30–50 กม.</strong></li>
                     <li>โหลด 2–4 ชม. ลดค่า Detention</li>
-                    <li>ขากลับเก็บ <strong>Drop-Bin</strong> ส่ง <em>EcoLine</em></li>
+                    <li>ขากลับเก็บ <strong style="color:var(--gold);">Drop-Bin</strong> ส่ง <em>EcoLine</em></li>
                   </ul>
                 </div>
-                <div style="background:rgba(255,248,239,0.1);border-radius:14px;padding:14px 16px;font-family:var(--font-mono);font-size:13.5px;color:var(--gold);">
+                <div style="background:rgba(255,248,239,0.12);border:1.5px solid rgba(217,167,74,0.45);border-radius:14px;padding:16px 18px;font-family:var(--font-mono);font-size:16.5px;font-weight:800;color:var(--gold);line-height:1.5;">
                   ROP Formula:<br>(1,350 × 7) + (1,350 × 5) = 16,200 pcs
                 </div>
               </div>
@@ -3133,63 +3453,63 @@
                 <div class="bmc-grid" id="bmcGrid">
                   <article class="bmc-cell" style="grid-column:1;grid-row:1 / span 2;">
                     <span class="bmc-cell-title">8. KEY PARTNERS</span>
-                    <div class="bmc-cell-body">
-                      <div>• นิคม: PNK / Radius<br>• ตู้: Unicum / VendShop<br>• เนื้อ: Miratorg / Cherkizovo<br>• ถ้วย: Georg Polymer (EVOH)<br>• กระบอก: Formacia / DoEco<br>• CaO: Greltek / NPK SOTA<br>• ขนส่ง: Delovye Linii / FESCO<br>• แล็บ/รีไซเคิล: Rostest / EcoLine</div>
-                      <div class="bmc-kpi-foot">100% LOCAL RUSSIA SUPPLY</div>
+                    <div class="bmc-cell-body" style="font-size:16px;line-height:1.58;">
+                      <div>• <strong>นิคม:</strong> PNK / Radius<br>• <strong>ตู้:</strong> Unicum / VendShop<br>• <strong>เนื้อ:</strong> Miratorg / Cherkizovo<br>• <strong>ถ้วย:</strong> Georg Polymer<br>• <strong>กระบอก:</strong> Formacia / DoEco<br>• <strong>CaO:</strong> Greltek / NPK SOTA<br>• <strong>ขนส่ง:</strong> Delovye Linii / FESCO<br>• <strong>แล็บ/รีไซเคิล:</strong> Rostest / EcoLine</div>
+                      <div class="bmc-kpi-foot">100% LOCAL RUSSIA</div>
                     </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:2;grid-row:1;">
                     <span class="bmc-cell-title">7. KEY ACTIVITIES</span>
                     <div class="bmc-cell-body">
-                      <div>ปรุงซุป → Retort 121.1°C → พัก EVOH 14 วัน → ขนส่ง Container → บริหาร 30 ตู้ + QR Loyalty</div>
-                      <div class="bmc-kpi-foot">ONE-WAY SANPIN + ZERO COLD-CHAIN</div>
+                      <div>ปรุงซุป → <strong>Retort 121.1°C</strong> → พัก EVOH 14 วัน → Container → บริหาร 30 ตู้ + QR Loyalty</div>
+                      <div class="bmc-kpi-foot">ONE-WAY SANPIN</div>
                     </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:2;grid-row:2;">
                     <span class="bmc-cell-title">6. KEY RESOURCES</span>
                     <div class="bmc-cell-body">
-                      <div>โรงงาน MO 800 m² (69M) · ตู้เอง 30 ตู้ (13M) + รถ 2 คัน · ใบอนุญาต 5 หน่วย · ระบบ QR</div>
-                      <div class="bmc-kpi-foot">10 STAFF / SHIFT · 30 OWNED FLEET</div>
+                      <div>โรงงาน MO 800 m² (<strong>69M</strong>) · ตู้เอง 30 ตู้ (<strong>13M</strong>) + รถ 2 คัน · ใบอนุญาต 5 หน่วย · QR</div>
+                      <div class="bmc-kpi-foot">10 STAFF / SHIFT</div>
                     </div>
                   </article>
-                  <article class="bmc-cell" style="grid-column:3;grid-row:1 / span 2;">
+                  <article class="bmc-cell bmc-focal" style="grid-column:3;grid-row:1 / span 2;">
                     <span class="bmc-cell-title">2. VALUE PROPOSITIONS</span>
-                    <div class="bmc-cell-body">
-                      <div><strong>ร้อนเอง 65–75°C</strong> (6–10 นาที · ไม่ลวกปาก)<br><br>• <strong>400 ml</strong> ทิ้งถังทั่วไปได้<br>• ซดได้ / <strong>ช้อนพับใต้ฝา</strong><br>• ซีล 360° + สูตร Low-Odor<br>• แถบสี Leuco Dye<br>• QR <strong>8 ฟรี 1</strong> + ลดเช้า −15%</div>
-                      <div class="bmc-kpi-foot">SELF-LIMITING 65–75°C · ZERO PLUG</div>
+                    <div class="bmc-cell-body" style="font-size:17.5px;line-height:1.56;">
+                      <div><strong style="font-size:24px;color:var(--gold);display:block;line-height:1.15;margin-bottom:4px;white-space:nowrap;">ร้อนเอง 65–75°C</strong><span style="font-size:15.5px;opacity:0.92;white-space:nowrap;">(6–10 นาที · ไม่ลวกปาก)</span><br><br><div style="white-space:nowrap;">• <strong>400 ml</strong> ทิ้งถังทั่วไปได้</div><div style="white-space:nowrap;">• ซดได้ / <strong>ช้อนพับใต้ฝา</strong></div><div style="white-space:nowrap;">• ซีล 360° + <strong>Low-Odor</strong></div><div style="white-space:nowrap;">• แถบสี Leuco Dye</div><div style="white-space:nowrap;">• QR <strong>8 ฟรี 1</strong> · ลด −15%</div></div>
+                      <div class="bmc-kpi-foot">SELF-LIMITING · 0 PLUG</div>
                     </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:4;grid-row:1;">
                     <span class="bmc-cell-title">4. RELATIONSHIPS</span>
                     <div class="bmc-cell-body">
-                      <div>Unique QR ใต้ฝา (8 ฟรี 1) · ซื้อจบ 15 วิ · <strong>@TeploGoSupport</strong> ตรวจ Lot</div>
-                      <div class="bmc-kpi-foot">TELEGRAM MINI APP · HUMAN LOT CHECK</div>
+                      <div>Unique QR ใต้ฝา <span style="white-space:nowrap;">(<strong>8 ฟรี 1</strong>)</span> · ซื้อจบ <strong style="white-space:nowrap;">15 วิ</strong> · <strong>@TeploGoSupport</strong> ตรวจ Lot</div>
+                      <div class="bmc-kpi-foot">TELEGRAM MINI APP</div>
                     </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:4;grid-row:2;">
                     <span class="bmc-cell-title">3. CHANNELS</span>
                     <div class="bmc-cell-body">
-                      <div>ตู้ Vending เอง 30 ตู้ (6 ทำเล + <strong>Own Kiosks</strong>) + Telegram Mini App</div>
-                      <div class="bmc-kpi-foot">INDOOR 25 + OUTDOOR KIOSK 5</div>
+                      <div>ตู้ Vending เอง <strong>30 ตู้</strong> (6 ทำเล + <strong>Own Kiosks</strong>) + Telegram Mini App</div>
+                      <div class="bmc-kpi-foot">INDOOR 25 + KIOSK 5</div>
                     </div>
                   </article>
                   <article class="bmc-cell" style="grid-column:5;grid-row:1 / span 2;">
                     <span class="bmc-cell-title">1. SEGMENTS</span>
-                    <div class="bmc-cell-body">
-                      <div><strong>หลัก (65–70%):</strong> พนักงานเช้า (07:00–10:00) กลางหนาว −6°C<br><br><strong>รอง (30–35%):</strong> นศ., มัธยม, รพ. 24 ชม., สถานีขนส่ง</div>
-                      <div class="bmc-kpi-foot">TARGET: 40,500 CUPS / MONTH</div>
+                    <div class="bmc-cell-body" style="font-size:20px;line-height:1.5;">
+                      <div><strong style="color:var(--burgundy);font-size:22px;white-space:nowrap;">หลัก (65–70%)</strong><br>พนักงานเช้า <span style="white-space:nowrap;">(07:00–10:00)</span><br>กลางหนาว <strong style="white-space:nowrap;">−6°C</strong><br><br><strong style="color:var(--burgundy);font-size:22px;white-space:nowrap;">รอง (30–35%)</strong><br>นศ., มัธยม, <span style="white-space:nowrap;">รพ. 24 ชม.</span>, สถานีขนส่ง</div>
+                      <div class="bmc-kpi-foot">40,500 CUPS / MONTH</div>
                     </div>
                   </article>
-                  <article class="bmc-cell" style="grid-column:1 / span 2;grid-row:3;">
+                  <article class="bmc-cell" style="grid-column:1 / span 2;grid-row:3;background:#FAF2E6;">
                     <span class="bmc-cell-title">9. COST STRUCTURE</span>
-                    <div class="bmc-cell-body">
-                      <div>CapEx <strong>88M RUB</strong> · BOM <strong>126 RUB</strong> · OpEx 2.155M/ด. · <strong>CIT 25%</strong></div>
+                    <div class="bmc-cell-body" style="justify-content:center;">
+                      <div style="font-size:20.5px;line-height:1.45;">CapEx <strong class="hl-num" style="color:var(--burgundy);font-size:25px;">88M RUB</strong> · BOM <strong class="hl-num" style="color:var(--red);font-size:25px;">126 RUB</strong><br>OpEx <strong>2.155M/ด.</strong> · <strong style="color:var(--burgundy);">CIT 25%</strong></div>
                     </div>
                   </article>
-                  <article class="bmc-cell" style="grid-column:3 / span 3;grid-row:3;">
+                  <article class="bmc-cell" style="grid-column:3 / span 3;grid-row:3;background:#FAF2E6;border-color:var(--gold);">
                     <span class="bmc-cell-title">5. REVENUE STREAMS</span>
-                    <div class="bmc-cell-body">
-                      <div>ราคา: <strong>259 / 249 / 229 RUB</strong> · 40,500 ใบ/ด. → รายได้ <strong>~9.60M</strong> · กำไรหลัง CIT <strong>1.76M RUB/ด.</strong></div>
+                    <div class="bmc-cell-body" style="justify-content:center;">
+                      <div style="font-size:20.5px;line-height:1.45;">ราคา <strong class="hl-num" style="color:var(--burgundy);font-size:24px;">259 / 249 / 229 RUB</strong> · 40,500 ใบ/ด.<br>รายได้ <strong class="hl-num" style="color:var(--burgundy);font-size:24px;">~9.60M</strong> · กำไรหลัง CIT <strong class="hl-num" style="color:#1E5F3A;font-size:26px;">1.76M RUB/ด.</strong></div>
                     </div>
                   </article>
                 </div>
@@ -3200,8 +3520,8 @@
                 <!-- Chart 1: Moscow Meal Price Benchmark -->
                 <div class="card" style="padding:14px 20px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                    <strong style="font-size:17px;color:var(--burgundy);">🍽️ เทียบราคาอาหาร 1 จานจริงในมอสโก (RUB)</strong>
-                    <span class="mono" style="font-size:12px;color:var(--red);font-weight:700;">1 RUB ≈ 0.415 บ.</span>
+                    <strong style="font-size:20px;font-weight:800;color:var(--burgundy);">เทียบราคาอาหาร 1 จานจริงในมอสโก (RUB)</strong>
+                    <span class="mono" style="font-size:13.5px;color:var(--red);font-weight:800;">1 RUB ≈ 0.415 บ.</span>
                   </div>
                   <svg viewBox="0 0 680 210" style="width:100%;height:198px;" role="img" aria-label="กราฟเปรียบเทียบราคาอาหารในมอสโก">
                     <g font-family="Sarabun" font-size="14" fill="#1A1416" font-weight="600">
@@ -3234,29 +3554,29 @@
 
                 <!-- Chart 2: Locked-Angle Three.js 3D Cashflow & Break-Even Stage (Zero Whitespace) -->
                 <div class="card-stone" style="flex:1;padding:15px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <strong style="font-size:17.5px;color:var(--burgundy);" id="finTitle">📊 แผนเต็มรูปแบบ (โรงงานเอง + 30 ตู้ · หลัง CIT 25%)</strong>
-                    <div style="display:flex;gap:6px;">
-                      <button type="button" class="btn active" id="finModeFull" style="padding:6px 12px;font-size:13px;">🏭 Full 88M</button>
-                      <button type="button" class="btn" id="finModeCopack" style="padding:6px 12px;font-size:13px;">🚀 Co-Pack 4.6M</button>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;">
+                    <strong style="font-size:15.5px;font-weight:800;color:var(--burgundy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="finTitle">แผนเต็มรูปแบบ (โรงงานเอง + 30 ตู้ · CIT 25%)</strong>
+                    <div style="display:flex;gap:6px;flex-shrink:0;">
+                      <button type="button" class="btn active" id="finModeFull" style="padding:6px 12px;font-size:13px;white-space:nowrap;">🏭 Full 88M</button>
+                      <button type="button" class="btn" id="finModeCopack" style="padding:6px 12px;font-size:13px;white-space:nowrap;">🚀 Co-Pack 4.6M</button>
                     </div>
                   </div>
 
-                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;" id="finMetricGrid">
-                    <div class="card" style="padding:10px 13px;">
-                      <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">TOTAL CAPEX</div>
-                      <div class="mono" style="font-size:22px;font-weight:800;color:var(--burgundy);" id="finCapex">88M RUB</div>
-                      <div style="font-size:13px;color:var(--ink-muted);" id="finCapexThb">(≈36.52 ลบ.)</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 1.24fr;gap:10px;" id="finMetricGrid">
+                    <div class="card" style="padding:12px 14px;">
+                      <div class="mono" style="font-size:12.5px;font-weight:800;color:var(--ink-muted);">TOTAL CAPEX</div>
+                      <div class="mono" style="font-size:27px;font-weight:800;color:var(--burgundy);white-space:nowrap;line-height:1.15;margin-top:2px;" id="finCapex">88M RUB</div>
+                      <div style="font-size:14.5px;font-weight:600;color:var(--ink-muted);margin-top:2px;" id="finCapexThb">(≈36.52 ลบ.)</div>
                     </div>
-                    <div class="card" style="padding:10px 13px;">
-                      <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">NET PROFIT / MO</div>
-                      <div class="mono" style="font-size:22px;font-weight:800;color:var(--red);" id="finNetMo">1.76M RUB</div>
-                      <div style="font-size:13px;color:var(--ink-muted);" id="finNetThb">(≈728.5k บ.)</div>
+                    <div class="card" style="padding:12px 14px;">
+                      <div class="mono" style="font-size:12.5px;font-weight:800;color:var(--ink-muted);">NET PROFIT / MO</div>
+                      <div class="mono" style="font-size:27px;font-weight:800;color:var(--red);white-space:nowrap;line-height:1.15;margin-top:2px;" id="finNetMo">1.76M RUB</div>
+                      <div style="font-size:14.5px;font-weight:600;color:var(--ink-muted);margin-top:2px;" id="finNetThb">(≈728.5k บ.)</div>
                     </div>
-                    <div class="card" style="padding:10px 13px;">
-                      <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">PAYBACK / ROI</div>
-                      <div class="mono" style="font-size:19px;font-weight:800;color:#2D7A4F;" id="finPaybackTag">~4.18 ปี (50.1 ด.)</div>
-                      <div style="font-size:12.5px;color:var(--ink-muted);" id="finBomNote">ROI 5Y 19.7% · 7Y 67.6%</div>
+                    <div class="card" style="padding:12px 14px;border-color:rgba(45,122,79,0.45);">
+                      <div class="mono" style="font-size:12.5px;font-weight:800;color:var(--ink-muted);">PAYBACK / ROI</div>
+                      <div class="mono" style="font-size:21px;font-weight:800;color:#1E5F3A;white-space:nowrap;line-height:1.22;margin-top:4px;" id="finPaybackTag">~4.18 ปี (50.1 ด.)</div>
+                      <div style="font-size:13.5px;font-weight:700;color:var(--ink-muted);margin-top:4px;white-space:nowrap;" id="finBomNote">ROI 5Y 19.7% · 7Y 67.6%</div>
                     </div>
                   </div>
 
@@ -3306,99 +3626,99 @@
           <div class="slide-body">
             <div class="s10-cols">
               <!-- Col 1: Honest Weakness & Risks + Blender 3D Phase-In Model -->
-              <article class="card-burgundy reveal d1" style="display:flex;flex-direction:column;justify-content:space-between;padding:24px 26px;gap:14px;">
+              <article class="card-burgundy reveal d1" style="display:flex;flex-direction:column;justify-content:space-between;padding:26px 28px;gap:14px;">
                 <div class="s10-3d-head">
                   <div>
-                    <div class="mono" style="font-size:13.5px;color:var(--gold);font-weight:800;">01 · WEAKNESS &amp; RUSSIA RISKS</div>
-                    <h3 style="margin:6px 0 0 0;font-size:27px;line-height:1.18;color:var(--cream);">ตอบตรงไปตรงมาเรื่องความเสี่ยง</h3>
+                    <div class="mono" style="font-size:15px;color:var(--gold);font-weight:800;letter-spacing:0.06em;">01 · WEAKNESS &amp; RUSSIA RISKS</div>
+                    <h3 style="margin:6px 0 0 0;font-size:25px;font-weight:900;line-height:1.16;color:var(--cream);white-space:nowrap;">ตอบตรงไปตรงมาเรื่องความเสี่ยง</h3>
                   </div>
                   <img src="./assets/s10_3d/s10_1.png" alt="โมเดล 3D แผน Phase-In ลดความเสี่ยง" loading="lazy">
                 </div>
 
-                <div style="display:flex;flex-direction:column;gap:12px;flex:1;font-size:18px;line-height:1.54;">
-                  <div style="flex:1;display:flex;align-items:center;background:rgba(255,248,239,0.1);padding:14px 16px;border-radius:14px;border-left:5px solid var(--red);">
-                    <div><strong style="color:var(--gold);">🔥 ถอนตัวออกยาก (High Exit):</strong> จมทุน 88M · ส่วนลดขาย <strong>60%</strong> + Exit Tax <strong>35%</strong></div>
+                <div style="display:flex;flex-direction:column;gap:13px;flex:1;font-size:22.5px;line-height:1.45;font-weight:500;">
+                  <div style="flex:1;display:flex;align-items:center;background:rgba(255,248,239,0.11);padding:16px 18px;border-radius:16px;border-left:6px solid var(--red);">
+                    <div><strong style="color:var(--gold);font-size:24px;display:block;margin-bottom:2px;">ถอนตัวออกยาก (High Exit)</strong>จมทุน <strong class="hl-num" style="color:#FFF;">88M</strong> · ส่วนลดขาย <strong class="hl-num" style="color:#FFF;font-size:26px;">60%</strong> + Exit Tax <strong class="hl-num" style="color:#FFF;font-size:26px;">35%</strong></div>
                   </div>
-                  <div style="flex:1;display:flex;align-items:center;background:rgba(255,248,239,0.1);padding:14px 16px;border-radius:14px;border-left:5px solid var(--gold);">
-                    <div><strong style="color:var(--gold);">👷 ขาดแคลนแรงงาน (&lt;3%):</strong> ค่าแรงสูง → ใช้ระบบ Auto + IoT</div>
+                  <div style="flex:1;display:flex;align-items:center;background:rgba(255,248,239,0.11);padding:16px 18px;border-radius:16px;border-left:6px solid var(--gold);">
+                    <div><strong style="color:var(--gold);font-size:24px;display:block;margin-bottom:2px;">ขาดแคลนแรงงาน (<span class="hl-num">&lt;3%</span>)</strong>ค่าแรงสูง → ใช้ระบบ <strong style="color:#FFF;">Auto + IoT</strong></div>
                   </div>
-                  <div style="flex:1;display:flex;align-items:center;background:rgba(255,248,239,0.1);padding:14px 16px;border-radius:14px;border-left:5px solid var(--gold);">
-                    <div><strong style="color:var(--gold);">⚖️ ภาษี &amp; กฎหมาย:</strong> <strong>CIT 25%</strong> · โทษปิดสูงสุด <strong>90 วัน</strong></div>
+                  <div style="flex:1;display:flex;align-items:center;background:rgba(255,248,239,0.11);padding:16px 18px;border-radius:16px;border-left:6px solid var(--gold);">
+                    <div><strong style="color:var(--gold);font-size:24px;display:block;margin-bottom:2px;">ภาษี &amp; กฎหมาย</strong><strong class="hl-num" style="color:#FFF;font-size:26px;">CIT 25%</strong> · โทษปิดสูงสุด <strong class="hl-num" style="color:#FFF;font-size:26px;">90 วัน</strong></div>
                   </div>
                 </div>
 
-                <div style="background:rgba(26,20,22,0.62);padding:14px 16px;border-radius:14px;font-size:15.5px;line-height:1.55;color:var(--gold-soft);border:1.5px solid rgba(217,167,74,0.45);">
-                  <strong style="color:var(--gold);display:block;margin-bottom:4px;">🛡️ 4 แผนรับมือหลัก:</strong>
-                  <div><strong>1) Phase-In:</strong> Co-Pack 10 ตู้ (4.6M · คืนทุน 9.2 ด.)</div>
+                <div style="background:rgba(20,10,13,0.68);padding:16px 18px;border-radius:16px;font-size:19px;line-height:1.52;color:var(--gold-soft);border:1.8px solid rgba(217,167,74,0.52);">
+                  <strong style="color:var(--gold);font-size:20.5px;display:block;margin-bottom:5px;">4 แผนรับมือหลัก:</strong>
+                  <div><strong>1) Phase-In:</strong> Co-Pack 10 ตู้ (<strong style="color:#FFF;">4.6M · คืนทุน 9.2 ด.</strong>)</div>
                   <div><strong>2) Modular:</strong> อาคาร <em>PNK/Radius</em> ขายต่อง่าย</div>
-                  <div><strong>3) Auto + IoT:</strong> ใช้คนแค่ 10 คน/กะ</div>
+                  <div><strong>3) Auto + IoT:</strong> ใช้คนแค่ <strong style="color:#FFF;">10 คน/กะ</strong></div>
                   <div><strong>4) Pre-Audit:</strong> หัก CIT 25% + ตรวจผังก่อนสร้าง</div>
                 </div>
               </article>
 
               <!-- Col 2: Eco-Defense 3 Layers + Blender 3D Drop-Bin Model -->
-              <article class="card reveal d2" style="display:flex;flex-direction:column;justify-content:space-between;border-top:6px solid #2D7A4F;padding:24px 26px;gap:14px;">
+              <article class="card reveal d2" style="display:flex;flex-direction:column;justify-content:space-between;border-top:6px solid #2D7A4F;padding:26px 28px;gap:14px;">
                 <div class="s10-3d-head">
                   <div>
-                    <div class="mono" style="font-size:13.5px;color:#2D7A4F;font-weight:800;">02 · ECO-DEFENSE 3 LAYERS</div>
-                    <h3 style="margin:6px 0 0 0;font-size:27px;line-height:1.18;color:var(--burgundy);">ป้องกันดราม่าสิ่งแวดล้อม 3 ชั้น</h3>
+                    <div class="mono" style="font-size:15px;color:#2D7A4F;font-weight:800;letter-spacing:0.06em;">02 · ECO-DEFENSE 3 LAYERS</div>
+                    <h3 style="margin:6px 0 0 0;font-size:25px;font-weight:900;line-height:1.16;color:var(--burgundy);white-space:nowrap;">ป้องกันดราม่าสิ่งแวดล้อม 3 ชั้น</h3>
                   </div>
                   <img src="./assets/s10_3d/s10_2.png" alt="โมเดล 3D ถัง Metal Thermal Drop-Bin" loading="lazy">
                 </div>
 
-                <div style="display:flex;flex-direction:column;gap:14px;flex:1;font-size:18px;line-height:1.54;">
-                  <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:16px 18px;border-left:5px solid #2D7A4F;">
-                    <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 1 · วัสดุชีวภาพ</strong><br>กระบอก <strong>PBS-Kraft</strong> + ฝา <strong>CPLA</strong> + ช้อนพับ ทนร้อน 100°C</div>
+                <div style="display:flex;flex-direction:column;gap:14px;flex:1;font-size:20px;line-height:1.48;font-weight:500;">
+                  <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:18px 20px;border-left:6px solid #2D7A4F;">
+                    <div><strong style="color:#1E5F3A;font-size:26px;font-weight:900;display:block;margin-bottom:4px;">ชั้นที่ 1 · วัสดุชีวภาพ</strong><span style="white-space:nowrap;">กระบอก <strong>PBS-Kraft</strong> + ฝา <strong>CPLA</strong> + ช้อนพับ (<strong>100°C</strong>)</span></div>
                   </div>
-                  <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:16px 18px;border-left:5px solid #2D7A4F;">
-                    <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 2 · Zero Cold-Chain</strong><br>ขนส่ง Container แห้ง ไม่ใช้ห้องเย็น ลดคาร์บอน</div>
+                  <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:18px 20px;border-left:6px solid #2D7A4F;">
+                    <div><strong style="color:#1E5F3A;font-size:26px;font-weight:900;display:block;margin-bottom:4px;">ชั้นที่ 2 · Zero Cold-Chain</strong>ขนส่ง Container แห้ง ไม่ใช้ห้องเย็น ลดคาร์บอน</div>
                   </div>
-                  <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:16px 18px;border-left:5px solid #2D7A4F;">
-                    <div><strong style="color:#2D7A4F;font-size:19.5px;">ชั้นที่ 3 · Metal Drop-Bin</strong><br>ถังข้างตู้ทุกจุด + ถังแยกสี ส่ง <strong>EcoLine</strong> รีไซเคิล</div>
+                  <div class="card-stone" style="flex:1;display:flex;align-items:center;padding:18px 20px;border-left:6px solid #2D7A4F;">
+                    <div><strong style="color:#1E5F3A;font-size:26px;font-weight:900;display:block;margin-bottom:4px;">ชั้นที่ 3 · Metal Drop-Bin</strong>ถังข้างตู้ทุกจุด + ถังแยกสี ส่ง <strong>EcoLine</strong> รีไซเคิล</div>
                   </div>
                 </div>
 
-                <div style="font-size:15.5px;font-weight:700;color:#1E5F3A;background:rgba(45,122,79,0.12);border:1.5px solid #2D7A4F;border-radius:12px;padding:11px 14px;line-height:1.45;">
-                  ♻️ ทิ้งถังขยะทั่วไปได้ทันที ไม่ต้องรอเย็น (ห้ามเทผงลงท่อน้ำ)
+                <div style="font-size:17px;font-weight:800;color:#14492B;background:rgba(45,122,79,0.14);border:2px solid #2D7A4F;border-radius:14px;padding:15px 16px;line-height:1.35;white-space:nowrap;">
+                  ♻️ ทิ้งถังขยะทั่วไปได้ทันที ไม่ต้องรอเย็น · ห้ามเทผงลงท่อ
                 </div>
               </article>
 
               <!-- Col 3: Smart Citizen + HCD / CSV / SDGs + Blender 3D Model -->
-              <article class="card reveal d3" style="display:flex;flex-direction:column;justify-content:space-between;border-top:6px solid var(--gold);padding:24px 26px;gap:14px;">
+              <article class="card reveal d3" style="display:flex;flex-direction:column;justify-content:space-between;border-top:6px solid var(--gold);padding:26px 28px;gap:14px;">
                 <div class="s10-3d-head">
                   <div>
-                    <div class="mono" style="font-size:13.5px;color:var(--burgundy);font-weight:800;">03 · SMART CITIZEN &amp; COURSE THEORIES</div>
-                    <h3 style="margin:6px 0 0 0;font-size:27px;line-height:1.18;color:var(--burgundy);">เทคโนโลยี + ความรู้ + ความรับผิดชอบ</h3>
+                    <div class="mono" style="font-size:15px;color:var(--burgundy);font-weight:800;letter-spacing:0.05em;">03 · SMART CITIZEN &amp; THEORIES</div>
+                    <h3 style="margin:6px 0 0 0;font-size:23px;font-weight:900;line-height:1.18;color:var(--burgundy);white-space:nowrap;">เทคโนโลยี + ความรู้ + ความรับผิดชอบ</h3>
                   </div>
                   <img src="./assets/s10_3d/s10_3.png" alt="โมเดล 3D Smart Citizen และ UN SDGs" loading="lazy">
                 </div>
 
-                <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;flex:1;">
-                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
-                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">1. เทคโนโลยี</strong><div style="font-size:12.5px;color:var(--ink-muted);">Troika · IoT · QR</div></div>
-                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">2. ความรู้</strong><div style="font-size:12.5px;color:var(--ink-muted);">65–75°C · 2-Hr · EAC</div></div>
-                    <div style="background:#F2E8D8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 6px;"><strong style="font-size:15px;color:var(--burgundy);">3. ความรับผิดชอบ</strong><div style="font-size:12.5px;color:var(--ink-muted);">แยกทิ้ง · Low-Odor</div></div>
+                <div style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1;">
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;text-align:center;">
+                    <div style="background:#F2E8D8;border:1.8px solid var(--gold);border-radius:14px;padding:12px 6px;"><strong style="font-size:18px;font-weight:900;color:var(--burgundy);display:block;">1. เทคโนโลยี</strong><div style="font-size:14.5px;font-weight:600;color:var(--ink-muted);margin-top:2px;">Troika · IoT · QR</div></div>
+                    <div style="background:#F2E8D8;border:1.8px solid var(--gold);border-radius:14px;padding:12px 6px;"><strong style="font-size:18px;font-weight:900;color:var(--burgundy);display:block;">2. ความรู้</strong><div style="font-size:14.5px;font-weight:600;color:var(--ink-muted);margin-top:2px;">65–75°C · 2-Hr · EAC</div></div>
+                    <div style="background:#F2E8D8;border:1.8px solid var(--gold);border-radius:14px;padding:12px 6px;"><strong style="font-size:17.5px;font-weight:900;color:var(--burgundy);display:block;white-space:nowrap;">3. รับผิดชอบ</strong><div style="font-size:14.5px;font-weight:600;color:var(--ink-muted);margin-top:2px;">แยกทิ้ง · Low-Odor</div></div>
                   </div>
 
-                  <ul style="margin:0;padding-left:20px;font-size:17.5px;line-height:1.62;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;">
-                    <li><strong>เทคโนโลยี:</strong> Troika/Face Pay 15 วิ · Leuco Dye · ตู้ IoT</li>
-                    <li><strong>ความรู้:</strong> หยุดร้อน 65–75°C · ฉลาก EAC · กินใน ≤2 ชม.</li>
-                    <li><strong>ความรับผิดชอบ:</strong> Low-Odor · แยกทิ้ง · โหวตรสผ่านเพจ</li>
+                  <ul style="margin:0;padding-left:22px;font-size:20.5px;line-height:1.56;flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;font-weight:500;">
+                    <li><strong style="color:var(--burgundy);">เทคโนโลยี:</strong> Troika/Face Pay <strong>15 วิ</strong> · Leuco Dye · ตู้ IoT</li>
+                    <li><strong style="color:var(--burgundy);">ความรู้:</strong> หยุดร้อน <strong>65–75°C</strong> · ฉลาก EAC · กินใน ≤2 ชม.</li>
+                    <li><strong style="color:var(--burgundy);">ความรับผิดชอบ:</strong> Low-Odor · แยกทิ้ง · โหวตรสผ่านเพจ</li>
                   </ul>
 
-                  <div class="card-stone" style="padding:12px 16px;font-size:16.5px;line-height:1.55;border-left:4px solid var(--burgundy);">
-                    <strong>HCD (ISO 9241):</strong> ออกแบบเพื่อมือใส่ถุงมือในหนาว −6°C<br>
-                    <strong>CSV:</strong> สร้างงานโรงงานและเกษตรกรรัสเซีย 100%
+                  <div class="card-stone" style="padding:15px 18px;font-size:20px;line-height:1.5;border-left:5px solid var(--burgundy);font-weight:500;">
+                    <strong style="color:var(--burgundy);">HCD (ISO 9241):</strong> ออกแบบเพื่อมือใส่ถุงมือในหนาว <strong>−6°C</strong><br>
+                    <strong style="color:var(--burgundy);">CSV:</strong> สร้างงานโรงงานและเกษตรกรรัสเซีย <strong>100%</strong>
                   </div>
                 </div>
 
                 <div>
-                  <div class="mono" style="font-size:13px;font-weight:800;color:var(--burgundy);margin-bottom:8px;">ALIGNED UN SDGS</div>
-                  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-family:var(--font-mono);font-weight:800;font-size:15.5px;">
-                    <div style="background:#4C9F38;color:#FFF;padding:12px 6px;border-radius:12px;">SDG 3<br><span style="font-family:var(--font-sans);font-size:13.5px;font-weight:600;">สุขภาพ</span></div>
-                    <div style="background:#A21942;color:#FFF;padding:12px 6px;border-radius:12px;">SDG 8<br><span style="font-family:var(--font-sans);font-size:13.5px;font-weight:600;">จ้างงาน</span></div>
-                    <div style="background:#FD9D24;color:#1A1416;padding:12px 6px;border-radius:12px;">SDG 11<br><span style="font-family:var(--font-sans);font-size:13.5px;font-weight:600;">เมืองยั่งยืน</span></div>
-                    <div style="background:#BF8B2E;color:#FFF;padding:12px 6px;border-radius:12px;">SDG 12<br><span style="font-family:var(--font-sans);font-size:13.5px;font-weight:600;">บริโภคยั่งยืน</span></div>
+                  <div class="mono" style="font-size:14px;font-weight:800;color:var(--burgundy);margin-bottom:8px;letter-spacing:0.06em;">ALIGNED UN SDGS</div>
+                  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-family:var(--font-mono);font-weight:800;font-size:19px;">
+                    <div style="background:#4C9F38;color:#FFF;padding:13px 6px;border-radius:13px;">SDG 3<br><span style="font-family:var(--font-sans);font-size:15px;font-weight:700;">สุขภาพ</span></div>
+                    <div style="background:#A21942;color:#FFF;padding:13px 6px;border-radius:13px;">SDG 8<br><span style="font-family:var(--font-sans);font-size:15px;font-weight:700;">จ้างงาน</span></div>
+                    <div style="background:#FD9D24;color:#161012;padding:13px 6px;border-radius:13px;">SDG 11<br><span style="font-family:var(--font-sans);font-size:15px;font-weight:700;">เมืองยั่งยืน</span></div>
+                    <div style="background:#BF8B2E;color:#FFF;padding:13px 6px;border-radius:13px;">SDG 12<br><span style="font-family:var(--font-sans);font-size:15px;font-weight:700;">บริโภคยั่งยืน</span></div>
                   </div>
                 </div>
               </article>
@@ -3447,9 +3767,9 @@
                 </div>
                 <div class="member-info-foot">
                   <div class="member-no">11</div>
-                  <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">คิม</div>
-                  <div style="font-size:19px;font-weight:700;color:var(--cream);">นายธนชาติ แสงแสน</div>
-                  <div class="mono" style="font-size:12.5px;color:var(--gold-soft);word-break:break-all;">thanachat.s@kkumail.com</div>
+                  <div style="font-size:34px;font-weight:900;color:var(--gold);line-height:1.12;">คิม</div>
+                  <div style="font-size:21px;font-weight:700;color:var(--cream);">นายธนชาติ แสงแสน</div>
+                  <div class="mono" style="font-size:13.5px;color:var(--gold-soft);word-break:break-all;">thanachat.s@kkumail.com</div>
                 </div>
               </article>
 
@@ -3460,9 +3780,9 @@
                 </div>
                 <div class="member-info-foot">
                   <div class="member-no">20</div>
-                  <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">ฮาย</div>
-                  <div style="font-size:19px;font-weight:700;color:var(--cream);">นายรามณรงค์ชัย จันต๊ะภา</div>
-                  <div class="mono" style="font-size:12.5px;color:var(--gold-soft);word-break:break-all;">ramnarongchai.c@kkumail.com</div>
+                  <div style="font-size:34px;font-weight:900;color:var(--gold);line-height:1.12;">ฮาย</div>
+                  <div style="font-size:21px;font-weight:700;color:var(--cream);">นายรามณรงค์ชัย จันต๊ะภา</div>
+                  <div class="mono" style="font-size:13.5px;color:var(--gold-soft);word-break:break-all;">ramnarongchai.c@kkumail.com</div>
                 </div>
               </article>
 
@@ -3473,9 +3793,9 @@
                 </div>
                 <div class="member-info-foot">
                   <div class="member-no">24</div>
-                  <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">โบ้ท</div>
-                  <div style="font-size:19px;font-weight:700;color:var(--cream);">นายสิทธิเทพ สุธี</div>
-                  <div class="mono" style="font-size:12.5px;color:var(--gold-soft);word-break:break-all;">sitthithap.s@kkumail.com</div>
+                  <div style="font-size:34px;font-weight:900;color:var(--gold);line-height:1.12;">โบ้ท</div>
+                  <div style="font-size:21px;font-weight:700;color:var(--cream);">นายสิทธิเทพ สุธี</div>
+                  <div class="mono" style="font-size:13.5px;color:var(--gold-soft);word-break:break-all;">sitthithap.s@kkumail.com</div>
                 </div>
               </article>
 
@@ -3486,9 +3806,9 @@
                 </div>
                 <div class="member-info-foot">
                   <div class="member-no">32</div>
-                  <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">ภูมิ</div>
-                  <div style="font-size:19px;font-weight:700;color:var(--cream);">นายกิติภูมิ ชุ่มใจ</div>
-                  <div class="mono" style="font-size:12.5px;color:var(--gold-soft);word-break:break-all;">kitiphum.c@kkumail.com</div>
+                  <div style="font-size:34px;font-weight:900;color:var(--gold);line-height:1.12;">ภูมิ</div>
+                  <div style="font-size:21px;font-weight:700;color:var(--cream);">นายกิติภูมิ ชุ่มใจ</div>
+                  <div class="mono" style="font-size:13.5px;color:var(--gold-soft);word-break:break-all;">kitiphum.c@kkumail.com</div>
                 </div>
               </article>
 
@@ -3499,9 +3819,9 @@
                 </div>
                 <div class="member-info-foot">
                   <div class="member-no">44</div>
-                  <div style="font-size:28px;font-weight:800;color:var(--gold);line-height:1.15;">ฟ้า</div>
-                  <div style="font-size:19px;font-weight:700;color:var(--cream);">นางสาวศุมินท์ตา บำรุง</div>
-                  <div class="mono" style="font-size:12.5px;color:var(--gold-soft);word-break:break-all;">suminta.b@kkumail.com</div>
+                  <div style="font-size:34px;font-weight:900;color:var(--gold);line-height:1.12;">ฟ้า</div>
+                  <div style="font-size:21px;font-weight:700;color:var(--cream);">นางสาวศุมินท์ตา บำรุง</div>
+                  <div class="mono" style="font-size:13.5px;color:var(--gold-soft);word-break:break-all;">suminta.b@kkumail.com</div>
                 </div>
               </article>
             </div>
@@ -3872,12 +4192,18 @@
        MAIN DECK CONTROLLER, INTERACTIVE WIDGETS & PURE-JS QR ENCODER
        ================================================================= -->
   <script>
+    /* === 0. OPT-IN REDUCED MOTION (?reduced=1) === */
+    if (new URLSearchParams(window.location.search).get('reduced') === '1') {
+      document.documentElement.dataset.motion = 'reduced';
+    }
+
     /* === 1. FIXED 1920×1080 STAGE SCALER & SLIDE CONTROLLER === */
     class TeploDeck {
       constructor() {
         this.stage = document.getElementById('deckStage');
         this.slides = Array.from(document.querySelectorAll('.slide'));
-        this.current = 0;
+        this.current = -1;
+        this.exitTimer = null;
         this.onSlideChangeCallbacks = [];
 
         this.bindScale();
@@ -3935,7 +4261,7 @@
         let tx = 0, ty = 0, swipeIgnore = false;
         document.addEventListener('touchstart', (e) => {
           swipeIgnore = e.touches.length !== 1 ||
-            !!e.target.closest('#s1HeroCanvas, #s5CanvasWrap, #s6CutawayCanvas, #vending3dWrap, dialog[open], .s5-slider, input');
+            !!e.target.closest('#s1HeroCanvas, #s2OrbitalCanvas, #s5CanvasWrap, #s6CutawayCanvas, #s8SpinCanvas, #vending3dWrap, dialog[open], .s5-slider, input');
           tx = e.touches[0].screenX;
           ty = e.touches[0].screenY;
         }, { passive: true });
@@ -4039,12 +4365,36 @@
 
       showSlide(idx) {
         const target = Math.max(0, Math.min(idx, this.slides.length - 1));
+        if (target === this.current) return;
+        const prev = this.current;
+        const goingBack = prev !== -1 && target < prev;
         this.current = target;
+
+        if (this.exitTimer) {
+          clearTimeout(this.exitTimer);
+          this.exitTimer = null;
+        }
+        this.slides.forEach(s => s.classList.remove('exit-left', 'exit-right', 'from-left'));
+
+        const nextEl = this.slides[target];
+        if (prev !== -1 && prev !== target) {
+          const prevEl = this.slides[prev];
+          prevEl.classList.remove('active', 'visible');
+          prevEl.classList.add(goingBack ? 'exit-right' : 'exit-left');
+          if (goingBack) {
+            nextEl.classList.add('from-left');
+            void nextEl.offsetWidth;
+          }
+          this.exitTimer = setTimeout(() => {
+            prevEl.classList.remove('exit-left', 'exit-right');
+            this.exitTimer = null;
+          }, 360);
+        }
+
         this.slides.forEach((s, i) => {
-          const active = i === target;
-          s.classList.toggle('active', active);
-          s.classList.toggle('visible', active);
+          if (i !== target && i !== prev) s.classList.remove('active', 'visible');
         });
+        nextEl.classList.add('active', 'visible');
         this.onSlideChangeCallbacks.forEach(fn => fn(target));
         if (target === 8 && typeof window.triggerPaybackAnimation === 'function') {
           window.triggerPaybackAnimation();
@@ -4303,7 +4653,7 @@
           <div class="s2-visual-grid">
             <div class="s2-3d-frame"><img src="${p.model}" alt="โมเดล 3D ${p.name}" loading="lazy"></div>
             <div class="s2-kpi-stack">
-              ${p.kpis.map(k => `<div class="s2-kpi-pill" style="border-color:${k.c};"><span class="mono" style="font-size:23px;font-weight:800;color:${k.c};min-width:118px;">${k.v}</span><span style="font-size:17px;font-weight:700;color:#FFF8EF;flex:1;line-height:1.3;">${k.t}</span></div>`).join('')}
+              ${p.kpis.map(k => `<div class="s2-kpi-pill" style="border-color:${k.c};"><span class="mono" style="font-size:29px;font-weight:800;color:${k.c};min-width:148px;white-space:nowrap;">${k.v}</span><span style="font-size:20px;font-weight:700;color:#FFF8EF;flex:1;line-height:1.3;">${k.t}</span></div>`).join('')}
             </div>
           </div>`;
         pillButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
@@ -4347,7 +4697,10 @@
         document.getElementById('flRu').textContent = f.ru;
         document.getElementById('flTitle').textContent = f.title;
         document.getElementById('flDesc').textContent = f.desc;
-        document.getElementById('flMacros').innerHTML = f.macros.replace(/\n/g, '<br>');
+        const lines = f.macros.split('\n');
+        document.getElementById('flMacros').innerHTML = lines.map((ln, idx) =>
+          idx === 0 ? `<div style="font-size:18px;font-weight:800;color:var(--gold);margin-bottom:2px;white-space:nowrap;">${ln}</div>` : `<div>${ln}</div>`
+        ).join('');
         const sImg = document.getElementById('flSoupImg');
         if (sImg) { sImg.src = f.img; sImg.alt = f.title; }
         flBtns.forEach((b, j) => b.classList.toggle('active', j === i));
@@ -4401,7 +4754,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'loc-btn';
-        b.innerHTML = `<div style="font-weight:700;font-size:14.5px;">${l.title}</div><div class="mono" style="font-size:12px;opacity:0.8;">${l.count} · Owned</div>`;
+        b.innerHTML = `<div style="font-weight:800;font-size:16.5px;line-height:1.25;">${l.title}</div><div class="mono" style="font-size:13.5px;font-weight:700;opacity:0.86;margin-top:2px;">${l.count} · Owned</div>`;
         b.addEventListener('click', () => setLoc(i));
         locGrid.appendChild(b);
       });
@@ -4433,7 +4786,7 @@
       for (let i = 1; i <= 8; i++) {
         const el = document.createElement('div');
         el.className = 'stamp-slot';
-        el.innerHTML = `<span style="font-size:20px;">${i === 8 ? '🎁' : '🥣'}</span><span>#${i}</span>`;
+        el.innerHTML = `<span style="font-size:32px;line-height:1;">${i === 8 ? '🎁' : '🥣'}</span><span>#${i}</span>`;
         grid.appendChild(el);
       }
       const slots = Array.from(grid.children);
@@ -4492,7 +4845,7 @@
           document.getElementById('loyaltyStatusMsg').textContent = `อีก ${8 - stamps} กระบอก รับซุปฟรี 1 กระบอก (249 RUB ≈ 103 บ.)`;
           vTitle.textContent = 'REWARD PROGRESS (8 FREE 1)';
           vPrice.innerHTML = `สะสม ${stamps}/8 แต้ม เพื่อปลดล็อกซุปฟรี 249 RUB <span class="thb">(≈103 บ.)</span>`;
-          vSub.textContent = 'สิทธิพิเศษQR ~12 RUB/ชิ้น · Server รัสเซีย Yandex Cloud / Selectel (152-FZ)';
+          vSub.textContent = 'สิทธิพิเศษ QR ~12 RUB/ชิ้น · Server รัสเซีย Yandex Cloud / Selectel (152-FZ)';
           vCode.innerHTML = `PROGRESS<br>${stamps} / 8`;
           if (miniQrMount) {
             miniQrMount.innerHTML = generateQrSvg(`https://t.me/TeploGoMoscowBot?pts=${stamps}`, 80);
@@ -4598,7 +4951,7 @@
     (() => {
       const qrMount = document.getElementById('qrSvgMount');
       if (qrMount) {
-        qrMount.innerHTML = generateQrSvg('https://nonhine.github.io/teplo-go-moscow/github_pages_3d_template/', 420);
+        qrMount.innerHTML = generateQrSvg('https://nonhine.github.io/teplo-go-moscow/github_pages_3d_template/', 460);
       }
     })();
 
@@ -4619,7 +4972,7 @@
         btnFull.classList.toggle('active', full);
         btnCo.classList.toggle('active', !full);
         if (full) {
-          document.getElementById('finTitle').textContent = '📊 แผนเต็มรูปแบบ (โรงงานเอง + 30 ตู้ · หลัง CIT 25%)';
+          document.getElementById('finTitle').textContent = 'แผนเต็มรูปแบบ (โรงงานเอง + 30 ตู้ · CIT 25%)';
           document.getElementById('finPaybackTag').textContent = '~4.18 ปี (50.1 ด.)';
           document.getElementById('finCapex').textContent = '88M RUB';
           document.getElementById('finCapexThb').textContent = '(≈36.52 ลบ.)';
@@ -4627,7 +4980,7 @@
           document.getElementById('finNetThb').textContent = '(≈728.5k บ.)';
           document.getElementById('finBomNote').textContent = 'ROI 5Y 19.7% · 7Y 67.6% · BOM 126 RUB';
         } else {
-          document.getElementById('finTitle').textContent = '🚀 Phase 1 Reference (จ้าง Co-Pack + 10 ตู้เอง — ลดความเสี่ยงเริ่มต้น)';
+          document.getElementById('finTitle').textContent = 'Phase 1: Co-Pack + 10 ตู้เอง (ลดเสี่ยง)';
           document.getElementById('finPaybackTag').textContent = '~9.2 เดือน (0.77 ปี)';
           document.getElementById('finCapex').textContent = '4.6M RUB';
           document.getElementById('finCapexThb').textContent = '(≈1.91 ลบ.)';
@@ -4741,7 +5094,7 @@
 
     const BOM_PARTS = [
       {
-        id: 1, title: 'ไส้ซอง OEM Bare CaO ไร้ Al + ถ้วยน้ำ 45 ml',
+        id: 1, title: 'ไส้ซอง OEM Bare CaO ไร้ Al + ถ้วยน้ำ 45\u00A0ml',
         c30: 38, thb30: '≈15.8 บ.',
         partner: 'Greltek / NPK SOTA / Kronidov',
         desc: 'สูตร CaO ไร้ผง Al (ไร้ H₂) · คุมน้ำ 45 ml ให้หยุดร้อนเอง 65–75°C ไม่ลวกปาก',
@@ -4809,7 +5162,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'bom-item' + (idx === selectedBomIdx ? ' active' : '');
-        b.innerHTML = `<span class="mono" style="font-weight:700;">#${p.id}</span><span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</span><span class="mono" style="font-weight:700;font-size:13px;">${p.c30} RUB (${p.thb30})</span>`;
+        b.innerHTML = `<span class="mono" style="font-weight:800;">#${p.id}</span><span style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</span><span class="mono" style="font-weight:800;font-size:15.5px;white-space:nowrap;">${p.c30} RUB <span class="thb">(${p.thb30})</span></span>`;
         b.addEventListener('click', () => {
           selectedBomIdx = idx;
           renderBomUI();
@@ -4822,7 +5175,7 @@
       document.getElementById('bomPartnerTag').textContent = `RUSSIAN PARTNER: ${cur.partner}`;
       document.getElementById('bomItemTitle').textContent = `#${cur.id} · ${cur.title}`;
       document.getElementById('bomItemDesc').textContent = cur.desc;
-      document.getElementById('bomItemCost').textContent = `ต้นทุนโรงงานเอง: ${cur.c30} RUB (${cur.thb30}) · รวม BOM ทั้งชุด 126 RUB (≈52 บ.)`;
+      document.getElementById('bomItemCost').textContent = `ต้นทุน: ${cur.c30} RUB (${cur.thb30}) · รวม BOM 126 RUB (≈52 บ.)`;
       const bImg = document.getElementById('bomPartImg');
       if (bImg) { bImg.src = `./assets/bom_3d/bom_${cur.id}.png`; bImg.alt = cur.title; }
     };
